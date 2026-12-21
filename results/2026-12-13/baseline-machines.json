@@ -1,0 +1,788 @@
+{
+  "checked_utc": "2026-12-13T15:27:36Z",
+  "pages": {
+    "12801": {
+      "title": "Main Page",
+      "edited_utc": "2026-12-13T04:27:41Z",
+      "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12801"
+    },
+    "12808": {
+      "title": "Champions",
+      "edited_utc": "2026-12-13T11:56:41Z",
+      "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12808"
+    },
+    "12758": {
+      "title": "Instruction-Limited Busy Beaver",
+      "edited_utc": "2026-12-12T11:13:07Z",
+      "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12758"
+    },
+    "9883": {
+      "title": "BB(3,6)",
+      "edited_utc": "2026-10-30T17:17:31Z",
+      "url": "https://wiki.bbchallenge.org/w/index.php?oldid=9883"
+    }
+  },
+  "budgets": {
+    "3x5": {
+      "lower_by_revision_tex": {
+        "12801": "> f_{\\omega+1}(f_\\omega(5))",
+        "12808": "> f_{\\omega+1}(f_\\omega(5)) > g_{64}"
+      },
+      "table_sha256": [
+        "6519fbf17c0cc995560d0f80fed829e1659686ae6c0ac2f1fdbc28ecfdc9749d"
+      ],
+      "credit": "ctpoyo and GPT 6.2 Astra in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega+1}(f_\\omega(41))",
+      "inherited_reference": null,
+      "proof": "families/arithmetic/proof.md"
+    },
+    "3x6": {
+      "lower_by_revision_tex": {
+        "12801": null,
+        "12808": null,
+        "9883": "> f_\\omega^3(15)"
+      },
+      "table_sha256": [
+        "4060eb0aa6d9da7170ee0d8dff9198b04f406532bf8a522cee7915a28c6533ec"
+      ],
+      "credit": "Loader3229",
+      "strict_runtime_upper_tex": "f_\\omega^{[4]}(64)",
+      "inherited_reference": null,
+      "proof": "families/arithmetic/proof.md"
+    },
+    "3x7": {
+      "lower_by_revision_tex": {
+        "12801": ">  f_{\\omega+1}^2(124)",
+        "12808": "> f_{\\omega+1}^2(124)"
+      },
+      "table_sha256": [
+        "3dffe966ae14d84b4cc150f5fb4ab9c4ddd1a171e1a8950ea9cdf6dbb83ac55d"
+      ],
+      "credit": "ctpoyo and GPT 6.2 Astra in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega+1}^{[2]}(2^{65537}+1)",
+      "inherited_reference": null,
+      "proof": "families/arithmetic/proof.md"
+    },
+    "4x5": {
+      "lower_by_revision_tex": {
+        "12801": "> f_{\\omega+1}^2(7)",
+        "12808": "> f_{\\omega+1}(f_{\\omega}^6(2\\uparrow^{11} 5))"
+      },
+      "table_sha256": [
+        "9b7b3ace9f3fb684d1f63fbcf905f49f4d468c73eb10f090f676705bbc9f4ff6"
+      ],
+      "credit": "roromachine14 in Nov 2026",
+      "strict_runtime_upper_tex": "f_{\\omega+1}^{[2]}(f_\\omega^{[6]}(2\\uparrow^{11}5))",
+      "inherited_reference": null,
+      "proof": "families/arithmetic/proof.md"
+    },
+    "5x3": {
+      "lower_by_revision_tex": {
+        "12801": "> f_\\omega(2 \\uparrow^7 7)",
+        "12808": "> f_\\omega(2 \\uparrow^7 7)"
+      },
+      "table_sha256": [
+        "d14ecf8a8278f2f527ab7568cd861b07fcee56fc50aaecd01937f294dc319235"
+      ],
+      "credit": "Jeff Ketchersid, Claude and Gemini in Nov 2026 (claimed)",
+      "strict_runtime_upper_tex": "Q^{[2]}(10)",
+      "inherited_reference": null,
+      "proof": "families/arithmetic/proof.md"
+    },
+    "5x4": {
+      "lower_by_revision_tex": {
+        "12801": "> f_{\\omega+1}^2(4)",
+        "12808": "> f_{\\omega+1}(f_{\\omega}^4(28))"
+      },
+      "table_sha256": [
+        "7a28669d5fbb742fc1e4eab5e640cd00a9b1f5b21d949887466ab1559a630729"
+      ],
+      "credit": "roromachine14 in Nov 2026",
+      "strict_runtime_upper_tex": "f_{\\omega+1}(f_\\omega^{[5]}(28))",
+      "inherited_reference": null,
+      "proof": "families/arithmetic/proof.md"
+    },
+    "5x5": {
+      "lower_by_revision_tex": {
+        "12801": "> f_{\\omega \\cdot 3}(4)",
+        "12808": "> f_{\\omega \\times 3}(4)"
+      },
+      "table_sha256": [
+        "36880112d458128bf1ea8ee362afa4b7482bf1ede4afd890cdca0a8d8758ca10"
+      ],
+      "credit": "ctpoyo and GPT Astra in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega\\cdot3}^{[2]}(4)",
+      "inherited_reference": null,
+      "proof": "background/instruction-baselines.md"
+    },
+    "5x6": {
+      "lower_by_revision_tex": {
+        "12801": "> f_{\\omega^2}^2(3)",
+        "12808": "> f_{\\omega^2}^2(3)"
+      },
+      "table_sha256": [
+        "d22109fddd287b260e39a69ac5dd2d4866f050464ad8acbf904b8596986c73a2"
+      ],
+      "credit": "ctpoyo and GPT 6.2 Astra in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega^2}^{[2]}(4)",
+      "inherited_reference": null,
+      "proof": "background/old-weighted-baselines.md"
+    },
+    "5x7": {
+      "lower_by_revision_tex": {
+        "12801": "> f_{\\eta_0}(10^{10})",
+        "12808": "> f_{\\eta_0}(10^{10}) + 100"
+      },
+      "table_sha256": [
+        "ac3eef2e4ca9c5d63503070558297c165c62b3e2f4f54b55ee2a42587c0b5446"
+      ],
+      "credit": "ctpoyo and GPT Astra in Dec 2026",
+      "strict_runtime_upper_tex": "G_0(4)",
+      "inherited_reference": null,
+      "proof": "background/closed-counter-foundations.md"
+    },
+    "6x4": {
+      "lower_by_revision_tex": {
+        "12801": "> f_{\\omega+2}(12)",
+        "12808": "> f_{\\omega+2}(12)"
+      },
+      "table_sha256": [
+        "dc1a3c09364b69616130485218191199caefb59928a61bff02179841d8217dae"
+      ],
+      "credit": "roromachine14 in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega+2}(13)",
+      "inherited_reference": null,
+      "proof": "sources/old-four-symbol.md"
+    },
+    "6x5": {
+      "lower_by_revision_tex": {
+        "12801": "> f_{\\omega^2}^2(3)",
+        "12808": "> f_{\\omega^2}^2(3)"
+      },
+      "table_sha256": [
+        "be2afd1c44f15b868c60297ea24a815ae20b53dab7018889b6410649ad0c3043"
+      ],
+      "credit": "ctpoyo and GPT 6.2 Astra in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega^2}^{[2]}(4)",
+      "inherited_reference": null,
+      "proof": "background/old-weighted-baselines.md"
+    },
+    "6x6": {
+      "lower_by_revision_tex": {
+        "12801": "> f_{\\psi_0(\\Omega^\\omega)}(15)",
+        "12808": "> f_{\\psi_0(\\Omega^{15})}(10^{10}) + 100"
+      },
+      "table_sha256": [
+        "7594d3abb3ebdb8847a64c876deb19e2cfda9fc2838c9ce3000cc15a02fa1706"
+      ],
+      "credit": "ctpoyo and GPT Astra in Dec 2026",
+      "strict_runtime_upper_tex": "G_0(16)",
+      "inherited_reference": null,
+      "proof": "background/closed-counter-foundations.md"
+    },
+    "6x7": {
+      "lower_by_revision_tex": {
+        "12801": "> f_{\\psi_0(\\Omega^\\omega)+1}(f_{\\psi_0(\\Omega^\\omega)}(3))",
+        "12808": "> f_{\\psi_0(\\Omega^\\omega)+1}(f_{\\psi_0(\\Omega^\\omega)}(3))"
+      },
+      "table_sha256": [
+        "577e3cf6bb99078eda41d1989f55f098cdd9cfecd37041dbee44e941990534fb"
+      ],
+      "credit": "ctpoyo and GPT Astra in Dec 2026",
+      "strict_runtime_upper_tex": "G_1((P(8)-1)/2-2)",
+      "inherited_reference": null,
+      "proof": "background/closed-counter-foundations.md"
+    },
+    "7x4": {
+      "lower_by_revision_tex": {
+        "12801": "> f_{\\omega+3}(21)",
+        "12808": "> f_{\\omega+3}(21)"
+      },
+      "table_sha256": [
+        "fe7ef080a3ee9a5163dad84928f7bae23754509ce476dbb2cdb7dbe8c51a14fc"
+      ],
+      "credit": "Loader3229 in Nov 2026",
+      "strict_runtime_upper_tex": "f_{\\omega+3}(28)",
+      "inherited_reference": null,
+      "proof": "sources/old-four-symbol.md"
+    },
+    "7x5": {
+      "lower_by_revision_tex": {
+        "12801": "> f_{\\omega^2+1}(12)",
+        "12808": "> f_{\\omega^2+1}(12)"
+      },
+      "table_sha256": [
+        "142390461cc09c527ad21c75b608ec08927f473cc82fcd52320b54c525add0c6"
+      ],
+      "credit": "Loader3229 in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega^2+1}(13)",
+      "inherited_reference": null,
+      "proof": "background/old-weighted-baselines.md"
+    },
+    "7x6": {
+      "lower_by_revision_tex": {
+        "12801": null,
+        "12808": null
+      },
+      "table_sha256": [],
+      "credit": null,
+      "strict_runtime_upper_tex": null,
+      "inherited_reference": "6x6",
+      "proof": "families/higher/proof.md",
+      "historical_reference": "background/closed-counter-baselines.md"
+    },
+    "7x7": {
+      "lower_by_revision_tex": {
+        "12801": "> f_{\\psi_0(\\Omega^\\omega)+1}(f_{\\psi_0(\\Omega^\\omega)}(4))",
+        "12808": "> f_{\\psi_0(\\Omega^\\omega)+1}(f_{\\psi_0(\\Omega^\\omega)}(4))"
+      },
+      "table_sha256": [
+        "7dd639027c0a4ce0809ac26090976b1b73ffedd16bd19d94a2bba2aa3d235046"
+      ],
+      "credit": "ctpoyo and GPT Astra in Dec 2026",
+      "strict_runtime_upper_tex": "G_1(P(9)-4)",
+      "inherited_reference": null,
+      "proof": "background/closed-counter-foundations.md"
+    },
+    "BBi18": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\omega+3}(2 \\uparrow^{23} 4)"
+      },
+      "table_sha256": [
+        "fbedbb464767465f91f53c9fa43d03a34cb6e3027151078a84c00b3141f32885"
+      ],
+      "credit": "ctpoyo and GPT 6.3 Astra in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega+3}(4b-17)",
+      "inherited_reference": null,
+      "proof": "background/instruction-baselines.md"
+    },
+    "BBi19": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\omega+3}(f_\\omega(2 \\uparrow^{23} 4))"
+      },
+      "table_sha256": [
+        "c28f29820fc091656b7b5aae9beb436002f65cd582b91e099768ea48fe95e5d0"
+      ],
+      "credit": "ctpoyo and GPT 6.3 Astra in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega\\cdot2}(30)",
+      "inherited_reference": null,
+      "proof": "background/instruction-baselines.md"
+    },
+    "BBi20": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\omega+4}(2 \\uparrow^{23} 4)"
+      },
+      "table_sha256": [
+        "10f9f6912207cc2441c1404ef186bd046a02e1764a8ace7fdfb9bee9d8bfeaac"
+      ],
+      "credit": "ctpoyo and GPT 6.3 Astra in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega+4}(2b-8)",
+      "inherited_reference": null,
+      "proof": "background/instruction-baselines.md"
+    },
+    "BBi21": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\omega+4}(2 \\uparrow^{23} 4)"
+      },
+      "table_sha256": [
+        "4131f4b9837192b9363aaeb5837c6555df31710fee9fc80d40d194c53b642826"
+      ],
+      "credit": "ctpoyo and GPT 6.3 Astra in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega+4}(2b-8)",
+      "inherited_reference": null,
+      "proof": "background/instruction-baselines.md"
+    },
+    "BBi22": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\omega \\times 2}(f_\\omega(2 \\uparrow^{31} 4))"
+      },
+      "table_sha256": [
+        "02043c6777385abd450681bdf425f23799ce704cb8efeeec449c6dbe56807624"
+      ],
+      "credit": "ctpoyo and GPT 6.2 Astra in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega\\cdot2}^{[2]}(4)",
+      "inherited_reference": null,
+      "proof": "families/columns/proof.md"
+    },
+    "BBi23": {
+      "lower_by_revision_tex": {
+        "12758": null
+      },
+      "table_sha256": [],
+      "credit": null,
+      "strict_runtime_upper_tex": null,
+      "inherited_reference": "BBi22",
+      "proof": "families/columns/proof.md"
+    },
+    "BBi24": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\omega \\times 3}^2(2 \\uparrow\\uparrow\\uparrow 4)"
+      },
+      "table_sha256": [
+        "1b31e55e8f977816a00bbb61f3e2270061f5d9d19efa7602c76eecc4a6bd9d47"
+      ],
+      "credit": "Loader3229 in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega\\cdot3}^{[4]}(4)",
+      "inherited_reference": null,
+      "proof": "families/forests/proof.md"
+    },
+    "BBi25": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\omega \\times 3+1}(9)"
+      },
+      "table_sha256": [
+        "bdd88eac0756254c36f4b3a1dac4dc8fe09d0d6ba524b45d81963a4f22a52926"
+      ],
+      "credit": "Loader3229 in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega\\cdot3+1}(10)",
+      "inherited_reference": null,
+      "proof": "families/forests/proof.md"
+    },
+    "BBi26": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\omega^2}(10^{19728})"
+      },
+      "table_sha256": [
+        "4bd8b8a3dac951dcc613feeffab760935b0e7eaf1c802212a6c3ceb803f86e91"
+      ],
+      "credit": "Loader3229 in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega^2}(2^{65537}+1)",
+      "inherited_reference": null,
+      "proof": "families/forests/proof.md"
+    },
+    "BBi27": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\omega^2}(f_{\\omega+1}(6))"
+      },
+      "table_sha256": [
+        "31ada3fb0a7de2779312ad0fe3b48e8294d607cfbecdf581ad0bf871e997af13"
+      ],
+      "credit": "Loader3229 in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega^2}(f_{\\omega+1}(8))",
+      "inherited_reference": null,
+      "proof": "families/forests/proof.md"
+    },
+    "BBi28": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\omega^2}(f_{\\omega+1}(9))"
+      },
+      "table_sha256": [
+        "4493b6dbc52933ee9d429441bdf0bd52c7cf3fcec8a04b948bc36c09ede04d1d"
+      ],
+      "credit": "Loader3229 in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega^2}(f_{\\omega+1}(11))",
+      "inherited_reference": null,
+      "proof": "background/old-weighted-baselines.md"
+    },
+    "BBi29": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\omega^2}^2(8)"
+      },
+      "table_sha256": [
+        "ce0e26e716d8bc0dac08b7c984f65647eaf5eeebcb009f00abc9530d5c947a23"
+      ],
+      "credit": "Loader3229 in Dec 2026",
+      "strict_runtime_upper_tex": "f_{\\omega^2}^{[2]}(10)",
+      "inherited_reference": null,
+      "proof": "background/old-weighted-baselines.md"
+    },
+    "BBi30": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\omega^{\\omega^{\\omega+2}+1}}(10 \\uparrow\\uparrow 9)"
+      },
+      "table_sha256": [
+        "ef895a12e83cfa0856c4df16d719ff7c5d25d81cad151bd85fc4fbc938567c77"
+      ],
+      "credit": "maxilism in Dec 2026",
+      "strict_runtime_upper_tex": "F_{T_4}(n)",
+      "inherited_reference": null,
+      "proof": "background/old-weighted-baselines.md"
+    },
+    "BBi31": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\varepsilon_0}(f_{\\omega^{\\omega^{\\omega+2}+1}}(10 \\uparrow\\uparrow 9))"
+      },
+      "table_sha256": [
+        "b655cf634856db16f8d91b14bd1353d6419d991a58a4f4c7e5ba49747072473f"
+      ],
+      "credit": "maxilism in Dec 2026",
+      "strict_runtime_upper_tex": "F_{\\varepsilon_0}(F_{T_4}(n))",
+      "inherited_reference": null,
+      "proof": "background/old-weighted-baselines.md"
+    },
+    "BBi32": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\psi_0(\\Omega^5)}(10^{10}) + 100"
+      },
+      "table_sha256": [
+        "f9986cf22048bd167d8f7452440ba2c8a3a8be5aef08cc4225fbe5a672777fe1"
+      ],
+      "credit": "maxilism in Dec 2026",
+      "strict_runtime_upper_tex": "F_{\\Phi_6}(n)",
+      "inherited_reference": null,
+      "proof": "families/weighted/proof.md"
+    },
+    "BBi33": {
+      "lower_by_revision_tex": {
+        "12758": null
+      },
+      "table_sha256": [],
+      "credit": null,
+      "strict_runtime_upper_tex": null,
+      "inherited_reference": "BBi32",
+      "proof": "families/weighted/proof.md"
+    },
+    "BBi34": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\psi_0(\\Omega^{20})}(10^{10}) + 100"
+      },
+      "table_sha256": [
+        "34d6f9da5f6c6df9cc747b71c1479949174c776bd6fde1791b1ab9086aa68cf1"
+      ],
+      "credit": "maxilism in Dec 2026",
+      "strict_runtime_upper_tex": "F_{\\Phi_{21}}(n)",
+      "inherited_reference": null,
+      "proof": "families/weighted/proof.md"
+    },
+    "BBi35": {
+      "lower_by_revision_tex": {
+        "12758": null
+      },
+      "table_sha256": [],
+      "credit": null,
+      "strict_runtime_upper_tex": null,
+      "inherited_reference": "BBi34",
+      "proof": "families/weighted/proof.md"
+    },
+    "BBi36": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\psi_0(\\Omega^\\omega)}^4(f_{\\zeta_0}(10^{10})) + 100"
+      },
+      "table_sha256": [
+        "d3179887e81112aefc959f637b18ee3be257b0d83dc69eea08af7d37e2b9f348"
+      ],
+      "credit": "maxilism in Dec 2026",
+      "strict_runtime_upper_tex": "G_0^{[4]}(F_{\\Phi_4}(n))",
+      "inherited_reference": null,
+      "proof": "families/weighted/proof.md"
+    },
+    "BBi37": {
+      "lower_by_revision_tex": {
+        "12758": null
+      },
+      "table_sha256": [],
+      "credit": null,
+      "strict_runtime_upper_tex": null,
+      "inherited_reference": "BBi36",
+      "proof": "families/weighted/proof.md"
+    },
+    "BBi38": {
+      "lower_by_revision_tex": {
+        "12758": null
+      },
+      "table_sha256": [],
+      "credit": null,
+      "strict_runtime_upper_tex": null,
+      "inherited_reference": "BBi36",
+      "proof": "families/weighted/proof.md"
+    },
+    "BBi39": {
+      "lower_by_revision_tex": {
+        "12758": null
+      },
+      "table_sha256": [],
+      "credit": null,
+      "strict_runtime_upper_tex": null,
+      "inherited_reference": "BBi36",
+      "proof": "families/weighted/proof.md"
+    },
+    "BBi40": {
+      "lower_by_revision_tex": {
+        "12758": null
+      },
+      "table_sha256": [],
+      "credit": null,
+      "strict_runtime_upper_tex": null,
+      "inherited_reference": "BBi36",
+      "proof": "families/weighted/proof.md"
+    },
+    "BBi41": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\psi_0(\\Omega^\\omega)+1}(f_{\\psi_0(\\Omega^\\omega)}(3))"
+      },
+      "table_sha256": [
+        "577e3cf6bb99078eda41d1989f55f098cdd9cfecd37041dbee44e941990534fb"
+      ],
+      "credit": "ctpoyo and GPT Astra in Dec 2026",
+      "strict_runtime_upper_tex": "G_1((P(8)-1)/2-2)",
+      "inherited_reference": null,
+      "proof": "background/closed-counter-foundations.md"
+    },
+    "BBi42": {
+      "lower_by_revision_tex": {
+        "12758": null
+      },
+      "table_sha256": [],
+      "credit": null,
+      "strict_runtime_upper_tex": null,
+      "inherited_reference": "BBi41",
+      "proof": "families/higher/proof.md"
+    },
+    "BBi43": {
+      "lower_by_revision_tex": {
+        "12758": "> f_{\\psi_0(\\Omega^\\omega)+1}(f_{\\psi_0(\\Omega^\\omega)}(3))"
+      },
+      "table_sha256": [
+        "7dd639027c0a4ce0809ac26090976b1b73ffedd16bd19d94a2bba2aa3d235046"
+      ],
+      "credit": "ctpoyo and GPT Astra in Dec 2026",
+      "strict_runtime_upper_tex": "G_1(P(9)-4)",
+      "inherited_reference": null,
+      "proof": "background/closed-counter-foundations.md"
+    },
+    "BBi44": {
+      "lower_by_revision_tex": {
+        "12758": null
+      },
+      "table_sha256": [],
+      "credit": null,
+      "strict_runtime_upper_tex": null,
+      "inherited_reference": "BBi43",
+      "proof": "families/higher/proof.md"
+    },
+    "BBi45": {
+      "lower_by_revision_tex": {
+        "12758": null
+      },
+      "table_sha256": [],
+      "credit": null,
+      "strict_runtime_upper_tex": null,
+      "inherited_reference": "BBi43",
+      "proof": "families/higher/proof.md"
+    },
+    "BBi46": {
+      "lower_by_revision_tex": {
+        "12758": null
+      },
+      "table_sha256": [],
+      "credit": null,
+      "strict_runtime_upper_tex": null,
+      "inherited_reference": "BBi43",
+      "proof": "families/higher/proof.md"
+    },
+    "BBi47": {
+      "lower_by_revision_tex": {
+        "12758": null
+      },
+      "table_sha256": [],
+      "credit": null,
+      "strict_runtime_upper_tex": null,
+      "inherited_reference": "BBi43",
+      "proof": "families/higher/proof.md"
+    },
+    "BBi48": {
+      "lower_by_revision_tex": {
+        "12758": null
+      },
+      "table_sha256": [],
+      "credit": null,
+      "strict_runtime_upper_tex": null,
+      "inherited_reference": "BBi43",
+      "proof": "families/higher/proof.md"
+    }
+  },
+  "tables": {
+    "6519fbf17c0cc995560d0f80fed829e1659686ae6c0ac2f1fdbc28ecfdc9749d": {
+      "machine": "4RB3RA1LC2RB1RZ_3LC3LA4LA2RB3LB_3RA1LA3LC2RC4LB",
+      "states": 3,
+      "symbols": 5,
+      "working_entries": 14
+    },
+    "4060eb0aa6d9da7170ee0d8dff9198b04f406532bf8a522cee7915a28c6533ec": {
+      "machine": "1RB3LB4LC2RA4LB5LB_2LC3RB1LC2RA5LC1RZ_3RB1LB3LC2RC4LC5LC",
+      "states": 3,
+      "symbols": 6,
+      "working_entries": 17
+    },
+    "3dffe966ae14d84b4cc150f5fb4ab9c4ddd1a171e1a8950ea9cdf6dbb83ac55d": {
+      "machine": "2RB3LB5LA2RA4LB5LA5RB_6LC3RB1LC2RA3RB4LC5LA_3RB1LB3LC2RC4LC6LA1RZ",
+      "states": 3,
+      "symbols": 7,
+      "working_entries": 20
+    },
+    "9b7b3ace9f3fb684d1f63fbcf905f49f4d468c73eb10f090f676705bbc9f4ff6": {
+      "machine": "2LD3LA1RZ4RB1LC_2LC3RB1LC2RD4RA_3RB1LB3LC2RC4LC_1RB3LB4LD2RD4LB",
+      "states": 4,
+      "symbols": 5,
+      "working_entries": 19
+    },
+    "d14ecf8a8278f2f527ab7568cd861b07fcee56fc50aaecd01937f294dc319235": {
+      "machine": "1RB1LC1RA_1LA2LC1RB_1LB1LD2LC_2RE2LD1RA_1RZ2RE1RB",
+      "states": 5,
+      "symbols": 3,
+      "working_entries": 14
+    },
+    "7a28669d5fbb742fc1e4eab5e640cd00a9b1f5b21d949887466ab1559a630729": {
+      "machine": "1RC3LC1LD2RA_2RC1RZ2LB2LB_1LD3RC1LE2RA_3RC0LB1LD0RA_3RC1LC3LE2RE",
+      "states": 5,
+      "symbols": 4,
+      "working_entries": 19
+    },
+    "36880112d458128bf1ea8ee362afa4b7482bf1ede4afd890cdca0a8d8758ca10": {
+      "machine": "3LE3RA1RZ4LC4LE_2RA3RB1LC2RD3LE_3RB1LB3LC2RC4LD_0RE3LB3LC2RD4LB_4RB1RB0LA1LE2RA",
+      "states": 5,
+      "symbols": 5,
+      "working_entries": 24
+    },
+    "d22109fddd287b260e39a69ac5dd2d4866f050464ad8acbf904b8596986c73a2": {
+      "machine": "5LD3LB1RZ2RA4LB5LA_1LA3RB1LC2RA3LE5RB_3RB1LB3LC2RC4LC2RD_5RB3RD4LE4LC3LE2RC_5RB5RE1LA1LE2RD5RE",
+      "states": 5,
+      "symbols": 6,
+      "working_entries": 29
+    },
+    "ac3eef2e4ca9c5d63503070558297c165c62b3e2f4f54b55ee2a42587c0b5446": {
+      "machine": "1RD3RE4RB1LA4LA5LA6RC_5LA5LA5RC3LA4RB5RB---_3LD4LD3LD3LD4RC5RC3RC_6LE2RE4LD1RB4LD5LD6RE_0RD0RC2LA1LE1RC1RB1RZ",
+      "states": 5,
+      "symbols": 7,
+      "working_entries": 33
+    },
+    "dc1a3c09364b69616130485218191199caefb59928a61bff02179841d8217dae": {
+      "machine": "2RC3RF2LA2LA_1RA3LC1LD2RB_1LD3RC1LE2RB_3RC0LA1LD3LD_3RC1LC3LE2RE_1RZ0RB0LA0RF",
+      "states": 6,
+      "symbols": 4,
+      "working_entries": 23
+    },
+    "be2afd1c44f15b868c60297ea24a815ae20b53dab7018889b6410649ad0c3043": {
+      "machine": "1RE3RA1LD4LC3LE_3LF3RB1LC2RD3LE_3RB4RB3LC2RF2RA_1RZ3LB3LF2RD4LB_4RB4RE4RC1LE4RE_2LB1LB2LE2RF4LC",
+      "states": 6,
+      "symbols": 5,
+      "working_entries": 29
+    },
+    "7594d3abb3ebdb8847a64c876deb19e2cfda9fc2838c9ce3000cc15a02fa1706": {
+      "machine": "4RE5LB1LA4RA2RA4RA_2RF2RE4LB3RE5LB4LF_2LD4LB1LE3RC2RC4RC_0RC2RC4LD3RA3LD4LD_0LB4LD0LF1LE1RC3RA_0RC1RZ5RA1LF5RF1RD",
+      "states": 6,
+      "symbols": 6,
+      "working_entries": 35
+    },
+    "577e3cf6bb99078eda41d1989f55f098cdd9cfecd37041dbee44e941990534fb": {
+      "machine": "4RE5LB1RZ4RA2RA4RA2RC_2RF2RE4LB3RE5LB4LF6RC_2LD4LB1LE3RC2RC4RC3RB_0RC2RC4LD3RA3LD4LD6RC_0LB4LD0LF1LE1RC3RA3LA_0RC6RF5RA1LF6RF5LC6RC",
+      "states": 6,
+      "symbols": 7,
+      "working_entries": 41
+    },
+    "fe7ef080a3ee9a5163dad84928f7bae23754509ce476dbb2cdb7dbe8c51a14fc": {
+      "machine": "3RD1LE2RA1LF_0LE2LE2RB2RD_1RF1RC2RB0LB_0RC0LD3RC2RA_1RC2LE1LG2RF_0LA0LD3LG1RZ_1LD2RA2LG0RB",
+      "states": 7,
+      "symbols": 4,
+      "working_entries": 27
+    },
+    "142390461cc09c527ad21c75b608ec08927f473cc82fcd52320b54c525add0c6": {
+      "machine": "1RF3RA2RC4LC3LE_2LC3RB1LC2RD3LE_3RB4RB3LC2RF2RA_1RZ3LB1LG2RD4LB_4RB---4RC1LE---_2RE1LB2LF2RF4LC_3LC---4LG4LG4LG",
+      "states": 7,
+      "symbols": 5,
+      "working_entries": 31
+    },
+    "7dd639027c0a4ce0809ac26090976b1b73ffedd16bd19d94a2bba2aa3d235046": {
+      "machine": "2RB2RD2LA3RD3LA2LG6RE_0RE2RE2LB3RC5LB2LB6RE_4RD3LA2RC4RC3RA4RC3LB_0LA2LB1RE3RC------2RC_4LB2LA2RE4RE1LF3RE4RF_6LG5RF0LG1LF------6LG_0RE---5RC1LG1RZ6RD6RE",
+      "states": 7,
+      "symbols": 7,
+      "working_entries": 43
+    },
+    "fbedbb464767465f91f53c9fa43d03a34cb6e3027151078a84c00b3141f32885": {
+      "machine": "1RB2RC1RC4RA---_2LC1LA3RB0RC0RE_3LA2LB0RA0LB4RC_1RA---0RD------_1RD---4RE------",
+      "states": 5,
+      "symbols": 5,
+      "working_entries": 18
+    },
+    "c28f29820fc091656b7b5aae9beb436002f65cd582b91e099768ea48fe95e5d0": {
+      "machine": "1RB2RC1RC4LB1RA_2LC1LA3RB0RC0RE_3LA2LB0RA0LB4RC_1RA---0RD------_1RD---4RE------",
+      "states": 5,
+      "symbols": 5,
+      "working_entries": 19
+    },
+    "10f9f6912207cc2441c1404ef186bd046a02e1764a8ace7fdfb9bee9d8bfeaac": {
+      "machine": "1RB2RC1RC0RE1RA---_2LC1LA3RB0RC0RE---_3LA2LB0RA0LB4RC---_1LA---0RD---------_1RD---4RE5RE------",
+      "states": 5,
+      "symbols": 6,
+      "working_entries": 20
+    },
+    "4131f4b9837192b9363aaeb5837c6555df31710fee9fc80d40d194c53b642826": {
+      "machine": "1RB2RC1RC4LD1RA_2LC1LA3RB0RC0RE_3LA2LB0RA0LB4RC_1LA1RB0RD------_1RD---4RE0RE---",
+      "states": 5,
+      "symbols": 5,
+      "working_entries": 21
+    },
+    "02043c6777385abd450681bdf425f23799ce704cb8efeeec449c6dbe56807624": {
+      "machine": "3RB1LB3LA2RA4LA2RD_1LD3RB1LA2RC3LD2RC_5RB5LB---2RC4LB2RC_5RB3RD3LC1LD---4LA",
+      "states": 4,
+      "symbols": 6,
+      "working_entries": 22
+    },
+    "1b31e55e8f977816a00bbb61f3e2270061f5d9d19efa7602c76eecc4a6bd9d47": {
+      "machine": "1RC3RA---4LC3LE_1LE3RB1LC2RD3LE_3RB4RB3LC2RF2RA_---3LB---2RD4LB_4RB4LA4RC1LE---_---1LB---2RF4LC",
+      "states": 6,
+      "symbols": 5,
+      "working_entries": 24
+    },
+    "bdd88eac0756254c36f4b3a1dac4dc8fe09d0d6ba524b45d81963a4f22a52926": {
+      "machine": "3RC3RA---4LC3LE_1LE3RB1LC2RD3LE_3RB4RB3LC2RF2RA_---3LB4LD2RD4LB_4RB---4RC1LE2LB_---1LB---2RF4LC",
+      "states": 6,
+      "symbols": 5,
+      "working_entries": 25
+    },
+    "4bd8b8a3dac951dcc613feeffab760935b0e7eaf1c802212a6c3ceb803f86e91": {
+      "machine": "2RB3RA2LC4LC3LE_2LA3RB1LC2RD3LE_3RB4RB3LC2RF2RA_---3LB1LA2RD4LB_4RB---4RC1LE---_---1LB4LA2RF4LC",
+      "states": 6,
+      "symbols": 5,
+      "working_entries": 26
+    },
+    "31ada3fb0a7de2779312ad0fe3b48e8294d607cfbecdf581ad0bf871e997af13": {
+      "machine": "1LE3RA2LC4LC3LE_2LE3RB1LC2RD3LE_3RB4RB3LC2RF2RA_---3LB1LA2RD4LB_4RB---4RC1LE2LC_---1LB4LA2RF4LC",
+      "states": 6,
+      "symbols": 5,
+      "working_entries": 27
+    },
+    "4493b6dbc52933ee9d429441bdf0bd52c7cf3fcec8a04b948bc36c09ede04d1d": {
+      "machine": "1LE3RA2LC4LC3LE_0RF3RB1LC2RD3LE_3RB4RB3LC2RF2RA_---3LB1LA2RD4LB_4RB---4RC1LE2LC_2LA1LB4LA2RF4LC",
+      "states": 6,
+      "symbols": 5,
+      "working_entries": 28
+    },
+    "ce0e26e716d8bc0dac08b7c984f65647eaf5eeebcb009f00abc9530d5c947a23": {
+      "machine": "1RB3RA---4LC3LE_2LE3RB1LC2RD3LE_3RB4RB3LC2RF2RA_---3LB1LG2RD4LB_4RB2LA4RC1LE---_---1LB---2RF4LC_3LC---4LG4LG4LG",
+      "states": 7,
+      "symbols": 5,
+      "working_entries": 29
+    },
+    "ef895a12e83cfa0856c4df16d719ff7c5d25d81cad151bd85fc4fbc938567c77": {
+      "machine": "1RB------------_0RC------------_2RD---4LC2LG2LC_2LD---3RE---0RH_3LF---4RE2LJ2RE_------3LF0LC0LG_0RD1RD3LG3RH3RH_2RI---4RH4LC2RH_0LC------2LJ---_------4LJ3RD2LJ",
+      "states": 10,
+      "symbols": 5,
+      "working_entries": 30
+    },
+    "b655cf634856db16f8d91b14bd1353d6419d991a58a4f4c7e5ba49747072473f": {
+      "machine": "1RB------------_0RC------------_0RD------------_2RE---4LD2LH2LD_2LE---3RF---0RI_3LG---4RF2LK2RF_------3LG0LD0LH_0RE1RE3LH3RI3RI_2RJ---4RI4LD2RI_0LD------2LK---_------4LK3RE2LK",
+      "states": 11,
+      "symbols": 5,
+      "working_entries": 31
+    },
+    "f9986cf22048bd167d8f7452440ba2c8a3a8be5aef08cc4225fbe5a672777fe1": {
+      "machine": "1RB---6LB3RA---------_2LC2RH2LB3LB---------_0RH3RD6LB1LE---------_0LE3LE2RD3RD---3RA---_4RD3RH2LE3LE1RF------_------1RF0RG---------_0LE---1RG5LB---------_1LB3LC2RH3RH---3RG2LC",
+      "states": 8,
+      "symbols": 7,
+      "working_entries": 32
+    },
+    "34d6f9da5f6c6df9cc747b71c1479949174c776bd6fde1791b1ab9086aa68cf1": {
+      "machine": "1RB---3RH3RA------2LG_2LC3LH6LH3RB---3RF6RB_0LD3LD3LA3RC---3RA6RC_4RC3RB---3LD1RE---6LD_---------0RF------1RE_0LD------5LG------1RF_6LH6RB---3LG------6LG_0RB3RC---1LD------2LG",
+      "states": 8,
+      "symbols": 7,
+      "working_entries": 34
+    },
+    "d3179887e81112aefc959f637b18ee3be257b0d83dc69eea08af7d37e2b9f348": {
+      "machine": "1RB---2LA6RC---------_2RC---0RF------------_3RD3LE2RC3RC---------_0LE2LG1RF6RC---------_0RF2RD2LE3LE---2LI3RD_4LG2LE2RF3RF1LH------_0RF2RF2LG3LG---2LA---_0LJ---0LI1LH---------_0RF---5RC1LI---------_---0RB---------------",
+      "states": 10,
+      "symbols": 7,
+      "working_entries": 36
+    }
+  }
+}

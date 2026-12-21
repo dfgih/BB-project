@@ -1,0 +1,22 @@
+Cleaned reproduction output. Local runner metadata omitted; program stdout preserved. Command from package root: python -B families/weighted/check.py
+
+N56B prefix 23463 prefix slots 29 with interfaces 29 local rounds 425
+N65B prefix 2805 prefix slots 29 with interfaces 29 local rounds 425
+N65Bto75 prefix 2805 prefix slots 29 with interfaces 29 local rounds 425
+P57B prefix 82874 prefix slots 33 with interfaces 33 local rounds 850
+H66 prefix 1589 prefix slots 35 with interfaces 35 local rounds 425
+B28 prefix 16841 prefix slots 28 with interfaces 28 local rounds 425
+N56Bi prefix 23463 prefix slots 29 with interfaces 29 local rounds 425
+Z31i prefix 911847 prefix slots 29 with interfaces 31 local rounds 850
+X32 prefix 1560 prefix slots 32 with interfaces 32 local rounds 425
+X33W prefix 225725 prefix slots 33 with interfaces 33 local rounds 425
+X34D prefix 225260 prefix slots 34 with interfaces 34 local rounds 425
+previous 5x7 330 E 8
+previous 6x6 1597 E 17
+previous BBi32 606 F -12
+previous BBi34 1818 E -16
+previous BBi36 1299 H 21
+BBi32 matches all 30 old copying slots
+BBi34 matches all 30 old copying slots
+BBi36 returns checked for widths 2..60
+Finite checks passed

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "Re64Q",
+    "budget": "6x4",
+    "states": 6,
+    "symbols": 4,
+    "work_instructions": 23,
+    "metrics": [
+      "Sigma"
+    ],
+    "table": "1LD3LE1RZ1RA_2LF0RA1RB3LF_0LF2LC1RC1RD_1RD2RA3LC3RA_3RF2LE0LE3LE_2RF0LC1RB2LE",
+    "sha256": "5388924d8a3784059a333ec197e970f01d873b42c9f35b55d41fe590894357b3",
+    "initial": "A on a two-sided all-0 tape",
+    "halt": "A2=1RZ (write, move, and count this step)",
+    "score": "M_4 + 5",
+    "lower": "2 f_{ω·2}^{[4]}(M) < sigma",
+    "upper": "t < f_{ω·2}^{[4]}(M+1)",
+    "lean": "BB.Re64Q.accepted (halting and exact score, without the growth bounds)"
+  },
+  {
+    "id": "T64",
+    "budget": "6x4",
+    "states": 6,
+    "symbols": 4,
+    "work_instructions": 22,
+    "metrics": [
+      "S"
+    ],
+    "table": "1LD1RZ0RE1RZ_2LF0RA1RB3LF_0LF2LC1RC1RD_1RD2RA3LC3LE_3RF0LE0LE3RA_2RF0LC1RB2LE",
+    "sha256": "dca60b734fd10805e913c1c35883266a598bc02a8617d65160eae97159eaa77f",
+    "initial": "A on a two-sided all-0 tape",
+    "halt": "A3=1RZ (write, move, and count this step)",
+    "score": "5",
+    "lower": "2 f_{ω·3}(K-2) < V < t",
+    "upper": "t < f_{ω·3}(K-1)",
+    "lean": null
+  },
+  {
+    "id": "T74",
+    "budget": "7x4",
+    "states": 7,
+    "symbols": 4,
+    "work_instructions": 25,
+    "metrics": [
+      "S",
+      "Sigma"
+    ],
+    "table": "1LD1RZ0RE3RG_2LF0RA1RB3LF_0LF2LC1RC1RD_1RD2RA3LC3LE_3RF0LE0LE3RA_2RF0LC1RB2LE_2RG1RG1RZ1RZ",
+    "sha256": "6d5622d1106295e6cd144cbe584d69f42ebde6f2645238d589ecfbef0f2c3551",
+    "initial": "A on a two-sided all-0 tape",
+    "halt": "G2=1RZ (write, move, and count this step)",
+    "score": "V + 6",
+    "lower": "2 f_{ω·3}(K-2) < V < sigma",
+    "upper": "t < f_{ω·3}(K-1)",
+    "lean": null
+  }
+]

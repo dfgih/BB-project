@@ -1,0 +1,142 @@
+{
+  "5x6": {
+    "table": "5LD3LB1RZ2RA4LB5LA_1LA3RB1LC2RA3LE5RB_3RB1LB3LC2RC4LC2RD_5RB3RD4LE4LC3LE2RC_5RB5RE1LA1LE2RD5RE",
+    "sha256": "d22109fddd287b260e39a69ac5dd2d4866f050464ad8acbf904b8596986c73a2",
+    "sources": [
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12801",
+        "bound": "> f_{\\omega^2}^2(3)"
+      },
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12808",
+        "bound": "> f_{\\omega^2}^2(3)"
+      }
+    ]
+  },
+  "6x5": {
+    "table": "1RE3RA1LD4LC3LE_3LF3RB1LC2RD3LE_3RB4RB3LC2RF2RA_1RZ3LB3LF2RD4LB_4RB4RE4RC1LE4RE_2LB1LB2LE2RF4LC",
+    "sha256": "be2afd1c44f15b868c60297ea24a815ae20b53dab7018889b6410649ad0c3043",
+    "sources": [
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12801",
+        "bound": "> f_{\\omega^2}^2(3)"
+      },
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12808",
+        "bound": "> f_{\\omega^2}^2(3)"
+      }
+    ]
+  },
+  "7x5": {
+    "table": "1RF3RA2RC4LC3LE_2LC3RB1LC2RD3LE_3RB4RB3LC2RF2RA_1RZ3LB1LG2RD4LB_4RB---4RC1LE---_2RE1LB2LF2RF4LC_3LC---4LG4LG4LG",
+    "sha256": "142390461cc09c527ad21c75b608ec08927f473cc82fcd52320b54c525add0c6",
+    "sources": [
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12801",
+        "bound": "> f_{\\omega^2+1}(12)"
+      },
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12808",
+        "bound": "> f_{\\omega^2+1}(12)"
+      }
+    ]
+  },
+  "5x7": {
+    "table": "1RD3RE4RB1LA4LA5LA6RC_5LA5LA5RC3LA4RB5RB---_3LD4LD3LD3LD4RC5RC3RC_6LE2RE4LD1RB4LD5LD6RE_0RD0RC2LA1LE1RC1RB1RZ",
+    "sha256": "ac3eef2e4ca9c5d63503070558297c165c62b3e2f4f54b55ee2a42587c0b5446",
+    "sources": [
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12801",
+        "bound": "> f_{\\eta_0}(10^{10})"
+      },
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12808",
+        "bound": "> f_{\\eta_0}(10^{10}) + 100"
+      }
+    ]
+  },
+  "6x6": {
+    "table": "4RE5LB1LA4RA2RA4RA_2RF2RE4LB3RE5LB4LF_2LD4LB1LE3RC2RC4RC_0RC2RC4LD3RA3LD4LD_0LB4LD0LF1LE1RC3RA_0RC1RZ5RA1LF5RF1RD",
+    "sha256": "7594d3abb3ebdb8847a64c876deb19e2cfda9fc2838c9ce3000cc15a02fa1706",
+    "sources": [
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12801",
+        "bound": "> f_{\\psi_0(\\Omega^\\omega)}(15)"
+      },
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12808",
+        "bound": "> f_{\\psi_0(\\Omega^{15})}(10^{10}) + 100"
+      }
+    ]
+  },
+  "BBi28": {
+    "table": "1LE3RA2LC4LC3LE_0RF3RB1LC2RD3LE_3RB4RB3LC2RF2RA_---3LB1LA2RD4LB_4RB---4RC1LE2LC_2LA1LB4LA2RF4LC",
+    "sha256": "4493b6dbc52933ee9d429441bdf0bd52c7cf3fcec8a04b948bc36c09ede04d1d",
+    "sources": [
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12758",
+        "bound": "> f_{\\omega^2}(f_{\\omega+1}(9))"
+      }
+    ]
+  },
+  "BBi29": {
+    "table": "1RB3RA---4LC3LE_2LE3RB1LC2RD3LE_3RB4RB3LC2RF2RA_---3LB1LG2RD4LB_4RB2LA4RC1LE---_---1LB---2RF4LC_3LC---4LG4LG4LG",
+    "sha256": "ce0e26e716d8bc0dac08b7c984f65647eaf5eeebcb009f00abc9530d5c947a23",
+    "sources": [
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12758",
+        "bound": "> f_{\\omega^2}^2(8)"
+      }
+    ]
+  },
+  "BBi30": {
+    "table": "1RB------------_0RC------------_2RD---4LC2LG2LC_2LD---3RE---0RH_3LF---4RE2LJ2RE_------3LF0LC0LG_0RD1RD3LG3RH3RH_2RI---4RH4LC2RH_0LC------2LJ---_------4LJ3RD2LJ",
+    "sha256": "ef895a12e83cfa0856c4df16d719ff7c5d25d81cad151bd85fc4fbc938567c77",
+    "sources": [
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12758",
+        "bound": "> f_{\\omega^{\\omega^{\\omega+2}+1}}(10 \\uparrow\\uparrow 9)"
+      }
+    ]
+  },
+  "BBi31": {
+    "table": "1RB------------_0RC------------_0RD------------_2RE---4LD2LH2LD_2LE---3RF---0RI_3LG---4RF2LK2RF_------3LG0LD0LH_0RE1RE3LH3RI3RI_2RJ---4RI4LD2RI_0LD------2LK---_------4LK3RE2LK",
+    "sha256": "b655cf634856db16f8d91b14bd1353d6419d991a58a4f4c7e5ba49747072473f",
+    "sources": [
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12758",
+        "bound": "> f_{\\varepsilon_0}(f_{\\omega^{\\omega^{\\omega+2}+1}}(10 \\uparrow\\uparrow 9))"
+      }
+    ]
+  },
+  "BBi32": {
+    "table": "1RB---6LB3RA---------_2LC2RH2LB3LB---------_0RH3RD6LB1LE---------_0LE3LE2RD3RD---3RA---_4RD3RH2LE3LE1RF------_------1RF0RG---------_0LE---1RG5LB---------_1LB3LC2RH3RH---3RG2LC",
+    "sha256": "f9986cf22048bd167d8f7452440ba2c8a3a8be5aef08cc4225fbe5a672777fe1",
+    "sources": [
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12758",
+        "bound": "> f_{\\psi_0(\\Omega^5)}(10^{10}) + 100"
+      }
+    ]
+  },
+  "BBi34": {
+    "table": "1RB---3RH3RA------2LG_2LC3LH6LH3RB---3RF6RB_0LD3LD3LA3RC---3RA6RC_4RC3RB---3LD1RE---6LD_---------0RF------1RE_0LD------5LG------1RF_6LH6RB---3LG------6LG_0RB3RC---1LD------2LG",
+    "sha256": "34d6f9da5f6c6df9cc747b71c1479949174c776bd6fde1791b1ab9086aa68cf1",
+    "sources": [
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12758",
+        "bound": "> f_{\\psi_0(\\Omega^{20})}(10^{10}) + 100"
+      }
+    ]
+  },
+  "BBi36": {
+    "table": "1RB---2LA6RC---------_2RC---0RF------------_3RD3LE2RC3RC---------_0LE2LG1RF6RC---------_0RF2RD2LE3LE---2LI3RD_4LG2LE2RF3RF1LH------_0RF2RF2LG3LG---2LA---_0LJ---0LI1LH---------_0RF---5RC1LI---------_---0RB---------------",
+    "sha256": "d3179887e81112aefc959f637b18ee3be257b0d83dc69eea08af7d37e2b9f348",
+    "sources": [
+      {
+        "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12758",
+        "bound": "> f_{\\psi_0(\\Omega^\\omega)}^4(f_{\\zeta_0}(10^{10})) + 100"
+      }
+    ]
+  }
+}

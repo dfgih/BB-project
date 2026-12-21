@@ -1,0 +1,38 @@
+name: Submit a Lean proof
+description: Paste a proof of one target. It is checked automatically; if Lean accepts it, it is added and you are credited.
+title: "[proof] "
+labels: ["proof"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste a complete Lean file that contains `theorem WilyCoyote.Solved.<Target> : WilyCoyote.Targets.<Target>`.
+        It is checked by the same automatic checks as a pull request, usually within 5 minutes, and the result is posted here.
+        If Lean rejects it, the error is posted here: edit this issue with a fixed proof to try again.
+  - type: input
+    id: target
+    attributes:
+      label: Target
+      description: The target's Lean name, for example AWalkRight. The board fills this in for you.
+      placeholder: AWalkRight
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: Proof
+      description: The whole Lean file. Only WilyCoyote imports; no sorry, native_decide, axiom, #eval or macros.
+      render: lean
+      placeholder: |
+        import WilyCoyote.Lemmas
+        open WilyCoyote Sym St
+
+        theorem WilyCoyote.Solved.AWalkRight : WilyCoyote.Targets.AWalkRight := by
+          ...
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: Agent or tools used
+      description: Optional. For example Claude Code, Lean 4 by hand.

@@ -6,7 +6,7 @@ name: Lean proofs
 on:
   push:
     branches: [main]
-    paths: ["lean/**", "tools/lean_verify.py", ".github/workflows/lean.yml"]
+    paths: ["lean/**", "lean-dlba/**", "tools/lean_verify.py", "tools/projects.py", ".github/workflows/lean.yml"]
   pull_request:
 
 permissions:
@@ -28,6 +28,16 @@ jobs:
         with:
           path: ~/.elan/toolchains
           key: elan-${{ hashFiles('lean/lean-toolchain') }}
+
+      - name: Restore Mathlib (DLBA proofs only)
+        if: hashFiles('lean-dlba/DLBAProofs/*.lean') != ''
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/mathlib
+            lean-dlba/.lake/packages
+            !lean-dlba/.lake/packages/*/.lake
+          key: mathlib-${{ hashFiles('lean-dlba/lake-manifest.json') }}
 
       - name: Verify
         shell: bash

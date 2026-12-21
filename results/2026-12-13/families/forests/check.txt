@@ -1,0 +1,12 @@
+Sanitized finite-check transcript for verify.py. Job metadata and private paths omitted. Standard output below is unchanged.
+
+Duo24 blank trajectory, coverage, checkpoints OK at 439071
+Duo24 1323 short rounds, 22 round instructions, transfers and exits OK
+Trio25 blank trajectory, coverage, checkpoints OK at 207548
+Trio25 1323 short rounds, 22 round instructions, transfers and exits OK
+Dyn26 blank trajectory, coverage, checkpoints OK at 1997
+Dyn26 1323 short rounds, 22 round instructions, transfers and exits OK
+reference 24 entry and D transitions OK
+reference 25 entry and D transitions OK
+reference 26 entry and D transitions OK
+reference 27 entry and D transitions OK

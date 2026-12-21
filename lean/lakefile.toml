@@ -1,6 +1,10 @@
 name = "WilyCoyote"
-defaultTargets = ["WilyCoyote"]
+defaultTargets = ["WilyCoyote", "DLBAParity"]
 
 [[lean_lib]]
 name = "WilyCoyote"
 globs = ["WilyCoyote", "WilyCoyote.+"]
+
+[[lean_lib]]
+name = "DLBAParity"
+globs = ["DLBAParity", "DLBAParity.+"]

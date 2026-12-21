@@ -1,0 +1,16 @@
+Sanitized transcript. Standard output preserved. The local runner receipt and paths are omitted.
+Python 3.12.16, standard library, assertions enabled. Exit status 0.
+Scope limited to literal finite runs and the 5x3 residue check. No full large run or proof assistant invocation.
+
+new36 7bb782d086a444f865d01f86065c80b0114222e9a1a650571170ff1f6269c966 checks 67 slots 18
+new37 9a0e635e3949ce09d47b44a0dd3bc32240d1fd0633d4605e3b7503ee4b990f0f checks 117 slots 21
+new45 0936ba80c238f43884e6aa596735ade5286f1bc8fa32315d17dbef547d1b251c checks 125 slots 20
+new53 4102250f0849a33295a4ee9b0fc64c9cb17a38023dc21ce277011c6d6775de94 checks 363 slots 15
+new54 e67736aeb89eabd446c38210599720fe28ea0198aecb07c5e5aceabf5a747ccd checks 150 slots 20
+old35 6519fbf17c0cc995560d0f80fed829e1659686ae6c0ac2f1fdbc28ecfdc9749d checks 1 slots 10
+old36 4060eb0aa6d9da7170ee0d8dff9198b04f406532bf8a522cee7915a28c6533ec checks 1 slots 10
+old37 3dffe966ae14d84b4cc150f5fb4ab9c4ddd1a171e1a8950ea9cdf6dbb83ac55d checks 13 slots 19
+old45 9b7b3ace9f3fb684d1f63fbcf905f49f4d468c73eb10f090f676705bbc9f4ff6 checks 25 slots 15
+old53 d14ecf8a8278f2f527ab7568cd861b07fcee56fc50aaecd01937f294dc319235 checks 37 slots 15
+old54 7a28669d5fbb742fc1e4eab5e640cd00a9b1f5b21d949887466ab1559a630729 checks 19 slots 19
+5x3 residue test passed

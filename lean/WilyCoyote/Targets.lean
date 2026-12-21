@@ -106,6 +106,154 @@ inductive Counter : List Sym → Prop
   | start : Counter [s1, s2, s2]
   | tick {w w' : List Sym} : Counter w → Tick w w' → Counter w'
 
+/-! ### The B-visit as a scan
+
+Run on its own, a B-visit to a word without 0s is a left-to-right scan that looks
+back at most one cell. When the head first reaches cell `i + 1` (after the prefix
+`u` of length `i`), its state and every cell it has passed are fixed functions of the
+danger automaton. These definitions write that down. -/
+
+/-- The machine state on first reaching a new cell, by danger-automaton state:
+0 ↦ B, 1 ↦ A, 2 ↦ C, dead ↦ A. -/
+def scanState : Nat → St
+  | 0 => B
+  | 2 => C
+  | _ => A
+
+/-- What a passed cell holds once the head has moved on: swapped in automaton state 1,
+unchanged otherwise. -/
+def scanMid : Nat → Sym → Sym
+  | 1, x => flipSym x
+  | _, x => x
+
+/-- What the cell just behind the head holds on first reaching a new cell: a 0 after
+the moves 0 –1→ 1 and 1 –2→ 1, otherwise as `scanMid`. -/
+def scanLast : Nat → Sym → Sym
+  | 0, .s1 => .s0
+  | 1, .s2 => .s0
+  | a, x => scanMid a x
+
+/-- `scanMid` along a word, starting in automaton state `a`. -/
+def scanMids : Nat → List Sym → List Sym
+  | _, [] => []
+  | a, y :: t => scanMid a y :: scanMids (dangerStep a y) t
+
+/-- The cells 1, 2, … , `u.length` on first reaching cell `u.length + 1`. -/
+def scanOut (u : List Sym) : List Sym :=
+  match u.getLast? with
+  | none => []
+  | some y => scanMids 0 u.dropLast ++ [scanLast (dangerRun u.dropLast) y]
+
+/-- The configuration on first reaching cell `u.length + 1` of the word `u ++ rest`
+(the head is then on cell `u.length + 1`). -/
+def scanCfg (u rest : List Sym) : Config :=
+  ⟨scanState (dangerRun u), (scanOut u).reverse, rest.headD s0, rest.tail⟩
+
+/-- The word a B-visit leaves behind, computed in one pass (automaton state `a`). When
+the automaton dies, the head sweeps back to cell 0 swapping every cell; when the word
+ends in state 0 or 1, the visit adds a short fixed ending. -/
+def visitAux : Nat → List Sym → List Sym
+  | _, [] => [s2]
+  | a, y :: rest =>
+    match dangerStep a y, rest with
+    | 0, [] => [flipSym (scanLast a y), s2]
+    | 1, [] => [s2, s1, s1, s2, s2]
+    | 2, [] => []
+    | 0, _ :: _ => flipSym (scanMid a y) :: visitAux 0 rest
+    | 1, _ :: _ => flipSym (scanMid a y) :: visitAux 1 rest
+    | 2, _ :: _ => flipSym (scanMid a y) :: visitAux 2 rest
+    | _, [] => [flipSym (scanLast a y), s2, s2]
+    | _, x :: t => flipSym (scanLast a y) :: flipSym x :: t
+
+/-- The word left by a B-visit (for words that are not dangerous). -/
+def visitWord (w : List Sym) : List Sym := visitAux 0 w
+
+/-- One tick of the counter as a function: the B-visit, then the C-visit. -/
+def tickWord (w : List Sym) : List Sym := cStep (visitWord w)
+
+/-- The counter's words in order: 1 2 2, then `tickWord` applied `n` times. -/
+def tickIter : Nat → List Sym
+  | 0 => [s1, s2, s2]
+  | n + 1 => tickWord (tickIter n)
+
+/-- Run `k` steps from `(c, p)` with the head on cells ≥ 1 at every step up to `k`. -/
+def StaysRight (k : Nat) (c : Config) (p : Int) : Prop :=
+  ∀ j ≤ k, ∀ d e, runP j (c, p) = some (d, e) → 1 ≤ e
+
+/-! ### The tick, cell by cell
+
+Information in a tick only flows left to right, so a tick is a chain of identical
+little machines, one per cell. Each cell receives one `Signal` from its left neighbour,
+updates its value, and sends one signal on. Cells from index 3 on start blank, so from
+there on each cell's stream of signals (one per tick) is the same fixed function of the
+previous cell's stream (`cellOut`). -/
+
+/-- What a cell receives in one tick: nothing; the scan arriving in danger-automaton
+state `a`; the scan having died on the previous cell; an order to make `j` new cells;
+or the halt. -/
+inductive Signal
+  | none
+  | arrive (a : Nat)
+  | died
+  | make (j : Nat)
+  | halt
+  deriving DecidableEq, Repr
+
+/-- One cell in one tick: (value, incoming signal) ↦ (new value, outgoing signal).
+A blank cell (`s0`) is the space after the word: the scan arriving there in state 0
+writes a 2; in state 1 it writes 1 and makes the cells 1 2 2 after it; in state 2 the
+machine halts. -/
+def cellStep : Sym → Signal → Sym × Signal
+  | v, .none => (v, .none)
+  | v, .halt => (v, .halt)
+  | .s0, .died => (s2, .make 1)
+  | v, .died => (flipSym v, .none)
+  | _, .make 3 => (s1, .make 2)
+  | _, .make 2 => (s2, .make 1)
+  | _, .make _ => (s2, .none)
+  | .s0, .arrive 0 => (s2, .none)
+  | .s0, .arrive 1 => (s1, .make 3)
+  | .s0, .arrive _ => (s0, .halt)
+  | v, .arrive a =>
+    match dangerStep a v with
+    | 0 => (flipSym (scanMid a v), .arrive 0)
+    | 1 => (flipSym (scanMid a v), .arrive 1)
+    | 2 => (flipSym (scanMid a v), .arrive 2)
+    | _ => (flipSym (scanLast a v), .died)
+
+/-- Run the chain of cells on a list of cell values: the new values, and the signal
+each cell received. -/
+def runCells : Signal → List Sym → List Sym × List Signal
+  | _, [] => ([], [])
+  | s, v :: rest =>
+    let r := cellStep v s
+    let t := runCells r.2 rest
+    (r.1 :: t.1, s :: t.2)
+
+/-- The word with four blank cells after it (room for the cells a tick can add). -/
+def padded (w : List Sym) : List Sym := w ++ [s0, s0, s0, s0]
+
+/-- One tick computed cell by cell: the chain, trailing blanks removed, then `cStep`. -/
+def cellsTick (w : List Sym) : List Sym :=
+  cStep ((runCells (.arrive 0) (padded w)).1.reverse.dropWhile (· == s0)).reverse
+
+/-- The counter's words, computed cell by cell. -/
+def cellIter : Nat → List Sym
+  | 0 => [s1, s2, s2]
+  | n + 1 => cellsTick (cellIter n)
+
+/-- The signal cell `k` (counting from 0) receives in tick `n`. -/
+def signal (k n : Nat) : Signal :=
+  (runCells (.arrive 0) (padded (cellIter n))).2.getD k .none
+
+/-- A cell that starts blank and receives the stream `s`: its value before tick `n`. -/
+def cellVal (s : Nat → Signal) : Nat → Sym
+  | 0 => s0
+  | n + 1 => (cellStep (cellVal s n) (s n)).1
+
+/-- The stream such a cell sends on: the stream map F. -/
+def cellOut (s : Nat → Signal) (n : Nat) : Signal := (cellStep (cellVal s n) (s n)).2
+
 namespace Targets
 
 /-- Task WC-034. Whenever state C reads a 1, the cell to its left is a 2.
@@ -362,6 +510,255 @@ def DeepTicksSafe : Prop :=
   ∀ w w', Counter w → Tick w w' →
     (∀ s u, Kills s → w = u ++ s → ∀ u', w' ≠ u' ++ s) → ¬ Dangerous w'
 
+
+/-! ## The B-visit, solved step by step
+
+A B-visit is a scan (see `scanCfg`): three one-cell step lemmas (one per automaton
+state) give the configuration on reaching every cell; three exit lemmas finish the
+visit. Together they compute the visit's result exactly (`visitWord`), which gives
+`BVisitDanger` and turns the counter into iterating one function, `tickWord`. -/
+
+/-- Task WC-119. One cell of the scan in automaton state 0 (state B on the new cell). -/
+def ScanStep0 : Prop :=
+  ∀ u y rest, (∀ z ∈ u ++ [y], z ≠ s0) → dangerRun u = 0 →
+    ∃ k, runP k (scanCfg u (y :: rest), (u.length : Int) + 1) =
+        some (scanCfg (u ++ [y]) rest, (u.length : Int) + 2) ∧
+      StaysRight k (scanCfg u (y :: rest)) ((u.length : Int) + 1)
+
+/-- Task WC-120. One cell of the scan in automaton state 1 (state A on the new cell). -/
+def ScanStep1 : Prop :=
+  ∀ u y rest, (∀ z ∈ u ++ [y], z ≠ s0) → dangerRun u = 1 →
+    ∃ k, runP k (scanCfg u (y :: rest), (u.length : Int) + 1) =
+        some (scanCfg (u ++ [y]) rest, (u.length : Int) + 2) ∧
+      StaysRight k (scanCfg u (y :: rest)) ((u.length : Int) + 1)
+
+/-- Task WC-121. One cell of the scan in automaton state 2 (state C on the new cell). -/
+def ScanStep2 : Prop :=
+  ∀ u y rest, (∀ z ∈ u ++ [y], z ≠ s0) → dangerRun u = 2 →
+    ∃ k, runP k (scanCfg u (y :: rest), (u.length : Int) + 1) =
+        some (scanCfg (u ++ [y]) rest, (u.length : Int) + 2) ∧
+      StaysRight k (scanCfg u (y :: rest)) ((u.length : Int) + 1)
+
+/-- Task WC-122. The scan reaches every cell: a B-visit to `u ++ rest` reaches
+`scanCfg u rest` while the automaton is alive on `u` (or has only just died). -/
+def ScanReach : Prop :=
+  ∀ u rest, (∀ z ∈ u, z ≠ s0) → dangerRun u.dropLast ≤ 2 →
+    ∃ k, runP k (⟨B, [], (u ++ rest).headD s0, (u ++ rest).tail⟩, 1) =
+        some (scanCfg u rest, (u.length : Int) + 1) ∧
+      StaysRight k ⟨B, [], (u ++ rest).headD s0, (u ++ rest).tail⟩ 1
+
+/-- Task WC-123. Bridge: the three one-cell steps give `ScanReach` (induction on `u`). -/
+def ScanReachFromSteps : Prop := ScanStep0 → ScanStep1 → ScanStep2 → ScanReach
+
+/-- Task WC-124. Exit after the automaton dies: from the configuration where it has just
+died, the head sweeps back to cell 0, leaving `visitWord (u ++ rest)`. -/
+def ScanExitDead : Prop :=
+  ∀ u rest, (∀ z ∈ u ++ rest, z ≠ s0) → dangerRun u.dropLast ≤ 2 → 2 < dangerRun u →
+    ∃ k, runP k (scanCfg u rest, (u.length : Int) + 1) = some (⟨A, [], s0, visitWord (u ++ rest)⟩, 0) ∧
+      ∀ j < k, ∀ d e, runP j (scanCfg u rest, (u.length : Int) + 1) = some (d, e) → 1 ≤ e
+
+/-- Task WC-125. Exit at the end of a word that ends in automaton state 0. -/
+def ScanExitEnd0 : Prop :=
+  ∀ w, (∀ z ∈ w, z ≠ s0) → dangerRun w = 0 →
+    ∃ k, runP k (scanCfg w [], (w.length : Int) + 1) = some (⟨A, [], s0, visitWord w⟩, 0) ∧
+      ∀ j < k, ∀ d e, runP j (scanCfg w [], (w.length : Int) + 1) = some (d, e) → 1 ≤ e
+
+/-- Task WC-126. Exit at the end of a word that ends in automaton state 1 (it takes
+`w.length + 11` steps and adds four cells). -/
+def ScanExitEnd1 : Prop :=
+  ∀ w, (∀ z ∈ w, z ≠ s0) → dangerRun w = 1 →
+    ∃ k, runP k (scanCfg w [], (w.length : Int) + 1) = some (⟨A, [], s0, visitWord w⟩, 0) ∧
+      ∀ j < k, ∀ d e, runP j (scanCfg w [], (w.length : Int) + 1) = some (d, e) → 1 ≤ e
+
+/-- Task WC-127. The B-visit, computed: on a word without 0s that is not dangerous, the
+visit leaves exactly `visitWord w`. -/
+def VisitWordCorrect : Prop :=
+  ∀ w, (∀ z ∈ w, z ≠ s0) → ¬ Dangerous w → BVisit w (visitWord w)
+
+/-- Task WC-128. Bridge: reaching every cell plus the three exits give
+`VisitWordCorrect`. -/
+def VisitWordFromScan : Prop :=
+  ScanReach → ScanExitDead → ScanExitEnd0 → ScanExitEnd1 → VisitWordCorrect
+
+/-- Task WC-129. A B-visit to a dangerous word without 0s never gets back to cell 0
+(it reaches the end in state C on a blank cell, and halts). -/
+def VisitDangerHalts : Prop :=
+  ∀ w v, (∀ z ∈ w, z ≠ s0) → BVisit w v → ¬ Dangerous w
+
+/-- Task WC-130. Bridge: the computed visit gives `BVisitDanger` (if B stood on a 2 at
+the right end, the next step would halt on a blank cell, but the visit gets back). -/
+def BVisitDangerFromVisitWord : Prop := VisitWordCorrect → BVisitDanger
+
+/-- Task WC-131. The visit word of a word without 0s has no 0s. -/
+def VisitWordZeroFree : Prop :=
+  ∀ w, (∀ z ∈ w, z ≠ s0) → ∀ z ∈ visitWord w, z ≠ s0
+
+/-- Task WC-132. For a word that starts with 1, the visit word starts with 2 and its
+second cell is not 0 (so the C-visit that follows is the harmless three-step one). -/
+def VisitWordShape : Prop :=
+  ∀ t, (∀ z ∈ s1 :: t, z ≠ s0) → ¬ Dangerous (s1 :: t) →
+    ∃ b r, visitWord (s1 :: t) = s2 :: b :: r ∧ b ≠ s0
+
+/-- Task WC-133. The core, as one function: no iterate of `tickWord` from 1 2 2 is
+dangerous. Purely about words; each single case is a finite computation. -/
+def IteratesSafe : Prop := ∀ n, ¬ Dangerous (tickIter n)
+
+/-- Task WC-134. Bridge: with the visit computed, `IteratesSafe` gives `CounterSafe`
+(use `BVisitDeterministic` and `CounterZeroFree`). -/
+def CounterSafeFromIterates : Prop := VisitWordCorrect → IteratesSafe → CounterSafe
+
+/-! ## Between visits: the trip left
+
+After every visit the head steps onto cell 0 in state A, sweeps left across the
+alternating Coyote side (`ShiftSweepLeft`), steps off its left end and walks back
+right in four-step cycles (`AWalkRight`). It re-enters cell 1 in C if cell 0 held a
+1, and in B if it held a 2, and never touches cells ≥ 1 on the way. Entering writes
+1 (for B) or 2 (for C) on cell 0, so B-visits and C-visits alternate. -/
+
+/-- Task WC-135. Every step from cell 1 to cell 0 lands in state A. -/
+def ExitInA : Prop :=
+  ∀ n c d, At n d 1 → At (n + 1) c 0 → c.state = A
+
+/-- Task WC-136. Walking right: state A on a 0 crosses `(2 1)ᵏ` in exactly 4k steps,
+leaving `(1 2)ᵏ` behind it (written nearest first as `twoOne k`). -/
+def AWalkRight : Prop :=
+  ∀ (k : Nat) (l r : List Sym),
+    run coyote (4 * k) ⟨A, l, s0, twoOne k ++ r⟩ = some ⟨A, twoOne k ++ l, s0, r⟩
+
+/-- Task WC-137. The trip rule: after stepping onto cell 0 (from step 6 on), the head
+stays on cells ≤ 0 until it steps back onto cell 1, leaves the cells ≥ 1 as they were,
+and enters in C if cell 0 held a 1 and in B if it held a 2. -/
+def TripRule : Prop :=
+  ∀ n c d, At n d 1 → At (n + 1) c 0 → 6 ≤ n →
+    ∃ m e c', n + 1 ≤ m ∧ At m e 0 ∧ At (m + 1) c' 1 ∧
+      (∀ j f q, n + 1 ≤ j → j ≤ m → At j f q → q ≤ 0) ∧
+      c'.head :: c'.right = c.right ∧
+      ((c.head = s1 ∧ c'.state = C) ∨ (c.head = s2 ∧ c'.state = B))
+
+/-- Task WC-138. A B-visit in the machine is the B-visit run on its own: if the head
+enters cell 1 in B and next gets back to cell 0 after `m` more steps, the cells ≥ 1 are
+then `v` with `BVisit (word at entry) v` (use `RunFrame`). -/
+def MachineVisitIsBVisit : Prop :=
+  ∀ n c d m e, At n d 0 → At (n + 1) c 1 → c.state = B → At (n + 1 + m) e 0 →
+    (∀ j < m, ∀ f q, At (n + 1 + j) f q → 1 ≤ q) →
+    BVisit (c.head :: c.right) e.right
+
+/-- Task WC-139. Bridge: the trip rule and the computed visit give
+`MachineFollowsTick` (with `cVisit` in Lemmas.lean for the C-visits). -/
+def MachineFollowsTickFromParts : Prop :=
+  TripRule → MachineVisitIsBVisit → VisitDangerHalts → VisitWordCorrect → VisitWordShape →
+    MachineFollowsTick
+
+/-- Task WC-140. Bridge: the same parts give `EntryShape` (steps before 17 by computation). -/
+def EntryShapeFromParts : Prop :=
+  TripRule → MachineVisitIsBVisit → VisitDangerHalts → VisitWordCorrect → VisitWordShape →
+    EntryShape
+
+/-! ## The counter, cell by cell
+
+The tick as a chain of identical one-cell machines (`cellStep`). Each cell's stream of
+signals is a fixed function of the previous cell's stream, and every stream becomes
+periodic with a power-of-two period. The core becomes a statement about one stream map,
+open to induction over cells: no blank cell's first signal is "arrive in state 2". -/
+
+/-- Task WC-141. The cell-by-cell tick is the tick: on a word without 0s that is not
+dangerous, `cellsTick` equals `tickWord`. -/
+def CellsTickCorrect : Prop :=
+  ∀ w, (∀ z ∈ w, z ≠ s0) → ¬ Dangerous w → cellsTick w = tickWord w
+
+/-- Task WC-142. Streams follow streams: from cell 3 on (cells that start blank), the
+signals a cell sends are the stream map `cellOut` applied to the signals it receives.
+(At a tick where the cell receives `halt` the two can differ: a tick only computes four
+blank cells past the word, and the halt signal can run one cell further. That case only
+arises if the machine halts, so it is excluded here rather than making this target as
+hard as the main problem.) -/
+def SignalRecurrence : Prop :=
+  ∀ k n, 3 ≤ k → signal k n ≠ .halt → signal (k + 1) n = cellOut (fun m => signal k m) n
+
+/-- Task WC-143. Every cell's stream is eventually periodic with a power-of-two period.
+(A cell only switches between 1 and 2 once it is written, so it at most doubles the
+period it receives.) -/
+def SignalPeriodic : Prop :=
+  ∀ k, ∃ t j, ∀ n, t ≤ n → signal k (n + 2 ^ j) = signal k n
+
+/-- Task WC-144. The core, cell by cell: the first signal that reaches a cell which
+starts blank is never "arrive in state 2". Equivalent to the main problem. -/
+def CellsSafe : Prop :=
+  ∀ k n, 3 ≤ k → (∀ m, m < n → signal k m = .none) → signal k n ≠ .arrive 2
+
+/-- Task WC-145. Bridge: the cell picture gives `IteratesSafe` (a dangerous word is one
+where the scan reaches the first blank cell in state 2, and cells past the end of the
+word have received nothing before). -/
+def IteratesSafeFromCells : Prop := CellsTickCorrect → CellsSafe → IteratesSafe
+
+/-- Task WC-146. An explicit period: from cell 3 on, cell `k`'s stream repeats with period
+`2^(k-1)` from tick `2^(k-1) - 4` on. (Result of GPT-6.3 Astra, 2026-12-13.) -/
+def ExplicitPeriod : Prop :=
+  ∀ k n, 3 ≤ k → 2 ^ (k - 1) ≤ n + 4 → signal k (n + 2 ^ (k - 1)) = signal k n
+
+/-- Task WC-147. A deadline for the first signal: the first signal other than `none` that
+reaches cell `k ≥ 3` arrives before tick `2^k - 4`. -/
+def FirstSignalBound : Prop :=
+  ∀ k n, 3 ≤ k → (∀ m, m < n → signal k m = .none) → signal k n ≠ .none → n + 4 < 2 ^ k
+
+/-- Task WC-148. The cell-by-cell core is exactly the word-level core. -/
+def CellsSafeIffIteratesSafe : Prop := CellsSafe ↔ IteratesSafe
+
+/-- Task WC-149. The core with a finite time window per cell: a first signal to cell `k`
+that arrives before tick `2^k - 4` is never "arrive in state 2". Equivalent to the main
+problem (see WC-147, WC-148, WC-150); the column index is still unbounded. -/
+def BoundedCellsSafe : Prop :=
+  ∀ k n, 3 ≤ k → n + 4 < 2 ^ k → (∀ m, m < n → signal k m = .none) → signal k n ≠ .arrive 2
+
+/-- Task WC-150. Bridge: the bounded core gives the cell-by-cell core. -/
+def CellsSafeFromBounded : Prop := BoundedCellsSafe → CellsSafe
+
+/-! ### The counter as one transducer on one periodic word
+
+A cell that receives `none` does not change, so only the other signals (events) matter.
+Read as a machine on event sequences, `cellStep` from a blank cell is a 3-state
+transducer, and the whole core becomes: iterate it on the periodic word `(1 d 2 0)^ω`. -/
+
+/-- The repeating events of cell 3: arrive 1, died, arrive 2, arrive 0. -/
+def cell3Cycle : List Signal := [.arrive 1, .died, .arrive 2, .arrive 0]
+
+/-- `n` periods of cell 3's events. -/
+def cell3Word (n : Nat) : List Signal := (List.replicate n cell3Cycle).flatten
+
+/-- The one-cell machine on event sequences, starting from value `v`: feed the events in
+order and keep the outgoing signals other than `none`. -/
+def transduce : Sym → List Signal → List Signal
+  | _, [] => []
+  | v, e :: es =>
+    let r := cellStep v e
+    (if r.2 = .none then [] else [r.2]) ++ transduce r.1 es
+
+/-- `j` cells further on: the transducer from a blank cell, applied `j` times. -/
+def transduceIter : Nat → List Signal → List Signal
+  | 0, w => w
+  | j + 1, w => transduceIter j (transduce s0 w)
+
+/-- The events (signals other than `none`) that cell `k` receives in ticks `0 … n-1`. -/
+def events (k n : Nat) : List Signal :=
+  ((List.range n).map (signal k)).filter (fun s => decide (s ≠ .none))
+
+/-- Task WC-151. Cell 3 receives arrive 1, died, arrive 2, arrive 0 in turn, from tick 0. -/
+def Cell3Stream : Prop := ∀ n, signal 3 n = cell3Cycle.getD (n % 4) .none
+
+/-- Task WC-152. From cell 3 on, as long as no halt has arrived, a cell's events are the
+transducer applied to the previous cell's events. -/
+def EventsTransduce : Prop :=
+  ∀ k n, 3 ≤ k → (∀ m, m < n → signal k m ≠ .halt) →
+    events (k + 1) n = transduce s0 (events k n)
+
+/-- Task WC-153. The core as one transducer on one periodic word: no iterate of the
+transducer on `(1 d 2 0)ⁿ` begins with arrive 2. Equivalent to the main problem
+(WC-154 with WC-148). -/
+def TransducerSafe : Prop :=
+  ∀ j n, (transduceIter j (cell3Word n)).head? ≠ some (.arrive 2)
+
+/-- Task WC-154. Bridge: the transducer core is the cell-by-cell core. -/
+def TransducerSafeIffCellsSafe : Prop := TransducerSafe ↔ CellsSafe
 
 end Targets
 end WilyCoyote

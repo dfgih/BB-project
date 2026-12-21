@@ -5,10 +5,13 @@
 
 result.json comes from tools/lean_verify.py. For every solved target listed in
 lean/targets.json, its tasks become "checked", and the verdict records who proved it:
-the GitHub account behind the pull request that added the proof file (looked up with
+the GitHub account behind the pull request that added the proof file (or the author of the
+"Submit a Lean proof" issue, from the commit's Submitted-by line) (looked up with
 git history and the GitHub API when available, falling back to the commit author).
 Only target names that exist in lean/targets.json are accepted. Prints what changed."""
-import json, os, pathlib, subprocess, sys, datetime
+import json, os, pathlib, re, subprocess, sys, datetime
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from projects import proof_path, theorem_of
 root = pathlib.Path(__file__).resolve().parent.parent
 res = json.loads(pathlib.Path(sys.argv[1]).read_text())
 date = sys.argv[2] if len(sys.argv) > 2 else datetime.date.today().isoformat()
@@ -23,6 +26,10 @@ def solver_of(path):
     shas = sh("git", "log", "--diff-filter=A", "--format=%H", "--", path).split()
     if not shas: return None, None
     sha = shas[-1]
+    body = sh("git", "log", "-1", "--format=%B", sha)
+    by = re.search(r"^Submitted-by: ([A-Za-z0-9-]+)$", body, flags=re.M)
+    num = re.search(r"^Submission-issue: (\d+)$", body, flags=re.M)
+    if by: return by.group(1), ("issue", int(num.group(1))) if num else None
     repo = os.environ.get("GITHUB_REPOSITORY", "gamer6969795/BB-project")
     try:
         pulls = json.loads(sh("gh", "api", f"repos/{repo}/commits/{sha}/pulls") or "[]")
@@ -36,12 +43,13 @@ tasks = json.loads(tp.read_text())
 changed = []
 for name in res.get("solved", []):
     if name not in targets: continue
-    proof = f"lean/WilyCoyote/Proofs/{name}.lean"
+    proof = proof_path(name)
     verdict = {"by": "Lean (automatic)", "date": date, "target": name, "proof": proof,
-               "theorem": f"WilyCoyote.Solved.{name}"}
+               "theorem": theorem_of(name)}
     solver, pr = solver_of(proof)
     if solver: verdict["solver"] = solver
-    if pr: verdict["pr"] = pr
+    if isinstance(pr, tuple): verdict["issue"] = pr[1]
+    elif pr: verdict["pr"] = pr
     for t in tasks["tasks"]:
         if t["id"] in targets[name]["tasks"] and t["status"] != "checked":
             t["status"] = "checked"; t["verdict"] = verdict; t["verdictDate"] = date

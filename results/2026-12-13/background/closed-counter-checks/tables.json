@@ -1,0 +1,155 @@
+{
+  "snapshot": {
+    "url": "https://wiki.bbchallenge.org/w/index.php?oldid=12701",
+    "checked_utc": "2026-12-12T04:51:25Z"
+  },
+  "new": {
+    "S57": {
+      "table": "1RD3RE4RB1LA4LA5LA6RC_5LA5LA5RC3LA4RB5RB---_3LD4LD3LD3LD4RC5RC3RC_6LE2RE4LD1RB4LD5LD6RE_0RD0RC2LA1LE1RC1RB1RZ",
+      "sha256": "ac3eef2e4ca9c5d63503070558297c165c62b3e2f4f54b55ee2a42587c0b5446",
+      "states": 5,
+      "symbols": 7,
+      "working": 33,
+      "halt": 1,
+      "logical_states": "ECFGH",
+      "logical_symbols": "0123456",
+      "direction": 1,
+      "score": "P(8)+1"
+    },
+    "T66": {
+      "table": "4RE5LB1LA4RA2RA4RA_2RF2RE4LB3RE5LB4LF_2LD4LB1LE3RC2RC4RC_0RC2RC4LD3RA3LD4LD_0LB4LD0LF1LE1RC3RA_0RC1RZ5RA1LF5RF1RD",
+      "sha256": "7594d3abb3ebdb8847a64c876deb19e2cfda9fc2838c9ce3000cc15a02fa1706",
+      "states": 6,
+      "symbols": 6,
+      "working": 35,
+      "halt": 1,
+      "logical_states": "CEFGHI",
+      "logical_symbols": "012345",
+      "direction": 1,
+      "score": "P(20)+2"
+    },
+    "D67": {
+      "table": "4RE5LB1RZ4RA2RA4RA2RC_2RF2RE4LB3RE5LB4LF6RC_2LD4LB1LE3RC2RC4RC3RB_0RC2RC4LD3RA3LD4LD6RC_0LB4LD0LF1LE1RC3RA3LA_0RC6RF5RA1LF6RF5LC6RC",
+      "sha256": "577e3cf6bb99078eda41d1989f55f098cdd9cfecd37041dbee44e941990534fb",
+      "states": 6,
+      "symbols": 7,
+      "working": 41,
+      "halt": 1,
+      "logical_states": "CEFGHI",
+      "logical_symbols": "0123456",
+      "direction": 1,
+      "score": "T^q(2)+3"
+    },
+    "D7": {
+      "table": "2RB2RD2LA3RD3LA2LG6RE_0RE2RE2LB3RC5LB2LB6RE_4RD3LA2RC4RC3RA4RC3LB_0LA2LB1RE3RC------2RC_4LB2LA2RE4RE1LF3RE4RF_6LG5RF0LG1LF------6LG_0RE---5RC1LG1RZ6RD6RE",
+      "sha256": "7dd639027c0a4ce0809ac26090976b1b73ffedd16bd19d94a2bba2aa3d235046",
+      "states": 7,
+      "symbols": 7,
+      "working": 43,
+      "halt": 1,
+      "logical_states": "EGCDFHI",
+      "logical_symbols": "0123456",
+      "direction": 1,
+      "score": "P^(W-1)(3)+2"
+    },
+    "E8": {
+      "table": "1RB4LE3RH3RA4LH5LG2LG_2LC3LH6LH3RB4LD3RF6RB_0LD3LD3LA3RC4LD3RA6RC_4RC3RB---3LD1RE---6LD_4RA4LE---0RF5RA4LE1RE_0LD1LF5LE5LG4LD---1RF_6LH6RB---3LG1LF1LZ6LG_0RB3RC---1LD3LG3LG2LG",
+      "sha256": "c47b7bf0721424e58a44ae62ae7c27da17c105527c64331e093c4494a81a72db",
+      "states": 8,
+      "symbols": 7,
+      "working": 49,
+      "halt": 1,
+      "logical_states": "AEGFHICD",
+      "logical_symbols": "0162453",
+      "direction": -1,
+      "score": "Q^(N+1)(3)+2"
+    },
+    "F9": {
+      "table": "1RB4LE3RH3RA4LH5LG2LG_2LC3LH6LH3RB4LD3RF6RB_0LD3LD3LA3RC4LD3RA6RC_4RC3RB---3LD1RE---6LD_4RA4LE---0RF5RA4LE1RE_0LD2LF5LE5LG4LD---1RF_6LH6RB---3LG2LF1LZ6LG_0RB3RC2LI1LD3LG3LG2LG_4RA1LI---1LI1LI1LI---",
+      "sha256": "35f8fc6a01c32a8366e2c7d8180b33662f427c12ea93db49a1352dddbd6e554d",
+      "states": 9,
+      "symbols": 7,
+      "working": 55,
+      "halt": 1,
+      "logical_states": "AEGFHICDJ",
+      "logical_symbols": "0162453",
+      "direction": -1,
+      "score": "R^(N+1)(1)+3"
+    },
+    "L10": {
+      "table": "1LE5RA2LA6RC---1LC---_5LD5LD6RA6RB3LD5RB6RB_3RD3LE2RC3RC---4RB3RJ_0LE2LG1RF6RC5RC5LD6LD_5RE2RD2LE3LE4RF2LI3RD_4LG2LE2RF3RF1LH5LF3RJ_0RF2RF2LG3LG4RF2LA1RB_6RD1RZ0LI1LH1LH6LF4RI_0RF2RC5RC1LI4RF5LJ6RB_4LI6LD1LH1LH1LH5RJ6RJ",
+      "sha256": "2a7898fde1b38cb113fe8a902ea9551214052e9662d09923acb4d4c783108695",
+      "states": 10,
+      "symbols": 7,
+      "working": 66,
+      "halt": 1,
+      "logical_states": "ABCDEFGHIJ",
+      "logical_symbols": "0123456",
+      "direction": 1,
+      "score": "A_(K-2)(2)+1"
+    }
+  },
+  "baseline": {
+    "W57": {
+      "table": "1LB3RA1LC2RB3LD5RA2RB_5LD6LA4LD3LE4LA5LB2RB_3RA1LA6LC2RC4LC2RD2RC_5RA3RD1LB1LD3LD5RE4LC_6RA5RE6RB0LE5RE2RE1RZ",
+      "sha256": "3a8d93d967471cf28a4cddc5e805a5115208ca6cb9f19486b778ccf5f9757d91",
+      "states": 5,
+      "symbols": 7,
+      "working": 34,
+      "halt": 1,
+      "logical_states": "ABCDE",
+      "logical_symbols": "0123456",
+      "direction": 1,
+      "wiki_lower": "> f_{\\omega^2+1}(f_{\\omega^2}(4))"
+    },
+    "W66": {
+      "table": "1LC1LE2LD4LB4RF3RA_1RZ5RA4RB5RB1RB2RA_1RB4LD1RC2LA4LE1LD_4RF5RF2RB5RF2LD3LD_0RF4RF4RF3LE2LE3LE_0LC5LC4RF5RF4LC5RF",
+      "sha256": "c393189bb2b7cf987ee223333679bf9a0f316abefed9b986eee61f0b8f159931",
+      "states": 6,
+      "symbols": 6,
+      "working": 35,
+      "halt": 1,
+      "logical_states": "ABCDEF",
+      "logical_symbols": "012345",
+      "direction": 1,
+      "wiki_lower": "> f_{\\varepsilon_0}(90)"
+    },
+    "W76": {
+      "table": "1LC---4LA---2LA5RB_2LB---5RC---0RF1RG_3LG5RA4RC2LA2RC1LB_2RB1RZ4LD---2LD2LE_0RB1RB3LE---5RF5RF_2RG1LA4RF4LD2RF---_0LD0RG3LG2LA0LE0LD",
+      "sha256": "59b1fa51e6f189966ea72a2377bfab0acecedd5df3aad3537e82e50555a7fb1f",
+      "states": 7,
+      "symbols": 6,
+      "working": 34,
+      "halt": 1,
+      "logical_states": "ABCDEFG",
+      "logical_symbols": "012345",
+      "direction": 1,
+      "wiki_lower": "> f_{\\varepsilon_0}^2(f_{\\omega^{\\omega^{\\omega+2}+1}}(10 \\uparrow\\uparrow 9))"
+    },
+    "W8": {
+      "table": "1RB---3RH3RA------2LG_2LC3LH6LH3RB---3RF6RB_0LD3LD3LA3RC---3RA6RC_4RC3RB---3LD1RE---6LD_---------0RF------1RE_0LD------5LG------1RF_6LH6RB---3LG------6LG_0RB3RC---1LD------2LG",
+      "sha256": "34d6f9da5f6c6df9cc747b71c1479949174c776bd6fde1791b1ab9086aa68cf1",
+      "states": 8,
+      "symbols": 7,
+      "working": 34,
+      "halt": 0,
+      "logical_states": "AEGFHICD",
+      "logical_symbols": "0162453",
+      "direction": -1,
+      "wiki_lower": "> f_{\\psi_0(\\Omega^{20})}(10^{10}) + 100"
+    },
+    "W10": {
+      "table": "1RB---2LA6RC---------_2RC---0RF------------_3RD3LE2RC3RC---------_0LE2LG1RF6RC---------_0RF2RD2LE3LE---2LI3RD_4LG2LE2RF3RF1LH------_0RF2RF2LG3LG---2LA---_0LJ---0LI1LH---------_0RF---5RC1LI---------_---0RB---------------",
+      "sha256": "d3179887e81112aefc959f637b18ee3be257b0d83dc69eea08af7d37e2b9f348",
+      "states": 10,
+      "symbols": 7,
+      "working": 36,
+      "halt": 0,
+      "logical_states": "ABCDEFGHIJ",
+      "logical_symbols": "0123456",
+      "direction": 1,
+      "wiki_lower": "> f_{\\psi_0(\\Omega^\\omega)}^4(f_{\\zeta_0}(10^{10})) + 100"
+    }
+  },
+  "scope": "Historical comparison and proof-dependency tables. None is proposed as a new result in this release."
+}

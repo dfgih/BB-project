@@ -1,0 +1,303 @@
+{
+  "N56B": {
+    "table": "3RE4LA5LA0RB4LA1RE_2RD5LC5RB3LC4RB2RB_3RE4RB5LC1LC4LC5RE_3LA4LA5RC3LA4RD2RD_2LB0LC1RZ1LE5RD0RB",
+    "sha256": "e8a642a30ab878c66297cf007145132f1ca463b7a834a340e9fa6b3ded733460",
+    "logical": "GCEFH",
+    "states": 5,
+    "symbols": 6,
+    "work": 29,
+    "halt": "Z",
+    "colors": "14250",
+    "fences": "5",
+    "entry": [
+      866,
+      18,
+      -6,
+      "25",
+      [
+        0,
+        0,
+        16,
+        16
+      ],
+      0,
+      1
+    ],
+    "budgets": [
+      "5x6"
+    ]
+  },
+  "N65B": {
+    "table": "2LF2RB2RE1LA1RZ_4RC2LF4RB3LF1RB_3LD4LD4RC3LD1RC_1RE4LD4LD3RB2LD_0RF0LA3RB1LE0RC_4RA4LF4LA3RE2LF",
+    "sha256": "c7d8180363e645628c6e0e90fb57f33795ef69be61e113c373b833842dfeddf4",
+    "logical": "ECFGHX",
+    "states": 6,
+    "symbols": 5,
+    "work": 29,
+    "halt": "Z",
+    "colors": "11403",
+    "fences": "2",
+    "entry": [
+      2474,
+      14,
+      -4,
+      "42",
+      [
+        0,
+        6
+      ],
+      8,
+      2
+    ],
+    "budgets": [
+      "6x5"
+    ]
+  },
+  "N65Bto75": {
+    "table": "2LF2RB2RE1LA1RZ_4RC2LF4RB3LF1RB_3LD4LD4RC3LD1RC_1RE4LD4LD3RB2LD_0RF0LA3RB1LE0RC_4RA4LF4LA3RE2LF_---------------",
+    "sha256": "f125f1bf5ec24a6796f65c6e10a4af0b97f0f514a63198bec9a484b53ae1da58",
+    "logical": "ECFGHXY",
+    "states": 7,
+    "symbols": 5,
+    "work": 29,
+    "halt": "Z",
+    "colors": "11403",
+    "fences": "2",
+    "entry": [
+      2474,
+      14,
+      -4,
+      "42",
+      [
+        0,
+        6
+      ],
+      8,
+      2
+    ],
+    "budgets": [
+      "7x5"
+    ]
+  },
+  "P57B": {
+    "table": "0RE5LA5RB1LA3RE4LA6RE_1RC5LA---3LA5RB1RB1LD_3LD4LD6RD3LD5RC1RC3RE_0RA5LD4LD4RB3RE4LD2RE_4LC2LB0LA1LE6RC4RB1RZ",
+    "sha256": "24c1a15d584e6cacb0606f48a76a19efaa13a305698f6b25679418abf64dd02b",
+    "logical": "ECFGH",
+    "states": 5,
+    "symbols": 7,
+    "work": 33,
+    "halt": "Z",
+    "colors": "25164",
+    "fences": "60",
+    "entry": [
+      604,
+      12,
+      -3,
+      "26",
+      [
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      1,
+      1
+    ],
+    "budgets": [
+      "5x7"
+    ]
+  },
+  "H66": {
+    "table": "2LB3LA1RC0RD2RA1RZ_4RD5LC2LD3LC5RB4RB_3RF1RF5RB1LC5LC4LC_3LE4LE2RA3LE5RD4RD_3RF2RF4LE0RB5LE4LE_1LA4RC0LC1LF1RD0RB",
+    "sha256": "47fe046b48ac6eaee71441c11d5c01602401e6727cd001391f968ee8dd1b8a3e",
+    "logical": "BCEFGH",
+    "states": 6,
+    "symbols": 6,
+    "work": 35,
+    "halt": "Z",
+    "colors": "25410",
+    "fences": "1",
+    "entry": [
+      242,
+      8,
+      -1,
+      "521414141",
+      [],
+      0,
+      6
+    ],
+    "budgets": [
+      "6x6"
+    ]
+  },
+  "B28": {
+    "table": "5RB3RE4LA1RB2RE5LA4LA_5RD5LC---3LC6RB5RB---_4RA3RE6RB1LC4RE5LC4LC_3LA4LA---3LA6RD5RD---_------0LC1LE4RD1RB---",
+    "sha256": "62642605d454a63ddeabc0c9d12788e1755de6b698634c92bc5de429cdbc3eba",
+    "logical": "GCEFH",
+    "states": 5,
+    "symbols": 7,
+    "work": 28,
+    "halt": "undefined",
+    "colors": "26541",
+    "fences": "4",
+    "entry": [
+      3190,
+      14,
+      -7,
+      "4",
+      [
+        0,
+        7,
+        0
+      ],
+      2,
+      2
+    ],
+    "budgets": [
+      "BBi28"
+    ]
+  },
+  "N56Bi": {
+    "table": "3RE4LA5LA0RB4LA1RE_2RD5LC5RB3LC4RB2RB_3RE4RB5LC1LC4LC5RE_3LA4LA5RC3LA4RD2RD_2LB0LC---1LE5RD0RB",
+    "sha256": "9c9c94d748b11ff46f2b4c1c384dbf491f28b4fcf832be3e182b34b9ba28ede3",
+    "logical": "GCEFH",
+    "states": 5,
+    "symbols": 6,
+    "work": 29,
+    "halt": "undefined",
+    "colors": "14250",
+    "fences": "5",
+    "entry": [
+      866,
+      18,
+      -6,
+      "25",
+      [
+        0,
+        0,
+        16,
+        16
+      ],
+      0,
+      1
+    ],
+    "budgets": [
+      "BBi29",
+      "BBi30"
+    ]
+  },
+  "Z31i": {
+    "table": "6RC5LB---3LB5RA6RA---_0RE3RE5RA1LB4RE4LB5LB_3LD4LD---3LD5RC6RC---_2RB3RE4LD1RA2RE4LD5LD_4LF6RA0LB1LE4RC1RA---_------------3RE------",
+    "sha256": "da18dff6a00875f30dc9fcf3887d9d2bdade57fc3be877297ea67079a20b3aa3",
+    "logical": "CEFGHX",
+    "states": 6,
+    "symbols": 7,
+    "work": 31,
+    "halt": "undefined",
+    "colors": "25641",
+    "fences": "40",
+    "entry": [
+      824,
+      10,
+      -4,
+      "24",
+      [
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      0,
+      1
+    ],
+    "budgets": [
+      "BBi31"
+    ]
+  },
+  "X32": {
+    "table": "5RC5LB---3LB6RA5RA---_3RE1RE6RA1LB---5LB4LB_3LD4LD---3LD6RC5RC---_3RE---4LD0RA2RE5LD4LD_1LF5RB0LB1LE4RC0RA---_2RB3LF---0RC---2RF---",
+    "sha256": "1b5399ed062c8bfc90fec2ffb120a3015b642748cde51e6e9dfc47afc1030a78",
+    "logical": "CEFGHB",
+    "states": 6,
+    "symbols": 7,
+    "work": 32,
+    "halt": "undefined",
+    "colors": "26540",
+    "fences": "1",
+    "entry": [
+      159,
+      9,
+      -3,
+      "21515151",
+      [
+        0,
+        0,
+        0
+      ],
+      0,
+      1
+    ],
+    "budgets": [
+      "BBi32"
+    ]
+  },
+  "X33W": {
+    "table": "3LD4LD---3LD6RA5RA---_5RA5LC---3LC6RB5RB---_---1RE6RB1LC3RE5LC4LC_4RF2RE4LD4RB3RE5LD4LD_1LF6RC0LC1LE1RA4RB---_---3LF---4RA1RC---2RF",
+    "sha256": "5e626eccbaa99db478c5b906b23e38f9f985726a537401d075674d912d8cf96a",
+    "logical": "FCEGHB",
+    "states": 6,
+    "symbols": 7,
+    "work": 33,
+    "halt": "undefined",
+    "colors": "26514",
+    "fences": "1",
+    "entry": [
+      123,
+      5,
+      -2,
+      "41",
+      [
+        0,
+        1,
+        1
+      ],
+      0,
+      2
+    ],
+    "budgets": [
+      "BBi33"
+    ]
+  },
+  "X34D": {
+    "table": "5RB2RE4LA4RB3RE5LA4LA_5RD5LC---3LC6RB5RB---_2RC1RE6RB1LC3RE5LC4LC_3LA4LA---3LA6RD5RD---_1LF6RC0LC1LE1RD4RB---_---3LF1RC4RD------2RF",
+    "sha256": "472631662719aa9fa5539e9b6fed715977cdecce91ff758ceb861bb64a5c3a83",
+    "logical": "GCEFHB",
+    "states": 6,
+    "symbols": 7,
+    "work": 34,
+    "halt": "undefined",
+    "colors": "26514",
+    "fences": "1",
+    "entry": [
+      53,
+      3,
+      -4,
+      "2216161",
+      [],
+      0,
+      1
+    ],
+    "budgets": [
+      "BBi34",
+      "BBi35",
+      "BBi36",
+      "BBi37",
+      "BBi38",
+      "BBi39",
+      "BBi40"
+    ]
+  }
+}

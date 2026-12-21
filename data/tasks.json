@@ -13,7 +13,70 @@
     "wiki": "https://wiki.bbchallenge.org/wiki/Wily_Coyote",
     "bbch": "https://bbchallenge.org/1RB2LA1LA_2LA0RA2RC_---0LC2RA&status=undecided"
    },
-   "active": true
+   "active": true,
+   "ns": "WilyCoyote",
+   "proofs": "lean/WilyCoyote/Proofs",
+   "statements": "lean/WilyCoyote/Targets.lean",
+   "machineFile": "lean/WilyCoyote/Machine.lean",
+   "lemmas": "WilyCoyote.Lemmas",
+   "explain": "explain.html",
+   "explainLabel": "What is Wily Coyote?",
+   "imports": "WilyCoyote modules",
+   "model": "lists left and right hold the visited cells, nearest first",
+   "leanSetup": "Lean 4 v4.36.0, core only (no Mathlib)",
+   "directions": {
+    "title": "Where a proof could come from",
+    "lede": "The reduction is done: the open problem is one statement, CellsSafe (WC-144). A tick is a chain of identical one-cell machines, each cell's stream of signals is a fixed function of the previous cell's, and the machine halts only if a blank cell's first signal is “arrive in state 2”. Two ideas look most promising.",
+    "items": [
+     {
+      "title": "A better way to compress the streams",
+      "text": "Each cell's stream, for all time, fits in a few thousand blocks: cell 100 repeats every 2⁴³ ticks but takes about 27,000 blocks to write down. The count still grows, roughly doubling every 15 to 20 cells. Find an encoding in which the cell rule acts with finitely many cases, and a computer can check every case once: that would be a proof.",
+      "links": [
+       [
+        "Research notes",
+        "https://github.com/gamer6969795/BB-project/blob/main/research/counter-structure.md"
+       ],
+       [
+        "Exact stream simulator",
+        "https://github.com/gamer6969795/BB-project/blob/main/tools/compressed_streams.py"
+       ],
+       [
+        "Task WC-144",
+        "#WC-144"
+       ]
+      ]
+     },
+     {
+      "title": "A property the cell rule preserves",
+      "text": "Find a property of signal streams that cell 3's stream has, that the cell rule keeps from each cell to the next, and that rules out “arrive in state 2” as a blank cell's first signal. Clues: danger needs the word to end in 1 1 1, and at the right edge the scan has always arrived the safe way round (state 0 meets a 1, state 1 meets a 2).",
+      "links": [
+       [
+        "Research notes",
+        "https://github.com/gamer6969795/BB-project/blob/main/research/counter-structure.md"
+       ],
+       [
+        "Streams follow streams (WC-142)",
+        "#WC-142"
+       ],
+       [
+        "Task WC-144",
+        "#WC-144"
+       ]
+      ]
+     }
+    ],
+    "ruledOut": "Already ruled out: a finite-state encoding of the tick count, a local invariant on the word's ending, and a bounded number of blocks in the simple encoding. Wily Coyote has been simulated to about 10¹⁶⁶ steps without halting, so more simulation will not settle it. Outside this board, about twenty rounds of sessions with Aristotle and GPT models (a different word-map model of the machine) proved many correct facts but no reduction: each open statement they left is as hard as the original question. Their dead ends are listed so they are not retried.",
+    "ruledOutLinks": [
+     [
+      "Dead ends from the outside AI sessions",
+      "https://github.com/gamer6969795/BB-project/blob/main/research/dead-ends.md"
+     ],
+     [
+      "Round 30 checks",
+      "https://github.com/gamer6969795/BB-project/tree/main/research/round30"
+     ]
+    ]
+   }
   }
  ],
  "areas": [
@@ -361,7 +424,7 @@
   {
    "id": "WC-079",
    "area": "Growth",
-   "status": "conjecture",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-076"
@@ -373,12 +436,22 @@
    "checker": "Automatic: a theorem WilyCoyote.Solved.WidthLowerBound with exactly the type WilyCoyote.Targets.WidthLowerBound, standard axioms only. Merged and recorded with no human step.",
    "project": "wily-coyote",
    "proposedBy": "seed",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "WidthLowerBound",
+    "proof": "lean/WilyCoyote/Proofs/WidthLowerBound.lean",
+    "theorem": "WilyCoyote.Solved.WidthLowerBound",
+    "solver": "rorogamin",
+    "issue": 51
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-080",
    "area": "Growth",
-   "status": "conjecture",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-076"
@@ -390,7 +463,17 @@
    "checker": "Automatic: a theorem WilyCoyote.Solved.WidthUpperBound with exactly the type WilyCoyote.Targets.WidthUpperBound, standard axioms only. Merged and recorded with no human step.",
    "project": "wily-coyote",
    "proposedBy": "seed",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "WidthUpperBound",
+    "proof": "lean/WilyCoyote/Proofs/WidthUpperBound.lean",
+    "theorem": "WilyCoyote.Solved.WidthUpperBound",
+    "solver": "rorogamin",
+    "issue": 52
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-081",
@@ -735,18 +818,31 @@
   {
    "id": "WC-106",
    "area": "Counter",
-   "status": "conjecture",
+   "status": "checked",
    "tier": 3,
-   "deps": [],
+   "deps": [
+    "WC-130",
+    "WC-127"
+   ],
    "title": "A B-visit can only put B on a 2 at the end if its word is Dangerous (BVisitDanger)",
-   "body": "Run on its own (nothing to the left, blanks to the right), a B-visit to a word without 0s can put B on a 2 at the right end only if the 4-state danger automaton accepts the word. Checked on all 32,766 such words up to length 14, and the automaton matches brute force on all 131,070 words up to length 16 (tools/check_danger.py). The automaton reads the same backwards; induction along the word.",
+   "body": "Run on its own (nothing to the left, blanks to the right), a B-visit to a word without 0s can put B on a 2 at the right end only if the 4-state danger automaton accepts the word. Checked on all 32,766 such words up to length 14, and the automaton matches brute force on all 131,070 words up to length 16 (tools/check_danger.py). The automaton reads the same backwards; induction along the word. Split: the B-visit is a scan; see ScanStep0–2, ScanReach, the exit targets, VisitWordCorrect and the bridge WC-130.",
    "target": "BVisitDanger",
    "deliver": "lean/WilyCoyote/Proofs/BVisitDanger.lean",
    "checker": "Automatic: a theorem WilyCoyote.Solved.BVisitDanger with exactly the type WilyCoyote.Targets.BVisitDanger, standard axioms only. Merged and recorded with no human step.",
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "BVisitDanger",
+    "proof": "lean/WilyCoyote/Proofs/BVisitDanger.lean",
+    "theorem": "WilyCoyote.Solved.BVisitDanger",
+    "solver": "rorogamin",
+    "issue": 35
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-107",
@@ -777,18 +873,32 @@
   {
    "id": "WC-108",
    "area": "Counter",
-   "status": "conjecture",
+   "status": "checked",
    "tier": 3,
-   "deps": [],
+   "deps": [
+    "WC-140",
+    "WC-137",
+    "WC-138"
+   ],
    "title": "Every visit starts in B or as the harmless 3-step C-visit (EntryShape)",
-   "body": "Prove that from step 6 on, whenever the head steps from cell 0 onto cell 1, the state is B, or it is C reading a 2 with a nonzero cell after it. The C case then lasts exactly 3 steps (cVisit in Lemmas.lean). Held for every visit up to 3 × 10⁹ steps; the only exception is the C-visit at step 5.",
+   "body": "Prove that from step 6 on, whenever the head steps from cell 0 onto cell 1, the state is B, or it is C reading a 2 with a nonzero cell after it. The C case then lasts exactly 3 steps (cVisit in Lemmas.lean). Held for every visit up to 3 × 10⁹ steps; the only exception is the C-visit at step 5. Split: the trip rule (WC-137) plus the computed visit, bridge WC-140.",
    "target": "EntryShape",
    "deliver": "lean/WilyCoyote/Proofs/EntryShape.lean",
    "checker": "Automatic: a theorem WilyCoyote.Solved.EntryShape with exactly the type WilyCoyote.Targets.EntryShape, standard axioms only. Merged and recorded with no human step.",
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "EntryShape",
+    "proof": "lean/WilyCoyote/Proofs/EntryShape.lean",
+    "theorem": "WilyCoyote.Solved.EntryShape",
+    "solver": "rorogamin",
+    "issue": 49
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-109",
@@ -813,7 +923,7 @@
   {
    "id": "WC-110",
    "area": "Bridges",
-   "status": "open",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-105",
@@ -830,26 +940,49 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-12",
+    "target": "NeverBTwoFromVisits",
+    "proof": "lean/WilyCoyote/Proofs/NeverBTwoFromVisits.lean",
+    "theorem": "WilyCoyote.Solved.NeverBTwoFromVisits",
+    "solver": "dfgih",
+    "pr": 22
+   },
+   "verdictDate": "2026-12-12"
   },
   {
    "id": "WC-111",
    "area": "Counter",
-   "status": "conjecture",
+   "status": "checked",
    "tier": 3,
    "deps": [
     "WC-105",
-    "WC-108"
+    "WC-108",
+    "WC-139",
+    "WC-137",
+    "WC-138"
    ],
    "title": "The machine follows the counter's tick (MachineFollowsTick)",
-   "body": "Prove that from step 17 on, every B-visit of the machine starts on a word of Counter: the words obtained from 1 2 2 by repeatedly applying Tick (an isolated B-visit, then the 3-step C-step). Held for every visit up to 3 × 10⁹ steps: all 22,357 ticks match (tools/check_counter_tick.c). The frame lemma (WC-105) turns each real B-visit into the isolated one; EntryShape (WC-108) makes each C-visit the C-step.",
+   "body": "Prove that from step 17 on, every B-visit of the machine starts on a word of Counter: the words obtained from 1 2 2 by repeatedly applying Tick (an isolated B-visit, then the 3-step C-step). Held for every visit up to 3 × 10⁹ steps: all 22,357 ticks match (tools/check_counter_tick.c). The frame lemma (WC-105) turns each real B-visit into the isolated one; EntryShape (WC-108) makes each C-visit the C-step. Split: the trip rule (WC-137), MachineVisitIsBVisit (WC-138) and the computed visit, bridge WC-139.",
    "target": "MachineFollowsTick",
    "deliver": "lean/WilyCoyote/Proofs/MachineFollowsTick.lean",
    "checker": "Automatic: a theorem WilyCoyote.Solved.MachineFollowsTick with exactly the type WilyCoyote.Targets.MachineFollowsTick, standard axioms only. Merged and recorded with no human step.",
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
-   "critical": true
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "MachineFollowsTick",
+    "proof": "lean/WilyCoyote/Proofs/MachineFollowsTick.lean",
+    "theorem": "WilyCoyote.Solved.MachineFollowsTick",
+    "solver": "rorogamin",
+    "issue": 50
+   },
+   "verdictDate": "2026-12-13"
   },
   {
    "id": "WC-112",
@@ -859,10 +992,12 @@
    "deps": [
     "WC-114",
     "WC-115",
-    "WC-118"
+    "WC-118",
+    "WC-134",
+    "WC-133"
    ],
    "title": "The core, about words only: no word of the counter is dangerous (CounterSafe)",
-   "body": "Prove that no word in Counter is accepted by the 4-state danger automaton. This is the whole open problem with the machine stripped away: only words, the Tick step and a small automaton. Held for the first 22,359 counter words (to 3 × 10⁹ machine steps). Useful facts: the automaton reads the same backwards, so a word ending in 2 2 or 2 1 1 is never dangerous, and 87% of counter words end that way; a tick only rewrites the cells its B-visit reaches, and only 29 of 44,718 visits came within 2 cells of the right end. Reduced: CounterSafe follows from DeepTicksSafe (WC-118) by counterSafe_of_deep in Lemmas.lean, so WC-118 is now the core.",
+   "body": "Prove that no word in Counter is accepted by the 4-state danger automaton. This is the whole open problem with the machine stripped away: only words, the Tick step and a small automaton. Held for the first 22,359 counter words (to 3 × 10⁹ machine steps). Useful facts: the automaton reads the same backwards, so a word ending in 2 2 or 2 1 1 is never dangerous, and 87% of counter words end that way; a tick only rewrites the cells its B-visit reaches, and only 29 of 44,718 visits came within 2 cells of the right end. Reduced: CounterSafe follows from DeepTicksSafe (WC-118) by counterSafe_of_deep in Lemmas.lean, so WC-118 is now the core. Second route: CounterSafeFromIterates (WC-134) with the core stated as one explicit function, IteratesSafe (WC-133).",
    "target": "CounterSafe",
    "deliver": "lean/WilyCoyote/Proofs/CounterSafe.lean",
    "checker": "Automatic: a theorem WilyCoyote.Solved.CounterSafe with exactly the type WilyCoyote.Targets.CounterSafe, standard axioms only. Merged and recorded with no human step.",
@@ -1018,7 +1153,989 @@
    "project": "wily-coyote",
    "proposedBy": "seed",
    "added": "2026-12-12",
+   "critical": true,
+   "notes": [
+    "Research notes (2026-12-13, experiments, not proofs): the iterates behave as a binary counter at the low end (alternating 12/21 digit pairs, provably never dangerous), feeding a slow, irregular high-level process that only deep ticks change (about 4 per doubling of n; 79 up to n = 2^21). No iterate is dangerous up to n = 2^21. Details: research/counter-structure.md; reproduce with tools/iterate_ticks.c."
+   ]
+  },
+  {
+   "id": "WC-119",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [],
+   "title": "Scan, one cell in automaton state 0 (ScanStep0)",
+   "body": "The B-visit is a left-to-right scan. Prove the step from one new cell to the next when the danger automaton is in state 0 (the head is in state B). It takes at most 3 steps and only looks one cell back, so it is a short case analysis on the next symbol and the cell behind the head. Checked in the exact Lean tape model on every word up to length 9 (2,272 cases across the three ScanStep targets) and in the Lean kernel on 40 random instances.",
+   "target": "ScanStep0",
+   "deliver": "lean/WilyCoyote/Proofs/ScanStep0.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.ScanStep0 with exactly the type WilyCoyote.Targets.ScanStep0, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ScanStep0",
+    "proof": "lean/WilyCoyote/Proofs/ScanStep0.lean",
+    "theorem": "WilyCoyote.Solved.ScanStep0",
+    "solver": "rorogamin",
+    "issue": 36
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-120",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [],
+   "title": "Scan, one cell in automaton state 1 (ScanStep1)",
+   "body": "As ScanStep0, for automaton state 1 (the head is in state A on the new cell, and steps back one cell first). At most 3 steps. Checked in the exact Lean tape model.",
+   "target": "ScanStep1",
+   "deliver": "lean/WilyCoyote/Proofs/ScanStep1.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.ScanStep1 with exactly the type WilyCoyote.Targets.ScanStep1, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ScanStep1",
+    "proof": "lean/WilyCoyote/Proofs/ScanStep1.lean",
+    "theorem": "WilyCoyote.Solved.ScanStep1",
+    "solver": "rorogamin",
+    "issue": 37
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-121",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [],
+   "title": "Scan, one cell in automaton state 2 (ScanStep2)",
+   "body": "As ScanStep0, for automaton state 2 (the head is in state C on the new cell). At most 3 steps. Checked in the exact Lean tape model.",
+   "target": "ScanStep2",
+   "deliver": "lean/WilyCoyote/Proofs/ScanStep2.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.ScanStep2 with exactly the type WilyCoyote.Targets.ScanStep2, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ScanStep2",
+    "proof": "lean/WilyCoyote/Proofs/ScanStep2.lean",
+    "theorem": "WilyCoyote.Solved.ScanStep2",
+    "solver": "rorogamin",
+    "issue": 38
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-122",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [
+    "WC-123",
+    "WC-119",
+    "WC-120",
+    "WC-121"
+   ],
+   "title": "The scan reaches every cell (ScanReach)",
+   "body": "A B-visit to u ++ rest reaches scanCfg u rest while the automaton is alive on u (or has just died). Follows from the three ScanStep targets by induction on u, see the bridge WC-123.",
+   "target": "ScanReach",
+   "deliver": "lean/WilyCoyote/Proofs/ScanReach.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.ScanReach with exactly the type WilyCoyote.Targets.ScanReach, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ScanReach",
+    "proof": "lean/WilyCoyote/Proofs/ScanReach.lean",
+    "theorem": "WilyCoyote.Solved.ScanReach",
+    "solver": "rorogamin",
+    "issue": 39
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-123",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [
+    "WC-119",
+    "WC-120",
+    "WC-121"
+   ],
+   "title": "Bridge: the one-cell steps give ScanReach (ScanReachFromSteps)",
+   "body": "Prove ScanStep0 → ScanStep1 → ScanStep2 → ScanReach: induction on u, adding one cell at a time (use List.dropLast and getLast facts from core).",
+   "target": "ScanReachFromSteps",
+   "deliver": "lean/WilyCoyote/Proofs/ScanReachFromSteps.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.ScanReachFromSteps with exactly the type WilyCoyote.Targets.ScanReachFromSteps, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ScanReachFromSteps",
+    "proof": "lean/WilyCoyote/Proofs/ScanReachFromSteps.lean",
+    "theorem": "WilyCoyote.Solved.ScanReachFromSteps",
+    "solver": "rorogamin",
+    "issue": 31
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-124",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [],
+   "title": "Exit once the automaton dies (ScanExitDead)",
+   "body": "When the automaton dies (only possible on a 2 after state 2), the head is in state A and sweeps straight back to cell 0, swapping every cell, in at most u.length + 3 steps, leaving visitWord (u ++ rest). Checked in the exact Lean tape model on 3,487 cases (all words up to length 11).",
+   "target": "ScanExitDead",
+   "deliver": "lean/WilyCoyote/Proofs/ScanExitDead.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.ScanExitDead with exactly the type WilyCoyote.Targets.ScanExitDead, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ScanExitDead",
+    "proof": "lean/WilyCoyote/Proofs/ScanExitDead.lean",
+    "theorem": "WilyCoyote.Solved.ScanExitDead",
+    "solver": "rorogamin",
+    "issue": 40
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-125",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 1,
+   "deps": [],
+   "title": "Exit at the end of a word ending in automaton state 0 (ScanExitEnd0)",
+   "body": "B reads the blank past the end, writes 2 and the head sweeps back: w.length + 1 steps, leaving visitWord w. Checked in the exact Lean tape model on 144 words.",
+   "target": "ScanExitEnd0",
+   "deliver": "lean/WilyCoyote/Proofs/ScanExitEnd0.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.ScanExitEnd0 with exactly the type WilyCoyote.Targets.ScanExitEnd0, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ScanExitEnd0",
+    "proof": "lean/WilyCoyote/Proofs/ScanExitEnd0.lean",
+    "theorem": "WilyCoyote.Solved.ScanExitEnd0",
+    "solver": "rorogamin",
+    "issue": 26
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-126",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [],
+   "title": "Exit at the end of a word ending in automaton state 1 (ScanExitEnd1)",
+   "body": "The head is in A on the blank past the end; it takes w.length + 11 steps, adds four cells (the word ends 2 1 1 2 2) and sweeps back. Checked in the exact Lean tape model on 232 words.",
+   "target": "ScanExitEnd1",
+   "deliver": "lean/WilyCoyote/Proofs/ScanExitEnd1.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.ScanExitEnd1 with exactly the type WilyCoyote.Targets.ScanExitEnd1, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ScanExitEnd1",
+    "proof": "lean/WilyCoyote/Proofs/ScanExitEnd1.lean",
+    "theorem": "WilyCoyote.Solved.ScanExitEnd1",
+    "solver": "rorogamin",
+    "issue": 41
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-127",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [
+    "WC-128",
+    "WC-122",
+    "WC-124",
+    "WC-125",
+    "WC-126"
+   ],
+   "title": "The B-visit, computed (VisitWordCorrect)",
+   "body": "On a word without 0s that is not dangerous, a B-visit leaves exactly visitWord w. Checked against the real visit on all 15,773 words up to length 13. Follows from the scan pieces by the bridge WC-128.",
+   "target": "VisitWordCorrect",
+   "deliver": "lean/WilyCoyote/Proofs/VisitWordCorrect.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.VisitWordCorrect with exactly the type WilyCoyote.Targets.VisitWordCorrect, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "VisitWordCorrect",
+    "proof": "lean/WilyCoyote/Proofs/VisitWordCorrect.lean",
+    "theorem": "WilyCoyote.Solved.VisitWordCorrect",
+    "solver": "rorogamin",
+    "issue": 42
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-128",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [
+    "WC-122",
+    "WC-124",
+    "WC-125",
+    "WC-126"
+   ],
+   "title": "Bridge: the scan pieces give VisitWordCorrect (VisitWordFromScan)",
+   "body": "Prove ScanReach → ScanExitDead → ScanExitEnd0 → ScanExitEnd1 → VisitWordCorrect: split on whether the automaton dies on w (take the first dead prefix) or ends in state 0 or 1, and join the two runs with run_add-style facts for runP.",
+   "target": "VisitWordFromScan",
+   "deliver": "lean/WilyCoyote/Proofs/VisitWordFromScan.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.VisitWordFromScan with exactly the type WilyCoyote.Targets.VisitWordFromScan, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "VisitWordFromScan",
+    "proof": "lean/WilyCoyote/Proofs/VisitWordFromScan.lean",
+    "theorem": "WilyCoyote.Solved.VisitWordFromScan",
+    "solver": "rorogamin",
+    "issue": 32
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-129",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [
+    "WC-122"
+   ],
+   "title": "A visit to a dangerous word never comes back (VisitDangerHalts)",
+   "body": "If a B-visit to a word without 0s gets back to cell 0, the word is not dangerous. With ScanReach: on a dangerous word the scan reaches the blank past the end in state C, and C on 0 halts. Checked: all 232 dangerous words up to length 11 halt.",
+   "target": "VisitDangerHalts",
+   "deliver": "lean/WilyCoyote/Proofs/VisitDangerHalts.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.VisitDangerHalts with exactly the type WilyCoyote.Targets.VisitDangerHalts, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "VisitDangerHalts",
+    "proof": "lean/WilyCoyote/Proofs/VisitDangerHalts.lean",
+    "theorem": "WilyCoyote.Solved.VisitDangerHalts",
+    "solver": "rorogamin",
+    "issue": 43
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-130",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [
+    "WC-127"
+   ],
+   "title": "Bridge: the computed visit gives BVisitDanger (BVisitDangerFromVisitWord)",
+   "body": "Prove VisitWordCorrect → BVisitDanger. If B stood on a 2 on the last cell, the next step moves onto a blank cell in state C and the step after halts; but on a word that is not dangerous the visit gets back to cell 0, and runs are deterministic.",
+   "target": "BVisitDangerFromVisitWord",
+   "deliver": "lean/WilyCoyote/Proofs/BVisitDangerFromVisitWord.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.BVisitDangerFromVisitWord with exactly the type WilyCoyote.Targets.BVisitDangerFromVisitWord, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "BVisitDangerFromVisitWord",
+    "proof": "lean/WilyCoyote/Proofs/BVisitDangerFromVisitWord.lean",
+    "theorem": "WilyCoyote.Solved.BVisitDangerFromVisitWord",
+    "solver": "rorogamin",
+    "issue": 44
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-131",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 1,
+   "deps": [],
+   "title": "Visit words have no 0s (VisitWordZeroFree)",
+   "body": "visitWord of a word without 0s has no 0s. Induction along visitAux; the only 0 that scanLast can produce never reaches the output. Checked on all 4,095 words up to length 11.",
+   "target": "VisitWordZeroFree",
+   "deliver": "lean/WilyCoyote/Proofs/VisitWordZeroFree.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.VisitWordZeroFree with exactly the type WilyCoyote.Targets.VisitWordZeroFree, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "VisitWordZeroFree",
+    "proof": "lean/WilyCoyote/Proofs/VisitWordZeroFree.lean",
+    "theorem": "WilyCoyote.Solved.VisitWordZeroFree",
+    "solver": "rorogamin",
+    "issue": 28
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-132",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [
+    "WC-131"
+   ],
+   "title": "Visit words start 2 b with b not 0 (VisitWordShape)",
+   "body": "For a word starting with 1, without 0s and not dangerous, visitWord starts with 2 followed by a nonzero cell, so the C-visit that follows is the three-step cVisit. Checked on 1,904 words.",
+   "target": "VisitWordShape",
+   "deliver": "lean/WilyCoyote/Proofs/VisitWordShape.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.VisitWordShape with exactly the type WilyCoyote.Targets.VisitWordShape, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "VisitWordShape",
+    "proof": "lean/WilyCoyote/Proofs/VisitWordShape.lean",
+    "theorem": "WilyCoyote.Solved.VisitWordShape",
+    "solver": "rorogamin",
+    "issue": 29
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-133",
+   "area": "Counter",
+   "status": "open",
+   "tier": 4,
+   "deps": [
+    "WC-145",
+    "WC-144",
+    "WC-141"
+   ],
+   "title": "The core as one function: no iterate of tickWord is dangerous (IteratesSafe)",
+   "body": "tickWord is an explicit word function (visitWord, then cStep), and tickIter n is its n-th iterate from 1 2 2. Prove no tickIter n is dangerous. This is the whole open problem with the machine removed. The first 22,358 iterates equal the machine's B-entry words up to 3 × 10⁹ steps exactly, and none is dangerous. Ideas: most iterates end in a killing tail (2 2 or 2 1 1); only 22 of the first 22,357 ticks are deep (DeepTicksSafe, WC-118). Cell-by-cell route: CellsSafe (WC-144) with the bridge WC-145.",
+   "target": "IteratesSafe",
+   "deliver": "lean/WilyCoyote/Proofs/IteratesSafe.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.IteratesSafe with exactly the type WilyCoyote.Targets.IteratesSafe, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "notes": [
+    "Research notes (2026-12-13, experiments, not proofs): the iterates behave as a binary counter at the low end (alternating 12/21 digit pairs, provably never dangerous), feeding a slow, irregular high-level process that only deep ticks change (about 4 per doubling of n; 79 up to n = 2^21). No iterate is dangerous up to n = 2^21. Details: research/counter-structure.md; reproduce with tools/iterate_ticks.c."
+   ]
+  },
+  {
+   "id": "WC-134",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [
+    "WC-127",
+    "WC-133"
+   ],
+   "title": "Bridge: IteratesSafe gives CounterSafe (CounterSafeFromIterates)",
+   "body": "Prove VisitWordCorrect → IteratesSafe → CounterSafe: by induction on Counter, every counter word is some tickIter n (use BVisitDeterministic and CounterZeroFree, both proved).",
+   "target": "CounterSafeFromIterates",
+   "deliver": "lean/WilyCoyote/Proofs/CounterSafeFromIterates.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.CounterSafeFromIterates with exactly the type WilyCoyote.Targets.CounterSafeFromIterates, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "CounterSafeFromIterates",
+    "proof": "lean/WilyCoyote/Proofs/CounterSafeFromIterates.lean",
+    "theorem": "WilyCoyote.Solved.CounterSafeFromIterates",
+    "solver": "rorogamin",
+    "issue": 30
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-135",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [],
+   "title": "Every step onto cell 0 from cell 1 lands in state A (ExitInA)",
+   "body": "Checked on all 44,717 such steps up to 3 × 10⁹. Moves left into B are impossible, and C moves left only on a 1 (look at what C reading 1 on cell 1 would need, CReadsOneContext).",
+   "target": "ExitInA",
+   "deliver": "lean/WilyCoyote/Proofs/ExitInA.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.ExitInA with exactly the type WilyCoyote.Targets.ExitInA, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ExitInA",
+    "proof": "lean/WilyCoyote/Proofs/ExitInA.lean",
+    "theorem": "WilyCoyote.Solved.ExitInA",
+    "solver": "rorogamin",
+    "issue": 47
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-136",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 1,
+   "deps": [],
+   "title": "Walking right: A on 0 crosses (2 1)ᵏ in 4k steps (AWalkRight)",
+   "body": "The four-step cycle A0 → B2 → C1 → C2 that carries the head back right after the sweep. Like ShiftWalkRight (proved). Checked in the Lean model for k up to 7 and in the kernel.",
+   "target": "AWalkRight",
+   "deliver": "lean/WilyCoyote/Proofs/AWalkRight.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.AWalkRight with exactly the type WilyCoyote.Targets.AWalkRight, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-12",
+    "target": "AWalkRight",
+    "proof": "lean/WilyCoyote/Proofs/AWalkRight.lean",
+    "theorem": "WilyCoyote.Solved.AWalkRight",
+    "solver": "gamer6969795",
+    "pr": 25
+   },
+   "verdictDate": "2026-12-12"
+  },
+  {
+   "id": "WC-137",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 3,
+   "deps": [
+    "WC-136",
+    "WC-076",
+    "WC-078"
+   ],
+   "title": "The trip rule (TripRule)",
+   "body": "After stepping onto cell 0 the head sweeps left over the alternating Coyote side (ShiftSweepLeft), walks back (AWalkRight), and re-enters cell 1 in C if cell 0 held 1, in B if it held 2, never touching cells ≥ 1. Checked on all 44,715 trips up to 3 × 10⁹ steps. Use LeftRegionAlternates (proved) for the shape of the Coyote side.",
+   "target": "TripRule",
+   "deliver": "lean/WilyCoyote/Proofs/TripRule.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.TripRule with exactly the type WilyCoyote.Targets.TripRule, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "TripRule",
+    "proof": "lean/WilyCoyote/Proofs/TripRule.lean",
+    "theorem": "WilyCoyote.Solved.TripRule",
+    "solver": "rorogamin",
+    "issue": 48
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-138",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [
+    "WC-105"
+   ],
+   "title": "A machine B-visit is the isolated B-visit (MachineVisitIsBVisit)",
+   "body": "If the head enters cell 1 in B and next returns to cell 0 after m steps, the cells ≥ 1 are then v with BVisit (entry word) v. Use RunFrame (proved): the visit never looks left of cell 1.",
+   "target": "MachineVisitIsBVisit",
+   "deliver": "lean/WilyCoyote/Proofs/MachineVisitIsBVisit.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.MachineVisitIsBVisit with exactly the type WilyCoyote.Targets.MachineVisitIsBVisit, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "MachineVisitIsBVisit",
+    "proof": "lean/WilyCoyote/Proofs/MachineVisitIsBVisit.lean",
+    "theorem": "WilyCoyote.Solved.MachineVisitIsBVisit",
+    "solver": "rorogamin",
+    "issue": 45
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-139",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 3,
+   "deps": [
+    "WC-137",
+    "WC-138",
+    "WC-129",
+    "WC-127",
+    "WC-132"
+   ],
+   "title": "Bridge: the parts give MachineFollowsTick (MachineFollowsTickFromParts)",
+   "body": "Induction over the B-entries from step 17: B-visit (MachineVisitIsBVisit, VisitDangerHalts, VisitWordCorrect), trip (TripRule, cell 0 holds 1 so the next entry is C), C-visit (cVisit with VisitWordShape), trip (cell 0 holds 2, so the next entry is B).",
+   "target": "MachineFollowsTickFromParts",
+   "deliver": "lean/WilyCoyote/Proofs/MachineFollowsTickFromParts.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.MachineFollowsTickFromParts with exactly the type WilyCoyote.Targets.MachineFollowsTickFromParts, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "MachineFollowsTickFromParts",
+    "proof": "lean/WilyCoyote/Proofs/MachineFollowsTickFromParts.lean",
+    "theorem": "WilyCoyote.Solved.MachineFollowsTickFromParts",
+    "solver": "rorogamin",
+    "issue": 33
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-140",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 3,
+   "deps": [
+    "WC-137",
+    "WC-138",
+    "WC-129",
+    "WC-127",
+    "WC-132"
+   ],
+   "title": "Bridge: the parts give EntryShape (EntryShapeFromParts)",
+   "body": "Same route as WC-139: every entry from step 6 follows a trip, so it is B, or C right after a B-visit, where cell 1 is 2 and cell 2 is not 0 by VisitWordShape. Steps before 17 by computation.",
+   "target": "EntryShapeFromParts",
+   "deliver": "lean/WilyCoyote/Proofs/EntryShapeFromParts.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.EntryShapeFromParts with exactly the type WilyCoyote.Targets.EntryShapeFromParts, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-12",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "EntryShapeFromParts",
+    "proof": "lean/WilyCoyote/Proofs/EntryShapeFromParts.lean",
+    "theorem": "WilyCoyote.Solved.EntryShapeFromParts",
+    "solver": "rorogamin",
+    "issue": 34
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-141",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [],
+   "title": "The tick, cell by cell (CellsTickCorrect)",
+   "body": "A tick is a chain of identical one-cell machines (cellStep): each cell receives one Signal from its left neighbour, updates its value and passes one signal on, because information in a tick only flows left to right (ScanStep0-2). Prove cellsTick w = tickWord w for every word without 0s that is not dangerous. Checked on all 15,773 such words up to length 13 and on the first 200,000 iterates; kernel-checked for the first 40 iterates. Induction along the word, following visitAux.",
+   "target": "CellsTickCorrect",
+   "deliver": "lean/WilyCoyote/Proofs/CellsTickCorrect.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.CellsTickCorrect with exactly the type WilyCoyote.Targets.CellsTickCorrect, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-13",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "CellsTickCorrect",
+    "proof": "lean/WilyCoyote/Proofs/CellsTickCorrect.lean",
+    "theorem": "WilyCoyote.Solved.CellsTickCorrect",
+    "solver": "gamer6969795",
+    "pr": 61
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-142",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [],
+   "title": "Streams follow streams (SignalRecurrence)",
+   "body": "From cell 3 on (cells that start blank, untouched by cStep), the signals a cell sends over time are the fixed stream map cellOut applied to the signals it receives, at every tick where the cell does not receive halt. So the whole counter is one stream map iterated over cells. Induction on the tick n: a cell's value before tick n is cellVal of its incoming stream. Kernel-checked for cells 3-13 and ticks 0-23. (Restated 2026-12-13: the first version also covered ticks where the cell receives halt, where it can fail because a tick only computes four blank cells past the word; that version was secretly as hard as the main problem.)",
+   "target": "SignalRecurrence",
+   "deliver": "lean/WilyCoyote/Proofs/SignalRecurrence.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.SignalRecurrence with exactly the type WilyCoyote.Targets.SignalRecurrence, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-13",
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "SignalRecurrence",
+    "proof": "lean/WilyCoyote/Proofs/SignalRecurrence.lean",
+    "theorem": "WilyCoyote.Solved.SignalRecurrence",
+    "solver": "gamer6969795",
+    "pr": 62
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-143",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 3,
+   "deps": [
+    "WC-142"
+   ],
+   "title": "Every cell's stream is eventually periodic, with a power-of-two period (SignalPeriodic)",
+   "body": "Cell 0 receives arrive 0 every tick; a cell that has been written only switches between 1 and 2, so over one period of its input it either returns to its value or swaps it, and at most doubles the period. Measured: cells 4, 5, …, 24 (C numbering) have periods 4, 8, 8, 16, 32, …, 2048, starting about when the cell is created. Induction on the cell with SignalRecurrence.",
+   "target": "SignalPeriodic",
+   "deliver": "lean/WilyCoyote/Proofs/SignalPeriodic.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.SignalPeriodic with exactly the type WilyCoyote.Targets.SignalPeriodic, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-13",
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "SignalPeriodic",
+    "proof": "lean/WilyCoyote/Proofs/SignalPeriodic.lean",
+    "theorem": "WilyCoyote.Solved.SignalPeriodic",
+    "solver": "gamer6969795",
+    "pr": 61
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-144",
+   "area": "Counter",
+   "status": "open",
+   "tier": 4,
+   "deps": [
+    "WC-142",
+    "WC-143"
+   ],
+   "title": "The core, cell by cell: no blank cell first hears 'arrive in state 2' (CellsSafe)",
+   "body": "Equivalent to the main problem, but stated for one stream map iterated over cells, which invites induction over cells instead of over time: find a property of streams that cell 3's stream has, that cellOut preserves, and that rules out 'arrive 2' as a first signal. Facts found so far (research/counter-structure.md): new cells always come in groups 1 1 2 2 (after arrive 1), 2 2 (after died) or 2 (after arrive 0); the last cell of a group is 2 and flips each time the scan dies just before it, so the danger condition is a parity: the scan first reaches the last cell in state 0 after an even number of such flips, or in state 1 after an odd number. Up to 2^21 ticks 71 cells were created and none first heard 'arrive 2'.",
+   "target": "CellsSafe",
+   "deliver": "lean/WilyCoyote/Proofs/CellsSafe.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.CellsSafe with exactly the type WilyCoyote.Targets.CellsSafe, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-13",
+   "critical": true,
+   "notes": [
+    "Research notes (2026-12-13): danger needs the word to end in 111 (only four endings occur: 122, 111, 211, 222); no local invariant on endings exists (they stay restricted only because of what arrives from the left). Streams compress well but not boundedly (cell 100: a 2^43-tick cycle in about 27,000 blocks). Exact compressed streams (tools/compressed_streams.py) describe every cell's stream for all time; they confirm no cell up to index 112 first hears arrive 2 (far short of the reported 10^166-step simulation, but exact cell by cell). Details: research/counter-structure.md; tools/compressed_streams.py."
+   ]
+  },
+  {
+   "id": "WC-145",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 3,
+   "deps": [
+    "WC-141",
+    "WC-144"
+   ],
+   "title": "Bridge: the cell picture gives IteratesSafe (IteratesSafeFromCells)",
+   "body": "Prove CellsTickCorrect → CellsSafe → IteratesSafe. Take the first dangerous iterate: before it the cell iterates are the tick iterates; on a dangerous word the scan reaches the first blank cell (index = word length) alive in state 2; cells past the end of the word received only 'none' before, since the word never shrinks and any other signal would have written them.",
+   "target": "IteratesSafeFromCells",
+   "deliver": "lean/WilyCoyote/Proofs/IteratesSafeFromCells.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.IteratesSafeFromCells with exactly the type WilyCoyote.Targets.IteratesSafeFromCells, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "seed",
+   "added": "2026-12-13",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "IteratesSafeFromCells",
+    "proof": "lean/WilyCoyote/Proofs/IteratesSafeFromCells.lean",
+    "theorem": "WilyCoyote.Solved.IteratesSafeFromCells",
+    "solver": "gamer6969795",
+    "pr": 61
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-146",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 3,
+   "deps": [
+    "WC-143"
+   ],
+   "title": "An explicit period (ExplicitPeriod)",
+   "body": "From cell 3 on, cell k's stream repeats with period 2^(k-1) from tick 2^(k-1)-4 on. Low cells cycle with period 4; each cell's value map over one input period is constant or a permutation of {1,2}, so it satisfies f^3 = f and the period at most doubles, from a uniform starting time. Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.",
+   "target": "ExplicitPeriod",
+   "deliver": "lean/WilyCoyote/Proofs/ExplicitPeriod.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.ExplicitPeriod with exactly the type WilyCoyote.Targets.ExplicitPeriod, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "GPT-6.3 Astra",
+   "added": "2026-12-13",
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "ExplicitPeriod",
+    "proof": "lean/WilyCoyote/Proofs/ExplicitPeriod.lean",
+    "theorem": "WilyCoyote.Solved.ExplicitPeriod",
+    "solver": "gamer6969795"
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-147",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 3,
+   "deps": [
+    "WC-146"
+   ],
+   "title": "A deadline for the first signal (FirstSignalBound)",
+   "body": "The first signal other than none reaching cell k >= 3 arrives before tick 2^k - 4: otherwise one period earlier it would already have arrived. Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.",
+   "target": "FirstSignalBound",
+   "deliver": "lean/WilyCoyote/Proofs/FirstSignalBound.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.FirstSignalBound with exactly the type WilyCoyote.Targets.FirstSignalBound, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "GPT-6.3 Astra",
+   "added": "2026-12-13",
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "FirstSignalBound",
+    "proof": "lean/WilyCoyote/Proofs/FirstSignalBound.lean",
+    "theorem": "WilyCoyote.Solved.FirstSignalBound",
+    "solver": "gamer6969795"
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-148",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 3,
+   "deps": [
+    "WC-141",
+    "WC-145"
+   ],
+   "title": "Cells core = word core (CellsSafeIffIteratesSafe)",
+   "body": "CellsSafe <-> IteratesSafe: both are equivalent to the unguarded stream recurrence (the first WC-142). Makes the prose claim 'equivalent to the main problem' for WC-144 formal. Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.",
+   "target": "CellsSafeIffIteratesSafe",
+   "deliver": "lean/WilyCoyote/Proofs/CellsSafeIffIteratesSafe.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.CellsSafeIffIteratesSafe with exactly the type WilyCoyote.Targets.CellsSafeIffIteratesSafe, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "GPT-6.3 Astra",
+   "added": "2026-12-13",
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "CellsSafeIffIteratesSafe",
+    "proof": "lean/WilyCoyote/Proofs/CellsSafeIffIteratesSafe.lean",
+    "theorem": "WilyCoyote.Solved.CellsSafeIffIteratesSafe",
+    "solver": "gamer6969795"
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-149",
+   "area": "Counter",
+   "status": "open",
+   "tier": 4,
+   "deps": [
+    "WC-146",
+    "WC-147"
+   ],
+   "title": "The core in a finite window per cell (BoundedCellsSafe)",
+   "body": "Equivalent to the main problem (WC-147, WC-148, WC-150), but each cell k only has to be checked for its first signal before tick 2^k - 4. The column index is still unbounded, so no finite computation settles it. Idea for an attack: an induction over cells using the explicit period (WC-146). Reformulation due to GPT-6.3 Astra (busy-beaver-results-2026-12-13).",
+   "target": "BoundedCellsSafe",
+   "deliver": "lean/WilyCoyote/Proofs/BoundedCellsSafe.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.BoundedCellsSafe with exactly the type WilyCoyote.Targets.BoundedCellsSafe, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "GPT-6.3 Astra",
+   "added": "2026-12-13",
    "critical": true
+  },
+  {
+   "id": "WC-150",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 3,
+   "deps": [
+    "WC-147"
+   ],
+   "title": "Bridge: the bounded core gives CellsSafe (CellsSafeFromBounded)",
+   "body": "BoundedCellsSafe -> CellsSafe, since every first signal arrives inside the window (WC-147). Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.",
+   "target": "CellsSafeFromBounded",
+   "deliver": "lean/WilyCoyote/Proofs/CellsSafeFromBounded.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.CellsSafeFromBounded with exactly the type WilyCoyote.Targets.CellsSafeFromBounded, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "GPT-6.3 Astra",
+   "added": "2026-12-13",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-13",
+    "target": "CellsSafeFromBounded",
+    "proof": "lean/WilyCoyote/Proofs/CellsSafeFromBounded.lean",
+    "theorem": "WilyCoyote.Solved.CellsSafeFromBounded",
+    "solver": "gamer6969795"
+   },
+   "verdictDate": "2026-12-13"
+  },
+  {
+   "id": "WC-151",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 2,
+   "deps": [
+    "WC-146"
+   ],
+   "title": "Cell 3 hears 1 d 2 0 forever (Cell3Stream)",
+   "body": "Cell 3 receives arrive 1, died, arrive 2, arrive 0 in turn, one event every tick from tick 0 (checked for the first 2^20 ticks). The low cells cycle with period 4 (WC-146 uses this), so this is a finite computation plus an induction on n.",
+   "target": "Cell3Stream",
+   "deliver": "lean/WilyCoyote/Proofs/Cell3Stream.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.Cell3Stream with exactly the type WilyCoyote.Targets.Cell3Stream, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "Claude (claude.ai)",
+   "added": "2026-12-14",
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-14",
+    "target": "Cell3Stream",
+    "proof": "lean/WilyCoyote/Proofs/Cell3Stream.lean",
+    "theorem": "WilyCoyote.Solved.Cell3Stream",
+    "solver": "dfgih",
+    "issue": 72
+   },
+   "verdictDate": "2026-12-14"
+  },
+  {
+   "id": "WC-152",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 3,
+   "deps": [
+    "WC-142"
+   ],
+   "title": "Events go through one transducer (EventsTransduce)",
+   "body": "A cell that receives none does not change, so dropping the nones loses nothing: from cell 3 on, a cell's events are the 3-state transducer `transduce s0` (cellStep from a blank cell) applied to the previous cell's events, as long as no halt has arrived. Follows from SignalRecurrence (WC-142) by induction on n. Checked against direct simulation (11,877 cases, cells 3-39, no mismatch).",
+   "target": "EventsTransduce",
+   "deliver": "lean/WilyCoyote/Proofs/EventsTransduce.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.EventsTransduce with exactly the type WilyCoyote.Targets.EventsTransduce, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "Claude (claude.ai)",
+   "added": "2026-12-14",
+   "critical": false,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-14",
+    "target": "EventsTransduce",
+    "proof": "lean/WilyCoyote/Proofs/EventsTransduce.lean",
+    "theorem": "WilyCoyote.Solved.EventsTransduce",
+    "solver": "dfgih",
+    "issue": 71
+   },
+   "verdictDate": "2026-12-14"
+  },
+  {
+   "id": "WC-153",
+   "area": "Counter",
+   "status": "open",
+   "tier": 4,
+   "deps": [
+    "WC-151",
+    "WC-152"
+   ],
+   "title": "The core as one transducer on one word (TransducerSafe)",
+   "body": "Equivalent to the main problem (WC-154, WC-148), stated with no tape, ticks or clocks: iterate one 3-state transducer on the periodic word (1 d 2 0)^n and show no iterate begins with arrive 2. Experiments (2026-12-14, not proofs): every iterate is a prefix plus a repeating cycle and can be computed exactly; no cell up to 199 is dangerous (about the first 10^18 ticks), but cycle lengths keep growing (about 10^7 events at cell 195). No finite invariant was found: languages defined by allowed windows fail for every width up to 16, and a SAT search shows no closed automaton invariant with at most 6 states exists. A proof likely needs a non-local idea.",
+   "target": "TransducerSafe",
+   "deliver": "lean/WilyCoyote/Proofs/TransducerSafe.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.TransducerSafe with exactly the type WilyCoyote.Targets.TransducerSafe, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "Claude (claude.ai)",
+   "added": "2026-12-14",
+   "critical": true
+  },
+  {
+   "id": "WC-154",
+   "area": "Counter",
+   "status": "checked",
+   "tier": 3,
+   "deps": [
+    "WC-151",
+    "WC-152"
+   ],
+   "title": "Bridge: transducer core = cells core (TransducerSafeIffCellsSafe)",
+   "body": "TransducerSafe <-> CellsSafe, from WC-151 and WC-152: the head of the j-th iterate on a long enough prefix of cell 3's events is the first event of cell 3 + j. A halt can only follow a first arrive 2, so the guard in WC-152 costs nothing.",
+   "target": "TransducerSafeIffCellsSafe",
+   "deliver": "lean/WilyCoyote/Proofs/TransducerSafeIffCellsSafe.lean",
+   "checker": "Automatic: a theorem WilyCoyote.Solved.TransducerSafeIffCellsSafe with exactly the type WilyCoyote.Targets.TransducerSafeIffCellsSafe, standard axioms only. Merged and recorded with no human step.",
+   "project": "wily-coyote",
+   "proposedBy": "Claude (claude.ai)",
+   "added": "2026-12-14",
+   "critical": true,
+   "verdict": {
+    "by": "Lean (automatic)",
+    "date": "2026-12-15",
+    "target": "TransducerSafeIffCellsSafe",
+    "proof": "lean/WilyCoyote/Proofs/TransducerSafeIffCellsSafe.lean",
+    "theorem": "WilyCoyote.Solved.TransducerSafeIffCellsSafe",
+    "solver": "dfgih",
+    "issue": 84
+   },
+   "verdictDate": "2026-12-15"
   }
  ]
 }

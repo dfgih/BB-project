@@ -1,0 +1,54 @@
+{
+  "start": {"state":"A", "position":0, "blank":0, "two_sided":true},
+  "halt": "First undefined entry. No write, move or step on that entry.",
+  "score": "Number of nonzero cells",
+  "hash_input": "The ASCII table string without a trailing newline",
+  "machines": {
+    "Duo24": {
+      "states":5, "symbols":6, "instructions":24, "budgets":[24],
+      "table":"4LD5RA4RA1LE3LA4LB_0LC1RA3RC---3LB1RC_0LD5RC4RC2LD4RA---_1RD1LB---4RB2LD1LD_---5RB------2LE1LE",
+      "sha256":"d4e07457141aa6d0bd71a93decf1da44fb0cf3ff759f3943f96ec6396a192f06",
+      "entry":{"step":203,"head":1,"state":"B","left":-7,"markers":3,"opens":6,"fuel":6},
+      "first_full_coverage":106,"stop":"E0","stop_head":"-8","score":"Y+2"
+    },
+    "Trio25": {
+      "states":5, "symbols":6, "instructions":25, "budgets":[25],
+      "table":"4RE5RB------2LA1LA_---1RE3RC---3LB1RC_0LD5RC4RC2LD4RE---_2RC1LB1RD4RB2LD1LD_4LD5RE4RE1LA3LE4LB",
+      "sha256":"380aa3778f399b0f31bb244a7537f0ee13b91d36a5818748c45cad7745084a5a",
+      "entry":{"step":189,"head":3,"state":"B","left":-7,"markers":6,"opens":5,"fuel":2},
+      "first_full_coverage":367,"stop":"B0","stop_head":"-8","score":"2Y+5"
+    },
+    "Dyn26": {
+      "states":6, "symbols":6, "instructions":26, "budgets":[26,27],
+      "table":"5RF---------------_---1RF3RC---3LB1RC_2LD5RC4RC2LD4RF---_1RD1LB1RD4RB2LD1LD_4RF5RB------2LE1LE_4LD5RF4RF1LE3LF4LB",
+      "sha256":"ceb5093685163157c6932c7210e075f9a7ffcccb9aa46d28ab3391a8fba79b05",
+      "entry":{"step":42,"head":0,"state":"B","left":-4,"markers":3,"opens":2,"fuel":1},
+      "first_full_coverage":64,"stop":"B0","stop_head":"-M-7","score":"2Y+5"
+    }
+  },
+  "reference_url":"https://wiki.bbchallenge.org/w/index.php?oldid=12758",
+  "reference_author":"Loader3229",
+  "references":{
+    "24":{
+      "table":"1RC3RA---4LC3LE_1LE3RB1LC2RD3LE_3RB4RB3LC2RF2RA_---3LB---2RD4LB_4RB4LA4RC1LE---_---1LB---2RF4LC",
+      "sha256":"1b31e55e8f977816a00bbb61f3e2270061f5d9d19efa7602c76eecc4a6bd9d47",
+      "instructions":24,"states":6,"symbols":5
+    },
+    "25":{
+      "table":"3RC3RA---4LC3LE_1LE3RB1LC2RD3LE_3RB4RB3LC2RF2RA_---3LB4LD2RD4LB_4RB---4RC1LE2LB_---1LB---2RF4LC",
+      "sha256":"bdd88eac0756254c36f4b3a1dac4dc8fe09d0d6ba524b45d81963a4f22a52926",
+      "instructions":25,"states":6,"symbols":5
+    },
+    "26":{
+      "table":"2RB3RA2LC4LC3LE_2LA3RB1LC2RD3LE_3RB4RB3LC2RF2RA_---3LB1LA2RD4LB_4RB---4RC1LE---_---1LB4LA2RF4LC",
+      "sha256":"4bd8b8a3dac951dcc613feeffab760935b0e7eaf1c802212a6c3ceb803f86e91",
+      "instructions":26,"states":6,"symbols":5
+    },
+    "27":{
+      "table":"1LE3RA2LC4LC3LE_2LE3RB1LC2RD3LE_3RB4RB3LC2RF2RA_---3LB1LA2RD4LB_4RB---4RC1LE2LC_---1LB4LA2RF4LC",
+      "sha256":"31ada3fb0a7de2779312ad0fe3b48e8294d607cfbecdf581ad0bf871e997af13",
+      "instructions":27,"states":6,"symbols":5
+    }
+  }
+}
+

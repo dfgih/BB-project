@@ -1,0 +1,172 @@
+Sanitized public log of a fresh build, 2026-12-13 UTC.
+The host platform and build flavour were removed from the Lean version line.
+The run used the included check.py with all entries selected. All source hashes
+and physical tables were checked before compilation. Linter warnings retained.
+All mathematical output and axiom reports are preserved verbatim.
+Line endings are normalized to LF.
+
+TABLE 5x5 unconditional 01212f33aadd6775adcb7c2a7d4b9d39fcab042f8f896d3601175ef0e3763b55
+TABLE 4x5 unconditional 0936ba80c238f43884e6aa596735ade5286f1bc8fa32315d17dbef547d1b251c
+TABLE BBi18 unconditional 30b9716194976e21f2c5e3b011e70d186921684c6701c2b5b7b257512ae7a4e6
+TABLE BBi19 unconditional 3fb5b1462b2ceff1fb00807140fd7d2816172bea634ac4ea466a8b9c4082ccf6
+TABLE BBi20 unconditional d6f11a4cb8a12e044f9d8d649f7f17a496c4498780eee3db9187b89198fe6c89
+TABLE BBi21 unconditional a644466acb77062d62d922720eec4439c01e901d5826692e82c3a8c00289700e
+TABLE BBi22 unconditional 657a23b83a9f6f8e22b56e2d1f4e0d0c958b237864e01b84d579d7c81ae459d4
+TABLE BBi23 unconditional 7016f25f833fbf15ad05da5cab9b5a7ce93c049464a93cb0679be2432b21ba52
+TABLE 6x4 unconditional 5388924d8a3784059a333ec197e970f01d873b42c9f35b55d41fe590894357b3
+TABLE BBi28 conditional 62642605d454a63ddeabc0c9d12788e1755de6b698634c92bc5de429cdbc3eba
+TABLE 5x6 conditional e8a642a30ab878c66297cf007145132f1ca463b7a834a340e9fa6b3ded733460
+TABLE 5x7 conditional 24c1a15d584e6cacb0606f48a76a19efaa13a305698f6b25679418abf64dd02b
+TABLE 6x5 conditional c7d8180363e645628c6e0e90fb57f33795ef69be61e113c373b833842dfeddf4
+Lean 4.11.0 (commit ec3042d94bd1)
+BUILD Pairs
+'BB.Pairs.accepted' depends on axioms: [propext, Quot.sound]
+BUILD CrossBase
+BUILD CrossZ
+BUILD CrossGrowth
+BUILD CrossMachine
+BUILD CrossEnd
+BUILD CrossUpper
+BUILD CrossWindow
+BUILD CrossWindows
+'BB.Cross.stops' depends on axioms: [propext, Quot.sound]
+'BB.Cross.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD Instr
+BUILD Q22Core
+BUILD Q22Rows
+BUILD Q22End
+'BB.TwentyTwo.accepted' depends on axioms: [propext, Quot.sound]
+BUILD Hot17
+BUILD Rows17
+BUILD Tables17
+BUILD Static17
+BUILD Growth17
+BUILD Rank17
+'BB.Seventeen.accepted19' depends on axioms: [propext, Quot.sound]
+'BB.Seventeen.above19' depends on axioms: [propext, Quot.sound]
+BUILD FiveRow
+BUILD TripleCore
+BUILD TripleRows
+BUILD TripleEnd
+'BB.Triple.accepted' depends on axioms: [propext, Quot.sound]
+BUILD DoubleCore
+BUILD DoubleRows
+BUILD DoubleEnd
+'BB.Double.accepted' depends on axioms: [propext, Quot.sound]
+BUILD FiveBack
+BUILD FiveMod
+BUILD FiveEnd
+'BB.TwentyTwo.Third.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ThirdCore
+BUILD ThirdEnd
+BUILD ThirdGrowth
+BUILD ThirdBounds
+BUILD ThirdUpper
+BUILD ThirdSeed
+BUILD ThirdWindows
+BUILD Wide23
+BUILD Wide23Growth
+'BB.Seventeen.Three.W23.win23' depends on axioms: [propext, Quot.sound]
+BUILD EighteenCore
+BUILD EighteenRows
+BUILD EighteenEnd
+BUILD Re64QPort
+BUILD Re64QEnd
+'BB.Re64Q.accepted' depends on axioms: [propext, Quot.sound]
+BUILD CutBase
+BUILD CutQueue
+BUILD CutCycle
+BUILD DyckBase
+BUILD DyckForest
+BUILD CutPair
+BUILD CutRound
+BUILD CutClass
+BUILD CutTables
+BUILD CutPath
+BUILD OneBase
+BUILD OneRound
+BUILD OnePath
+BUILD ShiftBase
+BUILD ShiftQueue
+ShiftQueue.lean:52:0: warning: automatically included section variable(s) unused in theorem 'BB.Cut.Shift.fromG':
+  nz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit nz in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BUILD ShiftRound
+ShiftRound.lean:20:0: warning: automatically included section variable(s) unused in theorem 'BB.Cut.Shift.strip':
+  nz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit nz in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+ShiftRound.lean:33:0: warning: automatically included section variable(s) unused in theorem 'BB.Cut.Shift.openRun':
+  nz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit nz in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BUILD ShiftPath
+ShiftPath.lean:50:8: warning: unused variable `e`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+BUILD ShiftB
+BUILD ShiftBEnd
+'BB.Cut.ShiftB.budget' depends on axioms: [propext, Quot.sound]
+'BB.Cut.ShiftB.result' depends on axioms: [propext, Quot.sound]
+BUILD Route
+BUILD BackBase
+BUILD BackQueue
+BackQueue.lean:53:0: warning: automatically included section variable(s) unused in theorem 'BB.Cut.Back.fromG':
+  nz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit nz in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BUILD BackRound
+BackRound.lean:21:0: warning: automatically included section variable(s) unused in theorem 'BB.Cut.Back.strip':
+  nz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit nz in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BackRound.lean:34:0: warning: automatically included section variable(s) unused in theorem 'BB.Cut.Back.openRun':
+  nz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit nz in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BUILD BackPath
+BUILD MixBase
+BUILD MixQueue
+MixQueue.lean:53:0: warning: automatically included section variable(s) unused in theorem 'BB.Cut.Mix.fromG':
+  nz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit nz in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BUILD MixRound
+MixRound.lean:21:0: warning: automatically included section variable(s) unused in theorem 'BB.Cut.Mix.strip':
+  nz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit nz in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+MixRound.lean:34:0: warning: automatically included section variable(s) unused in theorem 'BB.Cut.Mix.openRun':
+  nz
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit nz in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+BUILD MixPath
+BUILD N56B
+BUILD N56BEnd
+BUILD P57Base
+BUILD P57Path
+BUILD P57Result
+BUILD Widths
+'BB.Cut.Route.score56b' depends on axioms: [propext, Quot.sound]
+'BB.Cut.Mix.N56B.conditional' depends on axioms: [propext, Quot.sound]
+'BB.Cut.Route.score57b' depends on axioms: [propext, Quot.sound]
+'BB.Cut.P57B.conditional' depends on axioms: [propext, Quot.sound]
+BUILD MixZero
+BUILD SplitBase
+BUILD SplitQueue
+BUILD SplitRound
+BUILD SplitPath
+BUILD N65B
+BUILD N65Link
+BUILD N65End
+'BB.Cut.Split.N65B.conditional' depends on axioms: [propext, Quot.sound]
+OK 85 modules, 18 theorems

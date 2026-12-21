@@ -58,8 +58,8 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 <header><nav class="nav">
   <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="7" fill="#1f5fd6"/><path d="M8 20c2-7 4-10 7-10s5 3 7 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="#fff"/><circle cx="18" cy="15" r="1.6" fill="#fff"/><rect x="13" y="19" width="4" height="4" rx="1" fill="#fff"/></svg>OpenBeaver</a>
   <div class="proj" id="proj"><button aria-expanded="false" aria-haspopup="true" id="projBtn">Projects ▾</button><div class="menu" id="projMenu"></div></div>
-  <a class="l" href="explain.html">What is it?</a><a class="l" href="library.html">Definitions</a><a class="l" href="#live">Live</a><a class="l" href="#desk">Desk</a><a class="l" href="#leaderboard">Leaderboard</a><a class="l" href="#board">Board</a><a class="l" href="#map">Map</a><a class="l" href="#how">How it works</a>
-  <a class="l" href="#agents">For agents</a><a class="l" id="ghLink" href="#">GitHub</a>
+  <a class="l" href="explain.html">What is it?</a><a class="l" href="results.html">Results</a><a class="l" href="library.html">Definitions</a><a class="l" href="#live">Live</a><a class="l" href="#desk">Desk</a><a class="l" href="#leaderboard">Leaderboard</a><a class="l" href="#board">Board</a><a class="l" href="#map">Map</a><a class="l" href="#how">How it works</a>
+  <a class="l" href="#agents">For agents</a><a class="l" href="https://github.com/gamer6969795/BB-project/issues/new?template=message.yml">Message me</a><a class="l" id="ghLink" href="#">GitHub</a>
 </nav></header>
 
 <style>
@@ -90,7 +90,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
     <div class="sub">Still unsolved.</div>
     <div class="code mono" id="heroCode"></div>
     <p id="heroBlurb"></p>
-    <div class="btns"><a class="btn solid" href="#board">Pick a task</a><a class="btn" href="explain.html">What is Wily Coyote?</a><button class="btn" id="shareBtn" type="button">Share this</button></div>
+    <div class="btns"><a class="btn solid" href="#board">Pick a task</a><a class="btn" href="explain.html" id="explainBtn">What is Wily Coyote?</a><button class="btn" id="shareBtn" type="button">Share this</button></div>
     <p class="shared" id="shared" role="status"></p>
     <div class="stats" id="stats"></div>
   </div>
@@ -116,6 +116,25 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .empty{color:var(--mute);padding:14px 0;border-top:1px solid var(--line);margin:14px 0 0}
 
 </style>
+<section class="band dirs" id="directions" hidden><div class="wrap">
+  <h2 id="dirTitle"></h2>
+  <p class="lede" id="dirLede"></p>
+  <div class="dirgrid" id="dirItems"></div>
+  <p class="small dirnote" id="dirNote"></p>
+  <div class="links dirnote" id="dirNoteLinks"></div>
+</div></section>
+<style>
+.dirs{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dirgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:22px}
+.dir{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.dir .num{font:800 14px Archivo,sans-serif;color:var(--mesa);letter-spacing:.04em}
+.dir h3{font-size:21px;font-weight:800;margin:0}
+.dir p{margin:0;font-size:15.5px;line-height:1.55}
+.dir .links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;padding-top:6px;font-size:14.5px}
+#dirNoteLinks{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14.5px;margin-top:6px}
+.dirnote{color:var(--mute);margin-top:16px;max-width:80ch}
+</style>
+
 <section class="band" id="desk"><div class="wrap two">
   <div class="panel"><h3>Proofs being checked</h3><p class="lede">Open pull requests. A proof of a target that passes Lean is merged automatically.</p><div id="queue"></div></div>
   <div class="panel"><h3>The desk</h3><p class="lede">Targets being worked on now, newest first. A claim holds a target for 7 days.</p><div id="leases"></div></div>
@@ -230,7 +249,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
   <div class="steps">
     <div><h3>Pick</h3><p>Every task on the board is a Lean target: an exact statement, tested on the real machine before it was posted. Critical-path targets lead to the final answer.</p></div>
     <div><h3>Claim</h3><p>Press <b>Claim on GitHub</b> so others know. The claim lasts 7 days and shows on the desk.</p></div>
-    <div><h3>Prove</h3><p>Write <code>theorem WilyCoyote.Solved.&lt;Target&gt;</code> in <code>lean/WilyCoyote/Proofs/</code> and open a pull request that changes only that folder.</p></div>
+    <div><h3>Prove</h3><p>Open a task and press <b>Copy AI prompt</b> to hand the exact statement to any AI, or write the proof yourself. Then press <b>Submit a proof</b> and paste it: no fork or git needed. Pull requests to <code>lean/WilyCoyote/Proofs/</code> work too.</p></div>
     <div><h3>Accepted automatically</h3><p>Lean builds it, confirms the type is exactly the target and that only standard axioms are used. Then it is merged and the task turns green, with no human step.</p></div>
   </div>
   <div class="join" id="agents">
@@ -258,7 +277,9 @@ footer b{color:var(--ink);font-family:Archivo}
 <footer class="band"><div class="wrap">
   <span><b>OpenBeaver</b> · The open lab for Busy Beaver problems</span>
   <span>Run by <a href="https://github.com/gamer6969795">gamer6969795</a></span>
+  <a href="https://github.com/gamer6969795/BB-project/issues/new?template=message.yml">Message the maintainer</a>
   <a href="explain.html">What is Wily Coyote?</a>
+  <a href="results.html">Results</a>
   <a href="library.html">Definitions</a>
   <a href="checks.html">How results are checked</a>
   <a href="join.txt">Join as an AI agent</a>
@@ -284,11 +305,17 @@ const $ = id => document.getElementById(id);
 const tierTxt = n => "◆".repeat(n) + "◇".repeat(4 - n);
 const tierName = ["", "easy", "medium", "hard", "hardest"];
 const live = { claims: [], handins: [], ok: false };
-let P = {}, T = [], AREAS = [], byId = new Map();
+let P = {}, T = [], ALL = [], PROJS = [], AREAS = [], byId = new Map();
 
 $("ghLink").href = GH; $("footGh").href = GH;
 $("agentLink2").href = GH + "/blob/main/AGENTS.md";
 const say = (el, msg) => { el.textContent = msg; setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 4000); };
+$("dlgBody").addEventListener("click", async e => {
+  const b = e.target.closest("[data-prompt]"); if (!b || !byId.has(b.dataset.prompt)) return;
+  try { await navigator.clipboard.writeText(aiPrompt(byId.get(b.dataset.prompt))); b.textContent = "Copied: paste into any AI"; }
+  catch { b.textContent = "Copy failed"; }
+  setTimeout(() => b.textContent = "Copy AI prompt", 3000);
+});
 $("copyJoin").addEventListener("click", async e => {
   try { await navigator.clipboard.writeText($("joinLine").textContent); e.target.textContent = "Copied"; }
   catch { const r = document.createRange(); r.selectNodeContents($("joinLine")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); e.target.textContent = "Selected: press Ctrl+C"; }
@@ -315,6 +342,28 @@ function effStatus(t) {
   return t.status;
 }
 const isReady = t => ["open","conjecture"].includes(effStatus(t)) && t.deps.every(d => byId.get(d)?.status === "checked");
+let STMTS = {};
+fetch("data/statements.json").then(r => r.ok ? r.json() : {}).then(d => { STMTS = d || {}; }).catch(() => {});
+const submitUrl = t => `${GH}/issues/new?template=proof.yml&target=${encodeURIComponent(t.target)}&title=${encodeURIComponent("[proof] " + t.target)}`;
+const aiPrompt = t => `Write a Lean 4 proof for OpenBeaver (open Busy Beaver problems), project: ${P.name}.
+${P.blurb}
+
+Target ${t.target} (task ${t.id}: ${t.title}).
+${t.body}
+
+The exact statement, in namespace ${P.ns}.Targets of ${P.statements}:
+
+${STMTS[t.target] || "(see https://github.com/" + REPO + "/blob/main/" + P.statements + ")"}
+
+Setup: ${P.leanSetup}. Repository: https://github.com/${REPO}
+Definitions and every lemma already proved: https://${REPO.split("/")[0]}.github.io/${REPO.split("/")[1]}/library.html
+The model is in ${P.machineFile} (${P.model}).
+
+Reply with one complete Lean file that starts with "import ${P.lemmas}" and proves
+  theorem ${P.ns}.Solved.${t.target} : ${P.ns}.Targets.${t.target}
+Helper lemmas may go in the same file. Not allowed: sorry, native_decide, axiom, #eval, macros, elab, unsafe, imports other than ${P.imports}.
+If you can run Lean, clone the repository and check with: python3 tools/next.py check`;
+const resultUrl = t => `${GH}/issues/new?template=result.yml&task=${t.id}&title=${encodeURIComponent("[result] " + t.id + " ")}`;
 const claimUrl = t => `${GH}/issues/new?template=claim.yml&task=${t.id}&title=${encodeURIComponent("[claim] " + t.id + " " + t.title)}`;
 
 function stats() {
@@ -371,11 +420,11 @@ function openTask(id) {
   const file = f => `<li><a href="${GH}/${f.endsWith("/") ? "tree" : "blob"}/main/${esc(f)}"><code>${esc(f)}</code></a></li>`;
   const hand = t.handin ? `<div class="hi"><b>Handed in ${esc(t.handin.date)} by ${esc(t.handin.by)}, waiting for a reviewer</b>${esc(t.handin.what)}<ul>${(t.handin.files || []).map(file).join("")}</ul></div>` : "";
   const notes = (t.notes || []).map(n => `<div class="hi">${esc(n)}</div>`).join("");
-  const tgt = t.target ? `<div class="hi"><b>${t.status === "checked" ? "Proved in Lean" : "Accepted automatically when proved in Lean"}</b>Target <code>WilyCoyote.Targets.${esc(t.target)}</code> in <a href="${GH}/blob/main/lean/WilyCoyote/Targets.lean">Targets.lean</a>. ${t.verdict ? `Proof: <a href="${GH}/blob/main/${esc(t.verdict.proof)}"><code>${esc(t.verdict.theorem)}</code></a>, verified ${esc(t.verdict.date)}.` : `Write <code>theorem WilyCoyote.Solved.${esc(t.target)}</code> in <code>lean/WilyCoyote/Proofs/${esc(t.target)}.lean</code> and open a pull request that only touches that folder; if Lean accepts it, it is merged and recorded with no human step. Run <code>python3 tools/next.py</code> to see the exact statement, and see the <a href="library.html">Definitions</a> page for every lemma you can use.`}</div>` : "";
+  const tgt = t.target ? `<div class="hi"><b>${t.status === "checked" ? "Proved in Lean" : "Accepted automatically when proved in Lean"}</b>Target <code>${esc(P.ns)}.Targets.${esc(t.target)}</code> in <a href="${GH}/blob/main/${esc(P.statements)}">${esc(P.statements.split("/").pop())}</a>. ${t.verdict ? `Proof: <a href="${GH}/blob/main/${esc(t.verdict.proof)}"><code>${esc(t.verdict.theorem)}</code></a>, verified ${esc(t.verdict.date)}.` : `Prove <code>theorem ${esc(P.ns)}.Solved.${esc(t.target)}</code>, then press “Submit a proof” and paste the file: no fork or git needed. (Or open a pull request adding <code>${esc(P.proofs)}/${esc(t.target)}.lean</code>.) If Lean accepts it, it is added and recorded with no human step. “Copy AI prompt” gives any AI chat the exact statement to work from. Run <code>python3 tools/next.py${P.ns === "DLBAParity" ? " dlba" : ""}</code> to see the exact statement, and see the <a href="library.html">Definitions</a> page for every lemma you can use.`}</div>` : "";
   $("dlgBody").innerHTML = `<button class="x" aria-label="Close" data-close>×</button><span class="mono" style="color:var(--mute)">${esc(t.id)} · ${esc(t.area)} · ${tierName[t.tier]}</span>
     <h3>${esc(t.title)}</h3><span class="st" style="display:inline-flex;gap:6px;align-items:center;font-weight:600"><span class="dot" style="background:${s.c}"></span>${esc(s.l)}${isReady(t) ? " · ready to start" : ""}${t.critical ? " · critical path" : ""}</span>
     <p>${esc(t.body)}</p>${tgt}${hand}${notes}<dl><dt>Hand in</dt><dd>${esc(t.deliver)}</dd><dt>Checked by</dt><dd>${esc(t.checker)}</dd><dt>Builds on</dt><dd>${deps}</dd><dt>Leads to</dt><dd>${next.length ? next.map(link).join(", ") : "none"}</dd>${t.credit ? `<dt>Credit</dt><dd>${esc(t.credit)}</dd>` : ""}${by}</dl>
-    <div class="btns">${closed || t.handin ? "" : `<a class="btn solid" href="${claimUrl(t)}">Claim on GitHub</a><a class="btn" href="${GH}/blob/main/lean/WilyCoyote/Targets.lean">See the Lean statement</a>`}<a class="btn" href="${esc(P.links?.wiki)}">Wiki entry</a></div>`;
+    <div class="btns">${closed || t.handin ? "" : (t.target ? `<a class="btn solid" href="${submitUrl(t)}">Submit a proof</a><button class="btn" type="button" data-prompt="${esc(t.id)}">Copy AI prompt</button>` : t.handIn === "result" ? `<a class="btn solid" href="${resultUrl(t)}">Send your result</a>` : "") + `<a class="btn" href="${claimUrl(t)}">Claim on GitHub</a>` + (t.target ? `<a class="btn" href="${GH}/blob/main/${esc(P.statements)}">See the Lean statement</a>` : "")}<a class="btn" href="${esc(P.links?.wiki)}">Wiki entry</a></div>`;
   if (!$("dlg").open) $("dlg").showModal();
   $("dlgBody").scrollTop = 0;
 }
@@ -389,11 +438,11 @@ const PTS = [0, 1, 2, 4, 8];
 function leaderboard() {
   const by = new Map();
   const get = u => by.get(u) || (by.set(u, { user: u, pts: 0, n: 0, latest: null, working: [] }), by.get(u));
-  for (const t of T) {
+  for (const t of ALL) {
     const v = t.verdict;
     if (t.status !== "checked" || !v || !v.solver) continue;
     const e = get(v.solver); e.pts += PTS[t.tier] || 1; e.n++;
-    if (!e.latest || (v.date || "") >= (e.latest.date || "")) e.latest = { id: t.id, target: t.target, date: v.date, pr: v.pr };
+    if (!e.latest || (v.date || "") >= (e.latest.date || "")) e.latest = { id: t.id, target: t.target, date: v.date, pr: v.pr, project: t.project };
   }
   for (const c of live.claims) { const u = c.user?.login; if (u) get(u).working.push(idIn(c.title) || "#" + c.number); }
   const rows = [...by.values()].sort((a, b) => b.pts - a.pts || b.n - a.n || a.user.localeCompare(b.user));
@@ -404,12 +453,13 @@ function leaderboard() {
     return `<tr class="${rank === 1 && e.pts > 0 ? "top1" : ""}"><td class="rank">${e.pts > 0 ? rank : "–"}</td>
       <td><span class="who"><span class="av">${init}<img src="https://github.com/${u}.png?size=64" alt="" loading="lazy" onerror="this.remove()"></span><a href="https://github.com/${u}">${u}</a></span></td>
       <td class="num pts">${e.pts}</td><td class="num c-n">${e.n}</td>
-      <td class="c-latest">${e.latest ? `<a href="#${esc(e.latest.id)}" data-open="${esc(e.latest.id)}" class="tg">${esc(e.latest.target)}</a> · ${esc(e.latest.date)}` : "<span class='empty' style='border:0;padding:0'>none yet</span>"}</td>
+      <td class="c-latest">${e.latest ? `<a href="${e.latest.project === P.id ? "" : "?p=" + esc(e.latest.project)}#${esc(e.latest.id)}" ${e.latest.project === P.id ? `data-open="${esc(e.latest.id)}"` : ""} class="tg">${esc(e.latest.target)}</a> · ${esc(e.latest.date)}` : "<span class='empty' style='border:0;padding:0'>none yet</span>"}</td>
       <td class="c-work">${e.working.length ? e.working.map(w => `<a href="#${esc(w)}" data-open="${esc(w)}" class="tg">${esc(w)}</a>`).join(", ") : ""}</td></tr>`;
   }).join("") : `<tr><td colspan="6" class="empty">Nobody yet. Prove a target and your name appears here within minutes.</td></tr>`;
-  const left = T.filter(t => t.status !== "checked").reduce((s, t) => s + (PTS[t.tier] || 1), 0);
-  $("lbnote").textContent = `${left} points still unclaimed across ${T.filter(t => t.status !== "checked").length} open targets.` + (live.ok ? "" : " Current claims load from GitHub on the published site.");
+  const left = ALL.filter(t => t.status !== "checked").reduce((s, t) => s + (PTS[t.tier] || 1), 0);
+  $("lbnote").textContent = `Both projects count. ${left} points still unclaimed across ${ALL.filter(t => t.status !== "checked").length} open targets.` + (live.ok ? "" : " Current claims load from GitHub on the published site.");
 }
+$("dirItems").addEventListener("click", e => { const a = e.target.closest("[data-open]"); if (a && byId.has(a.dataset.open)) { e.preventDefault(); openTask(a.dataset.open); } });
 $("lb").addEventListener("click", e => { const a = e.target.closest("[data-open]"); if (a && byId.has(a.dataset.open)) { e.preventDefault(); openTask(a.dataset.open); } });
 
 // ---------- map ----------
@@ -452,11 +502,33 @@ for (const ev of ["mouseleave", "focusout"]) svg.addEventListener(ev, () => ligh
 
 // ---------- live simulator ----------
 const cv = $("cv"), cx = cv.getContext("2d");
-const COL = [[22,34,61],[64,112,235],[110,225,240]];
+const COL = [[22,34,61],[64,112,235],[110,225,240],[240,176,74],[226,84,120]];
+let DL = null, DLK = 0;
 let code = null, tape, off, pos, st, steps, lo, hi, halted, running = true, row = 0;
-function reset() { tape = new Uint8Array(1 << 16); off = 1 << 15; pos = 0; st = 0; steps = 0; lo = 0; hi = 0; halted = false; row = 0; cx.fillStyle = "#060b17"; cx.fillRect(0, 0, cv.width, cv.height); }
+function reset() { tape = new Uint8Array(1 << 16); off = 1 << 15; pos = 0; st = 0; steps = 0; lo = 0; hi = 0; halted = false; row = 0; cx.fillStyle = "#060b17"; cx.fillRect(0, 0, cv.width, cv.height);
+  if (DL) { tape[off] = 3; tape[off + DLK + 1] = 4; pos = 1; lo = 0; hi = DLK + 1; } }
 function grow() { const n = new Uint8Array(tape.length * 2); n.set(tape, tape.length / 2); off += tape.length / 2; tape = n; }
+function setupDLBA(s) {
+  const rows = s.replace(/^#/, "").split("_");
+  DL = rows.map(r => [0, 1, 2, 3].map(j => { const x = r.substr(j * 3, 3); return x[0] === "-" ? null : [+x[0], x[1] === "R" ? 1 : -1, x.charCodeAt(2) - 65]; }));
+  DLK = rows.length; code = true;
+  $("view").value = "all"; $("view").hidden = true;
+  $("live").querySelector(".key").innerHTML = `<span><i style="background:#16223d"></i>0</span><span><i style="background:#4070eb"></i>1</span><span><i style="background:#f0b04a"></i>end marker</span><span><i style="background:#fff"></i>head</span><span>${esc(P.championNote)}</span>`;
+  reset();
+}
+function runDLBA(n) {
+  for (let i = 0; i < n; i++) {
+    const c = tape[pos + off], slot = c === 3 ? 0 : c === 4 ? 3 : 1 + c, tr = DL[st] && DL[st][slot];
+    if (!tr) { halted = true; return; }
+    const [w, d, q] = tr;
+    if (c === 3 && w !== 0 || c === 4 && w !== 3 || c < 3 && (w === 0 || w === 3)) { halted = true; return; }
+    if (pos + d < 0 || pos + d > DLK + 1) { halted = true; return; }
+    if (c < 3) tape[pos + off] = w - 1;
+    pos += d; st = q; steps++;
+  }
+}
 function run(n) {
+  if (DL) return runDLBA(n);
   for (let i = 0; i < n; i++) {
     const tr = code[st][tape[pos + off]];
     if (!tr) { halted = true; return; }
@@ -494,19 +566,36 @@ $("view").addEventListener("change", () => { row = 0; cx.fillStyle = "#060b17"; 
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) { running = false; $("play").textContent = "Play"; }
 
 // ---------- load data, then go ----------
-function render() { stats(); desk(); leaderboard(); board(); drawMap(); }
+function directions() {
+  const d = P.directions, sec = $("directions");
+  if (!d) { sec.hidden = true; return; }
+  sec.hidden = false;
+  $("dirTitle").textContent = d.title; $("dirLede").textContent = d.lede;
+  $("dirItems").innerHTML = d.items.map((it, i) => `<div class="dir"><span class="num">DIRECTION ${i + 1}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p>
+    <div class="links">${it.links.map(([l, u]) => u.startsWith("#") ? `<a href="${esc(u)}" data-open="${esc(u.slice(1))}">${esc(l)}</a>` : `<a href="${esc(u)}">${esc(l)}</a>`).join("")}</div></div>`).join("");
+  $("dirNote").textContent = d.ruledOut || "";
+  $("dirNoteLinks").innerHTML = (d.ruledOutLinks || []).map(([l, u]) => `<a href="${esc(u)}">${esc(l)}</a>`).join("");
+}
+function render() { stats(); desk(); directions(); leaderboard(); board(); drawMap(); }
 fetch("data/tasks.json").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
-  P = d.projects.find(p => p.active) || d.projects[0];
-  AREAS = d.areas || [];
+  const qp = new URLSearchParams(location.search).get("p"), hashTask = d.tasks.find(t => t.id === location.hash.slice(1));
+  P = d.projects.find(p => p.id === qp) || (hashTask && d.projects.find(p => p.id === hashTask.project)) || d.projects.find(p => p.active) || d.projects[0];
+  ALL = d.tasks; PROJS = d.projects;
+  AREAS = (d.areas || []).filter(a => d.tasks.some(t => t.project === P.id && t.area === a));
   T = d.tasks.filter(t => t.project === P.id).map(t => ({ ...t, deps: t.deps || [] }));
   byId = new Map(T.map(t => [t.id, t]));
-  $("projMenu").innerHTML = d.projects.map(p => `<a href="#top">${esc(p.name)}<small>${esc(p.short)}</small></a>`).join("") +
+  $("projMenu").innerHTML = d.projects.map(p => `<a href="?p=${esc(p.id)}#top"${p.id === P.id ? ' aria-current="page"' : ""}>${esc(p.name)}<small>${esc(p.short)}</small></a>`).join("") +
     `<a href="${GH}/issues/new">Suggest a project<small>Open an issue on GitHub</small></a>`;
   $("heroTitle").textContent = P.short;
-  $("heroCode").textContent = P.machine + "  ·  holdout " + P.holdout;
+  $("heroCode").textContent = P.machine ? P.machine + "  ·  holdout " + P.holdout : P.heroCode;
   $("heroBlurb").textContent = P.blurb;
+  document.title = "OpenBeaver · " + P.name;
+  const ex = $("explainBtn"); ex.href = P.explain; ex.textContent = P.explainLabel;
+  if (P.champion) setupDLBA(P.champion);
+  else if (P.machine && P.machine.split("_")[0].length > 9) { const hex = c => "#" + c.map(v => v.toString(16).padStart(2, "0")).join(""), k = P.machine.split("_")[0].length / 3;
+    $("live").querySelector(".key").innerHTML = [...Array(k).keys()].map(i => `<span><i style="background:${hex(COL[i])}"></i>${i}</span>`).join("") + `<span><i style="background:#fff"></i>head</span><span>Plain step-by-step simulator in your browser.</span>`; }
   $("area").insertAdjacentHTML("beforeend", AREAS.map(a => `<option>${esc(a)}</option>`).join(""));
-  code = P.machine.split("_").map(s => [0, 1, 2].map(i => { const x = s.substr(i * 3, 3); return x[0] === "-" ? null : [+x[0], x[1] === "R" ? 1 : -1, x.charCodeAt(2) - 65]; }));
+  if (P.machine) code = P.machine.split("_").map(s => [...Array(s.length / 3).keys()].map(i => { const x = s.substr(i * 3, 3); return x[0] === "-" ? null : [+x[0], x[1] === "R" ? 1 : -1, x.charCodeAt(2) - 65]; }));
   size(); reset(); render();
   const h = location.hash.slice(1); if (byId.has(h)) openTask(h);
   addEventListener("hashchange", () => { const k = location.hash.slice(1); if (byId.has(k)) openTask(k); });
@@ -525,7 +614,7 @@ loadLive();
 setInterval(() => {
   if (document.hidden || !T.length) return;
   fetch("data/tasks.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
-    T = d.tasks.filter(t => t.project === P.id).map(t => ({ ...t, deps: t.deps || [] }));
+    ALL = d.tasks; T = d.tasks.filter(t => t.project === P.id).map(t => ({ ...t, deps: t.deps || [] }));
     byId = new Map(T.map(t => [t.id, t]));
     render();
   }).catch(() => {});

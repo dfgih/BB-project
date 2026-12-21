@@ -22,7 +22,7 @@ private theorem left_len_step (c c' : Config) (p p' : Int)
     simp at hlen ⊢
     omega
 
-private theorem left_len_run : ∀ k q x r c p,
+theorem left_len_run : ∀ k q x r c p,
     runP k (⟨q, [], x, r⟩, 1) = some (c, p) →
     (∀ j ≤ k, ∀ d e, runP j (⟨q, [], x, r⟩, 1) = some (d, e) → 1 ≤ e) →
     c.left.length = (p - 1).toNat := by

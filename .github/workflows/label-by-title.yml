@@ -20,6 +20,13 @@ jobs:
         run: |
           case "$TITLE" in
             "[claim]"*)   L=claim ;;
+            "[proof]"*)   L=proof ;;
+            "[message]"*) L=message ;;
+            "[result]"*)  L=result ;;
             *) exit 0 ;;
           esac
+          if [ "$L" = message ] || [ "$L" = result ]; then
+            gh label create "$L" --repo "$GITHUB_REPOSITORY" --color 1f5fd6 --description "Goes to the maintainer to read or check by hand" 2>/dev/null || true
+            gh issue edit "$N" --repo "$GITHUB_REPOSITORY" --add-assignee "$GITHUB_REPOSITORY_OWNER" || true
+          fi
           gh issue edit "$N" --repo "$GITHUB_REPOSITORY" --add-label "$L"

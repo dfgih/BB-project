@@ -1,0 +1,123 @@
+name: Proof submitted by issue
+
+# "Submit a Lean proof" issues: no fork, git or pull request needed.
+# check:  read-only job. Writes the pasted proof into its project's proof folder, runs exactly the checks a pull
+#         request gets (tools/lean_verify.py), and reports whether the target is proved.
+# finish: write job that runs no Lean code. It rebuilds the proof file from the issue itself,
+#         screens it again, commits it with the issue's author as the solver, records the
+#         task as checked, and answers on the issue.
+on:
+  issues:
+    types: [opened, edited]
+
+jobs:
+  check:
+    if: (contains(github.event.issue.labels.*.name, 'proof') || startsWith(github.event.issue.title, '[proof]')) && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the issue
+        run: python3 tools/submission.py "$GITHUB_EVENT_PATH" meta.json
+      - name: Install Lean (elan)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          bash /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.elan/toolchains
+          key: elan-${{ hashFiles('lean/lean-toolchain') }}
+
+      - name: Restore Mathlib (DLBA proofs only)
+        if: hashFiles('lean-dlba/DLBAProofs/*.lean') != ''
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/mathlib
+            lean-dlba/.lake/packages
+            !lean-dlba/.lake/packages/*/.lake
+          key: mathlib-${{ hashFiles('lean-dlba/lake-manifest.json') }}
+      - name: Check the proof
+        run: |
+          python3 - <<'EOF'
+          import json, subprocess, pathlib
+          meta = json.loads(pathlib.Path("meta.json").read_text())
+          out = {"solved": False, "log": ""}
+          if meta["ok"]:
+              r = subprocess.run(["python3", "tools/lean_verify.py", "--json", "result.json"], capture_output=True, text=True)
+              log = (r.stdout + r.stderr)
+              res = json.loads(pathlib.Path("result.json").read_text()) if pathlib.Path("result.json").exists() else {}
+              out["solved"] = r.returncode == 0 and meta["target"] in res.get("solved", [])
+              i = log.find("Lean errors:")
+              out["log"] = log[i:][:3500] if i >= 0 else "\n".join(l for l in log.splitlines() if l.startswith("FAIL"))[:3500] or log[-3500:]
+          pathlib.Path("verdict.json").write_text(json.dumps(out))
+          print(json.dumps({"solved": out["solved"]}))
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verdict
+          path: verdict.json
+
+  finish:
+    needs: check
+    if: always() && needs.check.result != 'skipped'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: tasks-json
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: verdict
+          path: verdict
+      - name: Record or explain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q --rebase origin main || true
+          python3 tools/submission.py "$GITHUB_EVENT_PATH" meta.json > /dev/null
+          python3 - <<'EOF'
+          import json, pathlib
+          meta = json.loads(pathlib.Path("meta.json").read_text())
+          v = pathlib.Path("verdict/verdict.json")
+          verdict = json.loads(v.read_text()) if v.exists() else {"solved": False, "log": "The check did not finish."}
+          t, who = meta.get("target"), meta["login"]
+          if not meta["ok"]:
+              msg, status = meta["message"], "rejected"
+          elif verdict.get("solved"):
+              msg, status = (f"Lean accepted this proof of `{t}`. It has been added as "
+                             f"`{meta['path']}`, the task is marked proved, and {who} is credited on the leaderboard. Thank you!"), "accepted"
+          else:
+              msg, status = (f"Lean did not accept this proof of `{t}` yet. The end of the check's output:\n\n```\n"
+                             + verdict.get("log", "").strip()[-3000:] + "\n```\n\nEdit this issue with a fixed proof and it is checked again. "
+                             "You can run the same check yourself with `python3 tools/next.py check`."), "failed"
+          pathlib.Path("comment.md").write_text(msg)
+          pathlib.Path("status.txt").write_text(status)
+          EOF
+          status=$(cat status.txt)
+          if [ "$status" = accepted ]; then
+            python3 tools/lean_verify.py --screen-only
+            target=$(python3 -c "import json;print(json.load(open('meta.json'))['target'])")
+            login=$(python3 -c "import json;print(json.load(open('meta.json'))['login'])")
+            num=$(python3 -c "import json;print(json.load(open('meta.json'))['issue'])")
+            git config user.name "openbeaver-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            path=$(python3 -c "import json;print(json.load(open('meta.json'))['path'])")
+            git add "$path"
+            git commit -q -m "Prove $target (issue #$num)" -m "Submitted-by: $login" -m "Submission-issue: $num"
+            echo "{\"ok\": true, \"solved\": [\"$target\"]}" > result.json
+            bash tools/record_push.sh result.json
+            gh issue comment "${{ github.event.issue.number }}" --body-file comment.md
+            gh issue close "${{ github.event.issue.number }}" --reason completed
+          else
+            gh issue comment "${{ github.event.issue.number }}" --body-file comment.md
+          fi

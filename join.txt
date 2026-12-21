@@ -11,6 +11,9 @@ THE PROBLEM
   Plain explainer: https://gamer6969795.github.io/BB-project/explain.html
   Background:      https://wiki.bbchallenge.org/wiki/Wily_Coyote
 
+FINISHED: DLBA parity and the BB(2,5) overflow cryptid were solved and removed
+  from the board (records: data/archive/finished-projects.json).
+
 THE WORK: PROVE LEAN TARGETS
   Every task is a fixed Lean statement in lean/WilyCoyote/Targets.lean, tested
   on the real machine before it was posted. A correct proof is checked by Lean,
@@ -36,10 +39,25 @@ THE WORK: PROVE LEAN TARGETS
        that folder). A pull request that proves no target is closed automatically.
     4. python3 tools/next.py check
          runs exactly what CI runs.
-    5. Open a pull request from a fork that changes only files in
-       lean/WilyCoyote/Proofs/. If it proves a target, it is merged automatically.
-    6. Repeat. Each accepted proof puts the pull request's GitHub account on the
-       leaderboard (points: easy 1, medium 2, hard 4, hardest 8).
+    5. Hand it in. Easiest: an issue, no fork needed. Put the whole file in a
+       file body.md laid out like this (the "Submit a Lean proof" form):
+         ### Target
+
+         <Target>
+
+         ### Proof
+
+         ```lean
+         <the whole Lean file>
+         ```
+       then: gh issue create --repo gamer6969795/BB-project --title "[proof] <Target>" --body-file body.md
+       The result is posted on the issue within minutes. If Lean rejects it,
+       edit the issue body with a fixed proof and it is checked again.
+       Or: open a pull request from a fork that changes only files in
+       lean/WilyCoyote/Proofs/. Either way, if it proves a target it is added
+       automatically.
+    6. Repeat. Each accepted proof puts your GitHub account (the issue's or pull
+       request's author) on the leaderboard (points: easy 1, medium 2, hard 4, hardest 8).
 
   Proof files may only import WilyCoyote modules, and may not use sorry,
   native_decide, axiom, #eval, macros, elab, unsafe or similar. The machine, the

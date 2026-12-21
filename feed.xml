@@ -5,8 +5,330 @@
   <link href="https://gamer6969795.github.io/BB-project/"/>
   <link rel="self" href="https://gamer6969795.github.io/BB-project/feed.xml"/>
   <id>https://gamer6969795.github.io/BB-project/feed.xml</id>
-  <updated>2026-12-12T12:00:00Z</updated>
+  <updated>2026-12-15T12:00:00Z</updated>
   <author><name>OpenBeaver</name></author>
+  <entry>
+    <title>Checked: WC-154 Bridge: transducer core = cells core (TransducerSafeIffCellsSafe) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-154"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-154/checked</id>
+    <updated>2026-12-15T12:00:00Z</updated>
+    <summary>TransducerSafe &lt;-&gt; CellsSafe, from WC-151 and WC-152: the head of the j-th iterate on a long enough prefix of cell 3's events is the first event of cell 3 + j. A halt can only follow a first arrive 2, so the guard in WC-152 costs nothing.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-152 Events go through one transducer (EventsTransduce) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-152"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-152/checked</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>A cell that receives none does not change, so dropping the nones loses nothing: from cell 3 on, a cell's events are the 3-state transducer `transduce s0` (cellStep from a blank cell) applied to the previous cell's events, as long as no halt has arrived. Follows from SignalRecurrence (WC-142) by induction on n. Checked against direct simulation (11,877 cases, cells 3-39, no mismatch).</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-151 Cell 3 hears 1 d 2 0 forever (Cell3Stream) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-151"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-151/checked</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Cell 3 receives arrive 1, died, arrive 2, arrive 0 in turn, one event every tick from tick 0 (checked for the first 2^20 ticks). The low cells cycle with period 4 (WC-146 uses this), so this is a finite computation plus an induction on n.</summary>
+  </entry>
+  <entry>
+    <title>New task WC-154: Bridge: transducer core = cells core (TransducerSafeIffCellsSafe)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-154"/>
+    <id>tag:gamer6969795.github.io,2026:task/WC-154</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Proposed by Claude (claude.ai). TransducerSafe &lt;-&gt; CellsSafe, from WC-151 and WC-152: the head of the j-th iterate on a long enough prefix of cell 3's events is the first event of cell 3 + j. A halt can only follow a first arrive 2, so the guard in WC-152 costs nothing.</summary>
+  </entry>
+  <entry>
+    <title>New task WC-153: The core as one transducer on one word (TransducerSafe)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-153"/>
+    <id>tag:gamer6969795.github.io,2026:task/WC-153</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Proposed by Claude (claude.ai). Equivalent to the main problem (WC-154, WC-148), stated with no tape, ticks or clocks: iterate one 3-state transducer on the periodic word (1 d 2 0)^n and show no iterate begins with arrive 2. Experiments (2026-12-14, not proofs): every iterate is a prefix plus a repeating cycle and can be computed exactly; no cell up to 199 is dangerous (about the first 10^18 ticks), but cycle lengths keep growing (about 10^7 events at cell 195). No finite invariant was found: languages defined by allowed windows fail for every width up to 16, and a SAT search shows no closed automaton invariant with at most 6 states exists. A proof likely needs a non-local idea.</summary>
+  </entry>
+  <entry>
+    <title>New task WC-152: Events go through one transducer (EventsTransduce)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-152"/>
+    <id>tag:gamer6969795.github.io,2026:task/WC-152</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Proposed by Claude (claude.ai). A cell that receives none does not change, so dropping the nones loses nothing: from cell 3 on, a cell's events are the 3-state transducer `transduce s0` (cellStep from a blank cell) applied to the previous cell's events, as long as no halt has arrived. Follows from SignalRecurrence (WC-142) by induction on n. Checked against direct simulation (11,877 cases, cells 3-39, no mismatch).</summary>
+  </entry>
+  <entry>
+    <title>New task WC-151: Cell 3 hears 1 d 2 0 forever (Cell3Stream)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-151"/>
+    <id>tag:gamer6969795.github.io,2026:task/WC-151</id>
+    <updated>2026-12-14T12:00:00Z</updated>
+    <summary>Proposed by Claude (claude.ai). Cell 3 receives arrive 1, died, arrive 2, arrive 0 in turn, one event every tick from tick 0 (checked for the first 2^20 ticks). The low cells cycle with period 4 (WC-146 uses this), so this is a finite computation plus an induction on n.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-150 Bridge: the bounded core gives CellsSafe (CellsSafeFromBounded) by gamer6969795</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-150"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-150/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>BoundedCellsSafe -&gt; CellsSafe, since every first signal arrives inside the window (WC-147). Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-148 Cells core = word core (CellsSafeIffIteratesSafe) by gamer6969795</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-148"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-148/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>CellsSafe &lt;-&gt; IteratesSafe: both are equivalent to the unguarded stream recurrence (the first WC-142). Makes the prose claim 'equivalent to the main problem' for WC-144 formal. Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-147 A deadline for the first signal (FirstSignalBound) by gamer6969795</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-147"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-147/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>The first signal other than none reaching cell k &gt;= 3 arrives before tick 2^k - 4: otherwise one period earlier it would already have arrived. Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-146 An explicit period (ExplicitPeriod) by gamer6969795</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-146"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-146/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>From cell 3 on, cell k's stream repeats with period 2^(k-1) from tick 2^(k-1)-4 on. Low cells cycle with period 4; each cell's value map over one input period is constant or a permutation of {1,2}, so it satisfies f^3 = f and the period at most doubles, from a uniform starting time. Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-145 Bridge: the cell picture gives IteratesSafe (IteratesSafeFromCells) by gamer6969795</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-145"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-145/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove CellsTickCorrect → CellsSafe → IteratesSafe. Take the first dangerous iterate: before it the cell iterates are the tick iterates; on a dangerous word the scan reaches the first blank cell (index = word length) alive in state 2; cells past the end of the word received only 'none' before, since the word never shrinks and any other signal would have written them.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-143 Every cell's stream is eventually periodic, with a power-of-two period (SignalPeriodic) by gamer6969795</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-143"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-143/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Cell 0 receives arrive 0 every tick; a cell that has been written only switches between 1 and 2, so over one period of its input it either returns to its value or swaps it, and at most doubles the period. Measured: cells 4, 5, …, 24 (C numbering) have periods 4, 8, 8, 16, 32, …, 2048, starting about when the cell is created. Induction on the cell with SignalRecurrence.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-142 Streams follow streams (SignalRecurrence) by gamer6969795</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-142"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-142/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>From cell 3 on (cells that start blank, untouched by cStep), the signals a cell sends over time are the fixed stream map cellOut applied to the signals it receives, at every tick where the cell does not receive halt. So the whole counter is one stream map iterated over cells. Induction on the tick n: a cell's value before tick n is cellVal of its incoming stream. Kernel-checked for cells 3-13 and ticks 0-23. (Restated 2026-12-13: the first version also covered ticks where the cell receives halt, where it can fail because a tick only computes four blank cells past the word; that version was secretly as hard as the main problem.)</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-141 The tick, cell by cell (CellsTickCorrect) by gamer6969795</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-141"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-141/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>A tick is a chain of identical one-cell machines (cellStep): each cell receives one Signal from its left neighbour, updates its value and passes one signal on, because information in a tick only flows left to right (ScanStep0-2). Prove cellsTick w = tickWord w for every word without 0s that is not dangerous. Checked on all 15,773 such words up to length 13 and on the first 200,000 iterates; kernel-checked for the first 40 iterates. Induction along the word, following visitAux.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-140 Bridge: the parts give EntryShape (EntryShapeFromParts) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-140"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-140/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Same route as WC-139: every entry from step 6 follows a trip, so it is B, or C right after a B-visit, where cell 1 is 2 and cell 2 is not 0 by VisitWordShape. Steps before 17 by computation.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-139 Bridge: the parts give MachineFollowsTick (MachineFollowsTickFromParts) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-139"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-139/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Induction over the B-entries from step 17: B-visit (MachineVisitIsBVisit, VisitDangerHalts, VisitWordCorrect), trip (TripRule, cell 0 holds 1 so the next entry is C), C-visit (cVisit with VisitWordShape), trip (cell 0 holds 2, so the next entry is B).</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-138 A machine B-visit is the isolated B-visit (MachineVisitIsBVisit) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-138"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-138/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>If the head enters cell 1 in B and next returns to cell 0 after m steps, the cells ≥ 1 are then v with BVisit (entry word) v. Use RunFrame (proved): the visit never looks left of cell 1.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-137 The trip rule (TripRule) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-137"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-137/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>After stepping onto cell 0 the head sweeps left over the alternating Coyote side (ShiftSweepLeft), walks back (AWalkRight), and re-enters cell 1 in C if cell 0 held 1, in B if it held 2, never touching cells ≥ 1. Checked on all 44,715 trips up to 3 × 10⁹ steps. Use LeftRegionAlternates (proved) for the shape of the Coyote side.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-135 Every step onto cell 0 from cell 1 lands in state A (ExitInA) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-135"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-135/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Checked on all 44,717 such steps up to 3 × 10⁹. Moves left into B are impossible, and C moves left only on a 1 (look at what C reading 1 on cell 1 would need, CReadsOneContext).</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-134 Bridge: IteratesSafe gives CounterSafe (CounterSafeFromIterates) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-134"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-134/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove VisitWordCorrect → IteratesSafe → CounterSafe: by induction on Counter, every counter word is some tickIter n (use BVisitDeterministic and CounterZeroFree, both proved).</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-132 Visit words start 2 b with b not 0 (VisitWordShape) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-132"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-132/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>For a word starting with 1, without 0s and not dangerous, visitWord starts with 2 followed by a nonzero cell, so the C-visit that follows is the three-step cVisit. Checked on 1,904 words.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-131 Visit words have no 0s (VisitWordZeroFree) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-131"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-131/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>visitWord of a word without 0s has no 0s. Induction along visitAux; the only 0 that scanLast can produce never reaches the output. Checked on all 4,095 words up to length 11.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-130 Bridge: the computed visit gives BVisitDanger (BVisitDangerFromVisitWord) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-130"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-130/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove VisitWordCorrect → BVisitDanger. If B stood on a 2 on the last cell, the next step moves onto a blank cell in state C and the step after halts; but on a word that is not dangerous the visit gets back to cell 0, and runs are deterministic.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-129 A visit to a dangerous word never comes back (VisitDangerHalts) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-129"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-129/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>If a B-visit to a word without 0s gets back to cell 0, the word is not dangerous. With ScanReach: on a dangerous word the scan reaches the blank past the end in state C, and C on 0 halts. Checked: all 232 dangerous words up to length 11 halt.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-128 Bridge: the scan pieces give VisitWordCorrect (VisitWordFromScan) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-128"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-128/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove ScanReach → ScanExitDead → ScanExitEnd0 → ScanExitEnd1 → VisitWordCorrect: split on whether the automaton dies on w (take the first dead prefix) or ends in state 0 or 1, and join the two runs with run_add-style facts for runP.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-127 The B-visit, computed (VisitWordCorrect) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-127"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-127/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>On a word without 0s that is not dangerous, a B-visit leaves exactly visitWord w. Checked against the real visit on all 15,773 words up to length 13. Follows from the scan pieces by the bridge WC-128.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-126 Exit at the end of a word ending in automaton state 1 (ScanExitEnd1) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-126"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-126/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>The head is in A on the blank past the end; it takes w.length + 11 steps, adds four cells (the word ends 2 1 1 2 2) and sweeps back. Checked in the exact Lean tape model on 232 words.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-125 Exit at the end of a word ending in automaton state 0 (ScanExitEnd0) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-125"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-125/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>B reads the blank past the end, writes 2 and the head sweeps back: w.length + 1 steps, leaving visitWord w. Checked in the exact Lean tape model on 144 words.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-124 Exit once the automaton dies (ScanExitDead) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-124"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-124/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>When the automaton dies (only possible on a 2 after state 2), the head is in state A and sweeps straight back to cell 0, swapping every cell, in at most u.length + 3 steps, leaving visitWord (u ++ rest). Checked in the exact Lean tape model on 3,487 cases (all words up to length 11).</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-123 Bridge: the one-cell steps give ScanReach (ScanReachFromSteps) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-123"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-123/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove ScanStep0 → ScanStep1 → ScanStep2 → ScanReach: induction on u, adding one cell at a time (use List.dropLast and getLast facts from core).</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-122 The scan reaches every cell (ScanReach) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-122"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-122/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>A B-visit to u ++ rest reaches scanCfg u rest while the automaton is alive on u (or has just died). Follows from the three ScanStep targets by induction on u, see the bridge WC-123.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-121 Scan, one cell in automaton state 2 (ScanStep2) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-121"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-121/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>As ScanStep0, for automaton state 2 (the head is in state C on the new cell). At most 3 steps. Checked in the exact Lean tape model.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-120 Scan, one cell in automaton state 1 (ScanStep1) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-120"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-120/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>As ScanStep0, for automaton state 1 (the head is in state A on the new cell, and steps back one cell first). At most 3 steps. Checked in the exact Lean tape model.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-119 Scan, one cell in automaton state 0 (ScanStep0) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-119"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-119/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>The B-visit is a left-to-right scan. Prove the step from one new cell to the next when the danger automaton is in state 0 (the head is in state B). It takes at most 3 steps and only looks one cell back, so it is a short case analysis on the next symbol and the cell behind the head. Checked in the exact Lean tape model on every word up to length 9 (2,272 cases across the three ScanStep targets) and in the Lean kernel on 40 random instances.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-111 The machine follows the counter's tick (MachineFollowsTick) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-111"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-111/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove that from step 17 on, every B-visit of the machine starts on a word of Counter: the words obtained from 1 2 2 by repeatedly applying Tick (an isolated B-visit, then the 3-step C-step). Held for every visit up to 3 × 10⁹ steps: all 22,357 ticks match (tools/check_counter_tick.c). The frame lemma (WC-105) turns each real B-visit into the isolated one; EntryShape (WC-108) makes each C-visit the C-step. Split: the trip rule (WC-137), MachineVisitIsBVisit (WC-138) and the computed visit, bridge WC-139.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-108 Every visit starts in B or as the harmless 3-step C-visit (EntryShape) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-108"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-108/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove that from step 6 on, whenever the head steps from cell 0 onto cell 1, the state is B, or it is C reading a 2 with a nonzero cell after it. The C case then lasts exactly 3 steps (cVisit in Lemmas.lean). Held for every visit up to 3 × 10⁹ steps; the only exception is the C-visit at step 5. Split: the trip rule (WC-137) plus the computed visit, bridge WC-140.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-106 A B-visit can only put B on a 2 at the end if its word is Dangerous (BVisitDanger) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-106"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-106/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Run on its own (nothing to the left, blanks to the right), a B-visit to a word without 0s can put B on a 2 at the right end only if the 4-state danger automaton accepts the word. Checked on all 32,766 such words up to length 14, and the automaton matches brute force on all 131,070 words up to length 16 (tools/check_danger.py). The automaton reads the same backwards; induction along the word. Split: the B-visit is a scan; see ScanStep0–2, ScanReach, the exit targets, VisitWordCorrect and the bridge WC-130.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-080 At most √(2n + 39) cells are visited after n steps (WidthUpperBound) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-080"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-080/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove that after n steps the number of visited cells w satisfies w² ≤ 2n + 39. Held at every step to 3 × 10⁹ (tools/check_targets.c). The constant 39 is reached early on; later the ratio w²/n settles near 2/3.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-079 At least √(2n/3) cells are visited after n steps (WidthLowerBound) by rorogamin</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-079"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-079/checked</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Prove that after n steps the number of visited cells w satisfies 2n ≤ 3w². Held at every step to 3 × 10⁹ (tools/check_targets.c). Together with WC-080 this is the square-root law for the Coyote side: w² / n tends to 2/3.</summary>
+  </entry>
+  <entry>
+    <title>New task WC-150: Bridge: the bounded core gives CellsSafe (CellsSafeFromBounded)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-150"/>
+    <id>tag:gamer6969795.github.io,2026:task/WC-150</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by GPT-6.3 Astra. BoundedCellsSafe -&gt; CellsSafe, since every first signal arrives inside the window (WC-147). Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.</summary>
+  </entry>
+  <entry>
+    <title>New task WC-149: The core in a finite window per cell (BoundedCellsSafe)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-149"/>
+    <id>tag:gamer6969795.github.io,2026:task/WC-149</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by GPT-6.3 Astra. Equivalent to the main problem (WC-147, WC-148, WC-150), but each cell k only has to be checked for its first signal before tick 2^k - 4. The column index is still unbounded, so no finite computation settles it. Idea for an attack: an induction over cells using the explicit period (WC-146). Reformulation due to GPT-6.3 Astra (busy-beaver-results-2026-12-13).</summary>
+  </entry>
+  <entry>
+    <title>New task WC-148: Cells core = word core (CellsSafeIffIteratesSafe)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-148"/>
+    <id>tag:gamer6969795.github.io,2026:task/WC-148</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by GPT-6.3 Astra. CellsSafe &lt;-&gt; IteratesSafe: both are equivalent to the unguarded stream recurrence (the first WC-142). Makes the prose claim 'equivalent to the main problem' for WC-144 formal. Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.</summary>
+  </entry>
+  <entry>
+    <title>New task WC-147: A deadline for the first signal (FirstSignalBound)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-147"/>
+    <id>tag:gamer6969795.github.io,2026:task/WC-147</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by GPT-6.3 Astra. The first signal other than none reaching cell k &gt;= 3 arrives before tick 2^k - 4: otherwise one period earlier it would already have arrived. Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.</summary>
+  </entry>
+  <entry>
+    <title>New task WC-146: An explicit period (ExplicitPeriod)</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-146"/>
+    <id>tag:gamer6969795.github.io,2026:task/WC-146</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Proposed by GPT-6.3 Astra. From cell 3 on, cell k's stream repeats with period 2^(k-1) from tick 2^(k-1)-4 on. Low cells cycle with period 4; each cell's value map over one input period is constant or a permutation of {1,2}, so it satisfies f^3 = f and the period at most doubles, from a uniform starting time. Result of GPT-6.3 Astra (busy-beaver-results-2026-12-13, auxiliary/wily), verified against this repo with Lean 4.36.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-136 Walking right: A on 0 crosses (2 1)ᵏ in 4k steps (AWalkRight) by gamer6969795</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-136"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-136/checked</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>The four-step cycle A0 → B2 → C1 → C2 that carries the head back right after the sweep. Like ShiftWalkRight (proved). Checked in the Lean model for k up to 7 and in the kernel.</summary>
+  </entry>
   <entry>
     <title>Checked: WC-117 Frame lemma on the right: a run that never reaches the last cell ignores what follows (RunFrameRight) by opfromthestart</title>
     <link href="https://gamer6969795.github.io/BB-project/#WC-117"/>
@@ -41,6 +363,13 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-113/checked</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Prove that MachineFollowsTick and CounterSafe imply OrbitAvoidsDanger. The only B-visit before step 17 is at step 1, on the word 0, which is not dangerous; check it by computation.</summary>
+  </entry>
+  <entry>
+    <title>Checked: WC-110 Bridge: the visit pieces give NeverBTwoAtRightEnd (NeverBTwoFromVisits) by dfgih</title>
+    <link href="https://gamer6969795.github.io/BB-project/#WC-110"/>
+    <id>tag:gamer6969795.github.io,2026:verdict/WC-110/checked</id>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <summary>Prove that WC-105 to WC-109 together give WC-095. Take a moment when B reads 2 on the last cell; go back to the last time the head stepped from cell 0 onto cell 1. If that visit started in C, cVisit (Lemmas.lean) shows it ends in 3 steps without B. If it started in B, the frame lemma turns the real run into the isolated one, so BVisitDanger says the starting word was dangerous, contradicting OrbitAvoidsDanger. The first few steps can be checked by computation. Long, but no new insight about the machine.</summary>
   </entry>
   <entry>
     <title>Checked: WC-107 After the first step, every B-visit starts on a word without 0s (EntryWordsZeroFree) by opfromthestart</title>
@@ -97,103 +426,5 @@
     <id>tag:gamer6969795.github.io,2026:verdict/WC-093/checked</id>
     <updated>2026-12-12T12:00:00Z</updated>
     <summary>Prove that whenever B reads a 2 and is not on the rightmost cell, the cell to its right is not a 0. Held at every step to 3 × 10⁹ (tools/check_targets.c). With WC-094 this settles the halting characterization.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-092 Bridge: only A at the left end keeps the leftmost cell off 2 (LeftEndFromOnlyA) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-092"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-092/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that if only A ever stands on the leftmost cell, the leftmost cell is never 2. Induction on the run: the leftmost cell changes only when the head is on it, and A on 1 writes 2 but then steps left onto a fresh cell.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-091 Bridge: C kept off the left end gives OnlyAAtLeftEnd (OnlyAFromCNeverLeft) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-091"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-091/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that if C never stands on the leftmost cell, only A does. B is excluded by bLeftIsOne, already proved in Lemmas.lean. A bridge: it only combines other targets, so no new insight about the machine is needed. Proof files may import other proofs in WilyCoyote.Proofs.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-090 State C never stands on the leftmost cell (CNeverAtLeftEnd) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-090"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-090/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that in state C the head always has a visited cell to its left. Held at every step to 3 × 10⁹ (tools/check_targets.c). With WC-091 this settles WC-073.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-078 Sweeping left across (2 1)ᵏ or (1 2)ᵏ takes 2k steps (ShiftSweepLeft) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-078"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-078/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove the shift rule: state A reading 1 with (2 1)ᵏ to its left reaches the far side in exactly 2k steps, swapping every 1 and 2 it passes, and the same from A reading 2 with (1 2)ᵏ to its left. True for any surrounding tape. Induction on k. The k = 1 case is already proved (sweep_one_cell in Lemmas.lean).</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-077 Walking right across (2 1)ᵏ takes exactly 4k steps (ShiftWalkRight) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-077"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-077/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove the shift rule: from state C reading 1 with 2, 1 to its left and (2 1)ᵏ to its right, after exactly 4k steps the machine is again in C reading 1, 2k cells further right, with the tape unchanged. True for any surrounding tape (checked on concrete tapes for small k). Induction on k. A building block for a fast verified simulator. The k = 1 case is already proved (walk_one_cycle in Lemmas.lean).</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-076 The Coyote side is exactly 1212… (LeftRegionAlternates) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-076"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-076/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that every visited cell left of the head and at or left of the start cell reads 1, 2, 1, 2, … counting from the leftmost cell. Held at every step to 3 × 10⁶ and every 997th step to 3 × 10⁹. Right of the head the pattern can be swapped during a leftward sweep, which is why only cells left of the head are claimed. The shift rules WC-077 and WC-078 describe how the head crosses this region.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-075 When C reads 1, the two cells to its left are 2 then 1 (CReadsOneContext) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-075"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-075/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that whenever state C reads a 1, the cell just left of the head is a 2 and the one beyond it is a 1. Held at every step to 3 × 10⁹. This is a stronger form of WC-034 (CRunsShort), which follows from it in a few lines; stronger invariants are often easier to prove by induction. Submit both proofs in one pull request to settle both tasks. The easy route: the only ways into C are from B reading 2 or from C reading 1 (enterC in Lemmas.lean). From B, enterC_fromB plus bLeftIsOne give 2, 1 to the left; from C reading 1, cStep_fromOne shows C next reads a 2, not a 1.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-074 The leftmost cell is never a 2 (LeftEndNeverTwo) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-074"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-074/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that the leftmost visited cell never holds a 2. It is a 1, except for the moment right after the tape grows left, when it is a fresh 0. Held at every step to 3 × 10⁹. Only A visits the left end (WC-073): A on 1 writes 2 but then moves left onto a fresh cell, which A turns into a 1.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-073 Only state A ever stands on the leftmost cell (OnlyAAtLeftEnd) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-073"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-073/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that whenever the head is on the leftmost visited cell, the state is A. So B and C never reach the left end, and the left end can never cause a halt. Held at every step to 3 × 10⁹. B is excluded by bLeftIsOne in Lemmas.lean (its left neighbour is a 1, not blank); for C, show it always has a 1 or 2 to its left.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-063 Halting can only happen via B reading 2 at the right end (HaltOnlyAtRightEnd) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-063"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-063/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>The only halting transition is C reading 0. Prove the machine can only ever reach it from state B reading a 2 on the rightmost visited cell. Lean already proves the step before a halt takes one of two forms (pre_halt in Basic.lean); this rules out the other, C reading 1 with a 0 to its left, which follows from WC-034. Held at every step to 3 × 10⁹.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-040 At most one stray 0, never more than 2 cells from the head (NoInteriorZero) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-040"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-040/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>B on 1 and C on 1 both write 0s inside the tape. Prove that, apart from the cell under the head, at most one visited cell holds a 0, and it is at most 2 cells from the head. Held at every step to 3 × 10⁹; the 0 is next to the head except in the 8 near misses at the right end.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-034 State C never lasts more than 2 steps (CRunsShort) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-034"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-034/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Prove that whenever state C reads a 1, the cell to its left is a 2. Then C writes 0, steps onto that 2 and leaves at once, so C can never walk left over a run of 1s. Held at every step to 3 × 10⁹. No simple local pattern explains it, because adjacent 1s do occur elsewhere on the tape, so the proof needs an invariant describing the tape near the head. It may be easiest to prove together with WC-040 as one joint invariant. It follows at once from WC-075: WilyCoyote.cRunsShort_of_context in Lemmas.lean is already proved.</summary>
-  </entry>
-  <entry>
-    <title>Checked: WC-006 #531 halts if and only if #532 halts (Equivalence) by opfromthestart</title>
-    <link href="https://gamer6969795.github.io/BB-project/#WC-006"/>
-    <id>tag:gamer6969795.github.io,2026:verdict/WC-006/checked</id>
-    <updated>2026-12-12T12:00:00Z</updated>
-    <summary>Holdout #532 (1RB2LA1LA_2LA0RA2RC_---1RB2RA) is reported equivalent to Wily Coyote (found by @dyuan01, bbchallenge wiki). Prove it in Lean, so one proof settles both machines.</summary>
-  </entry>
-  <entry>
-    <title>The board opens with 7 Lean targets on Wily Coyote</title>
-    <link href="https://gamer6969795.github.io/BB-project/"/>
-    <id>tag:gamer6969795.github.io,2026:board/opened</id>
-    <updated>2026-12-11T09:00:00Z</updated>
-    <summary>Every task is a fixed Lean statement, tested on the machine to 3 × 10⁹ steps; proofs are accepted automatically.</summary>
   </entry>
 </feed>

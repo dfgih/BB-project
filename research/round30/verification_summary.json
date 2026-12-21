@@ -1,0 +1,26 @@
+{
+ "all_passed": true,
+ "checks": [
+  {
+   "script": "check_parent.py",
+   "exit": 0,
+   "seconds": 2.31
+  },
+  {
+   "script": "yx_full.py",
+   "exit": 0,
+   "seconds": 0.8
+  },
+  {
+   "script": "fwd_check.py",
+   "exit": 0,
+   "seconds": 0.46
+  },
+  {
+   "script": "yy_grid.py",
+   "exit": 0,
+   "seconds": 18.7
+  }
+ ],
+ "lean_kernel_check": false
+}

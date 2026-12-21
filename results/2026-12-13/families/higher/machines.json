@@ -1,0 +1,110 @@
+{
+  "R67-H": {
+    "table": "2RC2RA2LF1LA1RD1RC6LB_4LB5RB1RZ0RC1RB6RD5RB_5LF5LF5RD3LF4RC5RC1RD_3LE4LE3LE3LE4RD5RD2RF_2RB2RA4LE1RC4LE5LE6RA_3RB3RA4RC1LF4LF5LF6RD",
+    "sha256": "da31a967acc689d2961571afd70ff4b5d2be32ed66680cc5f728f670848d81d0",
+    "states": 6,
+    "symbols": 7,
+    "working": 41,
+    "start": "A",
+    "logical": "HBCFGE",
+    "halt": "Z",
+    "purpose": "rectangle",
+    "final": "16 1^x"
+  },
+  "R76-2": {
+    "table": "2LB1RA1LB3RA0RB1RZ_5RA4RB2RD4RA3LB0RD_5LD5LD5RE3LD4RC5RC_0RE3RG4RC1LD4LD5LD_3LF4LF3LF3LF4RE5RE_0RG2RG4LF1RC4LF5LF_2LA2RG2LD1LG1RE1RC",
+    "sha256": "5726df2fc78dc2b37fbed55eff6af1a1d55bd092d7183b92b5c13207acb79518",
+    "states": 7,
+    "symbols": 6,
+    "working": 41,
+    "start": "A",
+    "logical": "BACEFGH",
+    "halt": "Z",
+    "purpose": "rectangle",
+    "final": "12 1^x"
+  },
+  "R76-2i": {
+    "table": "2LB1RA1LB3RA0RB---_5RA4RB2RD4RA3LB0RD_5LD5LD5RE3LD4RC5RC_0RE3RG4RC1LD4LD5LD_3LF4LF3LF3LF4RE5RE_0RG2RG4LF1RC4LF5LF_2LA2RG2LD1LG1RE1RC",
+    "sha256": "dc6049cb9db8064829ebb8382f361b575b649dfafbeeeda75662b0acb91857c4",
+    "states": 7,
+    "symbols": 6,
+    "working": 41,
+    "start": "A",
+    "logical": "BACEFGH",
+    "halt": "undefined",
+    "purpose": "BBi41-47",
+    "final": "52 1^x"
+  },
+  "H77-U": {
+    "table": "5RD3RB2LE1LA1RF1RD1LB_4LG2RB2RC6RG1RZ0RB3RC_6LC5RC5LG4LG6RC1LC6LB_5LE5LE5RF3LE4RD5RD6LE_4RB3RA4RD1LE4LE5LE6RF_3LG4LG3LG3LG4RF5RF6LG_3RC2RA4LG1RD4LG5LG6RA",
+    "sha256": "a32914940db77f7b78c6df8ee6bfb5d1aaa9eeaeacc8e3b39c789841e8d25d5c",
+    "states": 7,
+    "symbols": 7,
+    "working": 48,
+    "start": "A",
+    "logical": "HABCEFG",
+    "halt": "Z",
+    "purpose": "rectangle",
+    "final": "11 1^x"
+  },
+  "H77-Ui": {
+    "table": "5RD3RB2LE1LA1RF1RD1LB_4LG2RB2RC6RG---0RB3RC_6LC5RC5LG4LG6RC1LC6LB_5LE5LE5RF3LE4RD5RD6LE_4RB3RA4RD1LE4LE5LE6RF_3LG4LG3LG3LG4RF5RF6LG_3RC2RA4LG1RD4LG5LG6RA",
+    "sha256": "6aa1f3e5d43605d10a35e47b2878ecb63084c18738a71ee9baef5e2d375cc587",
+    "states": 7,
+    "symbols": 7,
+    "working": 48,
+    "start": "A",
+    "logical": "HABCEFG",
+    "halt": "undefined",
+    "purpose": "BBi48",
+    "final": "41 1^x"
+  },
+  "D67": {
+    "table": "4RE5LB1RZ4RA2RA4RA2RC_2RF2RE4LB3RE5LB4LF6RC_2LD4LB1LE3RC2RC4RC3RB_0RC2RC4LD3RA3LD4LD6RC_0LB4LD0LF1LE1RC3RA3LA_0RC6RF5RA1LF6RF5LC6RC",
+    "sha256": "577e3cf6bb99078eda41d1989f55f098cdd9cfecd37041dbee44e941990534fb",
+    "states": 6,
+    "symbols": 7,
+    "working": 41,
+    "start": "A",
+    "logical": "CEFGHI",
+    "halt": "Z",
+    "purpose": "prior",
+    "final": "213 1^x"
+  },
+  "D7": {
+    "table": "2RB2RD2LA3RD3LA2LG6RE_0RE2RE2LB3RC5LB2LB6RE_4RD3LA2RC4RC3RA4RC3LB_0LA2LB1RE3RC------2RC_4LB2LA2RE4RE1LF3RE4RF_6LG5RF0LG1LF------6LG_0RE---5RC1LG1RZ6RD6RE",
+    "sha256": "7dd639027c0a4ce0809ac26090976b1b73ffedd16bd19d94a2bba2aa3d235046",
+    "states": 7,
+    "symbols": 7,
+    "working": 43,
+    "start": "A",
+    "logical": "EGCDFHI",
+    "halt": "Z",
+    "purpose": "prior",
+    "final": "16 1^x"
+  },
+  "T66": {
+    "table": "4RE5LB1LA4RA2RA4RA_2RF2RE4LB3RE5LB4LF_2LD4LB1LE3RC2RC4RC_0RC2RC4LD3RA3LD4LD_0LB4LD0LF1LE1RC3RA_0RC1RZ5RA1LF5RF1RD",
+    "sha256": "7594d3abb3ebdb8847a64c876deb19e2cfda9fc2838c9ce3000cc15a02fa1706",
+    "states": 6,
+    "symbols": 6,
+    "working": 35,
+    "start": "A",
+    "logical": "CEFGHI",
+    "halt": "Z",
+    "purpose": "prior",
+    "final": "225 1^(x-1)"
+  },
+  "W76": {
+    "table": "1LC---4LA---2LA5RB_2LB---5RC---0RF1RG_3LG5RA4RC2LA2RC1LB_2RB1RZ4LD---2LD2LE_0RB1RB3LE---5RF5RF_2RG1LA4RF4LD2RF---_0LD0RG3LG2LA0LE0LD",
+    "sha256": "59b1fa51e6f189966ea72a2377bfab0acecedd5df3aad3537e82e50555a7fb1f",
+    "states": 7,
+    "symbols": 6,
+    "working": 34,
+    "start": "A",
+    "logical": null,
+    "halt": "Z",
+    "purpose": "prior",
+    "final": null
+  }
+}

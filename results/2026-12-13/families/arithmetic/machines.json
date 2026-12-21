@@ -1,0 +1,48 @@
+{
+  "format": "Rows A onward. Columns 0 onward. Each entry is write, move, next state. Start A at 0 on blank two-way tape. Count the transition into Z. SHA-256 of bare ASCII table without line ending.",
+  "new": {
+    "36": {
+      "table": "5LC3LB5LA2RA4LB4LA_1RZ3RB1LC2RA3RC4RA_3RB1LB3LC2RC4LC2RA",
+      "sha256": "7bb782d086a444f865d01f86065c80b0114222e9a1a650571170ff1f6269c966",
+      "halt": "B0",
+      "roles": "ABC",
+      "entry": [107, -5, "33[B]444555555554"]
+    },
+    "37": {
+      "table": "4RC3LB5LA2RA4LB6LA4LC_4LC3RB1LC2RA6RB3LB1LB_3RB1LB3LC2RC5LC4LC1RZ",
+      "sha256": "9a0e635e3949ce09d47b44a0dd3bc32240d1fd0633d4605e3b7503ee4b990f0f",
+      "halt": "C6",
+      "roles": "ABC",
+      "entry": [137, -7, "33333[B]4666666566"]
+    },
+    "45": {
+      "table": "4LD1RZ3LA3LC2LA_2LD4LC1RB3LD1LB_0LD2LC1RC3LC2LB_2RD0LC1RB2RA3RA",
+      "sha256": "0936ba80c238f43884e6aa596735ade5286f1bc8fa32315d17dbef547d1b251c",
+      "halt": "A1",
+      "roles": "DBCA",
+      "entry": [34, -2, "22222[D]3332"]
+    },
+    "53": {
+      "table": "1RE2LE1RZ_2RB0LD1RC_2LB1LE1RC_0LB2LD1RD_2LC0LA2LE",
+      "sha256": "4102250f0849a33295a4ee9b0fc64c9cb17a38023dc21ce277011c6d6775de94",
+      "halt": "A2",
+      "roles": "EABCD",
+      "entry": [8, 0, "211[C]12"]
+    },
+    "54": {
+      "table": "1LE1RZ3LA3LC_2LD3RC1RB3LD_0LD2LC1RC3LC_2RD0LC1RB2RA_3RB1LD2LE2LA",
+      "sha256": "e67736aeb89eabd446c38210599720fe28ea0198aecb07c5e5aceabf5a747ccd",
+      "halt": "A1",
+      "roles": "DBCAE",
+      "entry": [21, -3, "22[D]33222"]
+    }
+  },
+  "previous": {
+    "35": "4RB3RA1LC2RB1RZ_3LC3LA4LA2RB3LB_3RA1LA3LC2RC4LB",
+    "36": "1RB3LB4LC2RA4LB5LB_2LC3RB1LC2RA5LC1RZ_3RB1LB3LC2RC4LC5LC",
+    "37": "2RB3LB5LA2RA4LB5LA5RB_6LC3RB1LC2RA3RB4LC5LA_3RB1LB3LC2RC4LC6LA1RZ",
+    "45": "2LD3LA1RZ4RB1LC_2LC3RB1LC2RD4RA_3RB1LB3LC2RC4LC_1RB3LB4LD2RD4LB",
+    "53": "1RB1LC1RA_1LA2LC1RB_1LB1LD2LC_2RE2LD1RA_1RZ2RE1RB",
+    "54": "1RC3LC1LD2RA_2RC1RZ2LB2LB_1LD3RC1LE2RA_3RC0LB1LD0RA_3RC1LC3LE2RE"
+  }
+}

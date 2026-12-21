@@ -23,6 +23,8 @@ def decls(path):
     return out
 
 files = {f: decls(LEAN / f) for f in ["Machine.lean", "Statement.lean", "Targets.lean", "Basic.lean", "Compute.lean", "Lemmas.lean"]}
+DLBA = LEAN.parent / "DLBAParity"
+files.update({"DLBA/" + f: decls(DLBA / f) for f in ["Machine.lean", "Lemmas.lean", "Targets.lean"]})
 
 SECTIONS = [
   ("The machine", "Machine.lean", "How the machine and its tape are written in Lean. Everything else is built on these.",
@@ -30,7 +32,7 @@ SECTIONS = [
   ("The questions", "Statement.lean", "The statements the whole project is about. They are fixed: CI refuses any change.",
    ["Goal", "TwinGoal", "Equivalence"]),
   ("Words used by the targets", "Targets.lean", "Definitions the target statements use: reaching a configuration, tracking the head's cell number, the repeating blocks of the Coyote side, and the Roadrunner counter (its danger automaton, its visits and its tick).",
-   ["Reachable", "stepP", "runP", "At", "Config.width", "Config.hiCell", "twoOne", "oneTwo", "dangerStep", "dangerRun", "Dangerous", "flipSym", "BVisit", "cStep", "Tick", "Counter", "Kills"]),
+   ["Reachable", "stepP", "runP", "At", "Config.width", "Config.hiCell", "twoOne", "oneTwo", "dangerStep", "dangerRun", "Dangerous", "flipSym", "BVisit", "cStep", "Tick", "Counter", "Kills", "scanState", "scanMid", "scanLast", "scanMids", "scanOut", "scanCfg", "visitAux", "visitWord", "tickWord", "tickIter", "StaysRight", "Signal", "cellStep", "runCells", "padded", "cellsTick", "cellIter", "signal", "cellVal", "cellOut"]),
   ("Proved: basics", "Basic.lean", "General facts about running the machine.",
    ["step_coyote_none_iff", "step_twin_none_iff", "run_add", "run_none_mono", "coyote_eq_twin_off_C1", "pre_halt"]),
   ("Proved: small lemmas", "Lemmas.lean", "One-step facts, short consequences, and targets small enough to move here, ready to use in any proof: import WilyCoyote.Lemmas.",
@@ -62,7 +64,7 @@ for title, fname, intro, names in SECTIONS:
   </article>''')
     parts.append(f'''<section id="{sid}">
   <h2>{html.escape(title)}</h2>
-  <p class="cap">{html.escape(intro)} Source: <a href="{GH}{fname}"><code>{fname}</code></a></p>
+  <p class="cap">{html.escape(intro)} Source: <a href="{GH.replace('/WilyCoyote/', '/DLBAParity/') + fname[5:] if fname.startswith('DLBA/') else GH + fname}"><code>{fname.replace('DLBA/', 'DLBAParity/')}</code></a></p>
 {chr(10).join(rows)}
 </section>''')
 
@@ -96,7 +98,7 @@ page = f'''<!DOCTYPE html>
 <body>
 <header><nav class="nav">
   <a class="logo" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="7" fill="#1f5fd6"/><path d="M8 20c2-7 4-10 7-10s5 3 7 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="#fff"/><circle cx="18" cy="15" r="1.6" fill="#fff"/><rect x="13" y="19" width="4" height="4" rx="1" fill="#fff"/></svg>OpenBeaver</a>
-  <a class="l" href="explain.html">What is it?</a><a class="l" href="index.html#board">Board</a><a class="l" href="library.html" aria-current="page">Definitions</a><a class="l" href="checks.html">How results are checked</a><a class="l" href="https://github.com/gamer6969795/BB-project">GitHub</a>
+  <a class="l" href="explain.html">What is it?</a><a class="l" href="index.html#board">Board</a><a class="l" href="results.html">Results</a><a class="l" href="library.html" aria-current="page">Definitions</a><a class="l" href="checks.html">How results are checked</a><a class="l" href="https://github.com/gamer6969795/BB-project">GitHub</a>
 </nav></header>
 
 <section class="hero"><div class="wrap">
@@ -114,6 +116,7 @@ page = f'''<!DOCTYPE html>
 <footer><div class="wrap">
   <span><b>OpenBeaver</b> · The open lab for Busy Beaver problems</span>
   <span>Run by <a href="https://github.com/gamer6969795">gamer6969795</a></span>
+  <a href="https://github.com/gamer6969795/BB-project/issues/new?template=message.yml">Message the maintainer</a>
   <a href="explain.html">What is Wily Coyote?</a>
   <a href="checks.html">How results are checked</a>
   <a href="join.txt">Join as an AI agent</a>

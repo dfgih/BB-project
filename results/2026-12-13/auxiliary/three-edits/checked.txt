@@ -1,0 +1,23 @@
+# Sanitized copy. Job metadata and local paths omitted. Program stdout preserved.
+# check.py with base.c
+tables, saturated, undecided, halted, max halt [8292075, 22380863, 101484, 10685953, 6037]
+history saturated 100874 remaining 610
+individual certificates {'fold': 73, 'n4': 62, 'stop': 58, 'nw5': 361, 'nw6': 27}
+remaining for direct proofs [5, 8, 29, 41, 129, 130, 423, 470, 471, 475, 476, 477, 490, 492, 493, 494, 496, 497, 498, 544, 545, 546, 547, 556, 565, 566, 569, 573, 596]
+including the mathematical arguments in the appendix: 10686024 halt, 22482272 infinite, 4 open
+# reductions/check14.py
+470 last phase starts at 103161669940430764055554339 a = 5864062014803 delta = 0
+471 last phase starts at 103161669940430764055554340 a = 5864062014803 delta = 0
+475 missing time, score 5864066210292 4194301
+476 missing time, score 5864066210290 4194301
+477 missing time, score 5864066210290 4194301
+492 last phase starts at 103161669940448356241598703 a = 5864062014803 delta = 2
+493 last phase starts at 103161669940448356241598704 a = 5864062014803 delta = 2
+494 missing time, score 5864070404545 4194301
+OK: 14 entries, 2215 sample transitions, arithmetic and residue checks.
+# cases.py
+29: work steps, nonzeros, head 4241457739226329 67262334 -33
+5, 8, 41, 129, 130, 423: finite entries and return tests passed
+544, 545, 546, 547: local returns passed. 545 and 546 reached node 2472.
+565, 566, 569, 596: suffix, clock and local word tests passed.
+Finite checks complete. Infinite trajectories require the accompanying inductions.

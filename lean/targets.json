@@ -1,5 +1,5 @@
 {
-  "note": "Maps each Lean target in WilyCoyote/Targets.lean to the board task it settles. A theorem WilyCoyote.Solved.<target> of exactly type WilyCoyote.Targets.<target> settles it automatically.",
+  "note": "Maps each Lean target to the board task it settles. A theorem <ns>.Solved.<target> of exactly type <ns>.Targets.<target> settles it automatically (ns: WilyCoyote by default, DLBAParity for the DLBA project).",
   "targets": {
     "CRunsShort": {
       "tasks": [
@@ -252,6 +252,495 @@
         "WC-118"
       ],
       "tier": 4
+    },
+    "ScanStep0": {
+      "tasks": [
+        "WC-119"
+      ],
+      "tier": 2
+    },
+    "ScanStep1": {
+      "tasks": [
+        "WC-120"
+      ],
+      "tier": 2
+    },
+    "ScanStep2": {
+      "tasks": [
+        "WC-121"
+      ],
+      "tier": 2
+    },
+    "ScanReach": {
+      "tasks": [
+        "WC-122"
+      ],
+      "tier": 2
+    },
+    "ScanReachFromSteps": {
+      "tasks": [
+        "WC-123"
+      ],
+      "tier": 2
+    },
+    "ScanExitDead": {
+      "tasks": [
+        "WC-124"
+      ],
+      "tier": 2
+    },
+    "ScanExitEnd0": {
+      "tasks": [
+        "WC-125"
+      ],
+      "tier": 1
+    },
+    "ScanExitEnd1": {
+      "tasks": [
+        "WC-126"
+      ],
+      "tier": 2
+    },
+    "VisitWordCorrect": {
+      "tasks": [
+        "WC-127"
+      ],
+      "tier": 2
+    },
+    "VisitWordFromScan": {
+      "tasks": [
+        "WC-128"
+      ],
+      "tier": 2
+    },
+    "VisitDangerHalts": {
+      "tasks": [
+        "WC-129"
+      ],
+      "tier": 2
+    },
+    "BVisitDangerFromVisitWord": {
+      "tasks": [
+        "WC-130"
+      ],
+      "tier": 2
+    },
+    "VisitWordZeroFree": {
+      "tasks": [
+        "WC-131"
+      ],
+      "tier": 1
+    },
+    "VisitWordShape": {
+      "tasks": [
+        "WC-132"
+      ],
+      "tier": 2
+    },
+    "IteratesSafe": {
+      "tasks": [
+        "WC-133"
+      ],
+      "tier": 4
+    },
+    "CounterSafeFromIterates": {
+      "tasks": [
+        "WC-134"
+      ],
+      "tier": 2
+    },
+    "ExitInA": {
+      "tasks": [
+        "WC-135"
+      ],
+      "tier": 2
+    },
+    "AWalkRight": {
+      "tasks": [
+        "WC-136"
+      ],
+      "tier": 1
+    },
+    "TripRule": {
+      "tasks": [
+        "WC-137"
+      ],
+      "tier": 3
+    },
+    "MachineVisitIsBVisit": {
+      "tasks": [
+        "WC-138"
+      ],
+      "tier": 2
+    },
+    "MachineFollowsTickFromParts": {
+      "tasks": [
+        "WC-139"
+      ],
+      "tier": 3
+    },
+    "EntryShapeFromParts": {
+      "tasks": [
+        "WC-140"
+      ],
+      "tier": 3
+    },
+    "HaltBound": {
+      "tasks": [
+        "DP-001"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
+    },
+    "BBExists": {
+      "tasks": [
+        "DP-002"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
+    },
+    "BBExistsFromBound": {
+      "tasks": [
+        "DP-003"
+      ],
+      "tier": 1,
+      "ns": "DLBAParity"
+    },
+    "BB1": {
+      "tasks": [
+        "DP-004"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
+    },
+    "BB2": {
+      "tasks": [
+        "DP-005"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3": {
+      "tasks": [
+        "DP-006"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "BB4Odd": {
+      "tasks": [
+        "DP-007"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "EventuallyDecides": {
+      "tasks": [
+        "DP-008"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "NegationClosed": {
+      "tasks": [
+        "DP-009"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "AlwaysOdd": {
+      "tasks": [
+        "DP-010"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "EventuallyConstantParity": {
+      "tasks": [
+        "DP-011"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "ParityDecider": {
+      "tasks": [
+        "DP-012"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "EvenParityDecider": {
+      "tasks": [
+        "DP-013"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "ParityFromEventual": {
+      "tasks": [
+        "DP-014"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
+    },
+    "EvenFromOdd": {
+      "tasks": [
+        "DP-015"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
+    },
+    "CellsTickCorrect": {
+      "tasks": [
+        "WC-141"
+      ],
+      "tier": 2
+    },
+    "SignalRecurrence": {
+      "tasks": [
+        "WC-142"
+      ],
+      "tier": 2
+    },
+    "SignalPeriodic": {
+      "tasks": [
+        "WC-143"
+      ],
+      "tier": 3
+    },
+    "CellsSafe": {
+      "tasks": [
+        "WC-144"
+      ],
+      "tier": 4
+    },
+    "IteratesSafeFromCells": {
+      "tasks": [
+        "WC-145"
+      ],
+      "tier": 3
+    },
+    "HeadParity": {
+      "tasks": [
+        "DP-016"
+      ],
+      "tier": 1,
+      "ns": "DLBAParity"
+    },
+    "InteriorHaltsShorter": {
+      "tasks": [
+        "DP-017"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "RightEndEvenShorter": {
+      "tasks": [
+        "DP-018"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "OddFromEndMarkers": {
+      "tasks": [
+        "DP-019"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
+    },
+    "StateSwap": {
+      "tasks": [
+        "DP-020"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
+    },
+    "BB3A0L": {
+      "tasks": [
+        "DP-021"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3A0R": {
+      "tasks": [
+        "DP-022"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3A1L": {
+      "tasks": [
+        "DP-023"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3A1R": {
+      "tasks": [
+        "DP-024"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3B0L": {
+      "tasks": [
+        "DP-025"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3B0R": {
+      "tasks": [
+        "DP-026"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3B1L": {
+      "tasks": [
+        "DP-027"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3B1R": {
+      "tasks": [
+        "DP-028"
+      ],
+      "tier": 3,
+      "ns": "DLBAParity"
+    },
+    "BB3FromPieces": {
+      "tasks": [
+        "DP-029"
+      ],
+      "tier": 2,
+      "ns": "DLBAParity"
+    },
+    "ExplicitPeriod": {
+      "tasks": [
+        "WC-146"
+      ],
+      "tier": 3
+    },
+    "FirstSignalBound": {
+      "tasks": [
+        "WC-147"
+      ],
+      "tier": 3
+    },
+    "CellsSafeIffIteratesSafe": {
+      "tasks": [
+        "WC-148"
+      ],
+      "tier": 3
+    },
+    "BoundedCellsSafe": {
+      "tasks": [
+        "WC-149"
+      ],
+      "tier": 4
+    },
+    "CellsSafeFromBounded": {
+      "tasks": [
+        "WC-150"
+      ],
+      "tier": 3
+    },
+    "Cell3Stream": {
+      "tasks": [
+        "WC-151"
+      ],
+      "tier": 2
+    },
+    "EventsTransduce": {
+      "tasks": [
+        "WC-152"
+      ],
+      "tier": 3
+    },
+    "TransducerSafe": {
+      "tasks": [
+        "WC-153"
+      ],
+      "tier": 4
+    },
+    "TransducerSafeIffCellsSafe": {
+      "tasks": [
+        "WC-154"
+      ],
+      "tier": 3
+    },
+    "ChampionLaw5": {
+      "tasks": [
+        "DP-030"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "ChampionLaw6": {
+      "tasks": [
+        "DP-039"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "ChampAlphaDecider": {
+      "tasks": [
+        "DP-031"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "HaltsWithinDeciderBinary": {
+      "tasks": [
+        "DP-032"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "HaltsWithinDeciderUnary": {
+      "tasks": [
+        "DP-033"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "ParityWork0Decider": {
+      "tasks": [
+        "DP-034"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "EvenParityWork0Decider": {
+      "tasks": [
+        "DP-035"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "ChampAlphaWork0Decider": {
+      "tasks": [
+        "DP-036"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "HaltsWithinWork0DeciderBinary": {
+      "tasks": [
+        "DP-037"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
+    },
+    "HaltsWithinWork0DeciderUnary": {
+      "tasks": [
+        "DP-038"
+      ],
+      "tier": 4,
+      "ns": "DLBAParity"
     }
   }
 }

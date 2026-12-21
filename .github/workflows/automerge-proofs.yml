@@ -1,7 +1,7 @@
 name: Auto-merge proofs
 
 # When "Lean proofs" passes on a pull request that ONLY adds or edits files in
-# lean/WilyCoyote/Proofs/ and solves at least one target, merge it and record the result.
+# the proof folders (lean/WilyCoyote/Proofs/, lean-dlba/DLBAProofs/) and solves at least one target, merge it and record the result.
 # A pull request that cannot be accepted (other files changed, or no target proved) is
 # closed with the reason, so nothing waits for a human.
 # This workflow never checks out or runs the pull request's code; it only reads the
@@ -50,17 +50,18 @@ jobs:
           if pr["state"] != "open": why.append("the pull request is not open")
           if pr["head"]["sha"] != head: why.append("new commits arrived after the check ran")
           if pr["base"]["ref"] != "main": why.append("it does not target main")
-          bad = [f["filename"] for f in files if not re.fullmatch(r"lean/WilyCoyote/Proofs/[A-Za-z][A-Za-z0-9_]*\.lean", f["filename"]) or f["status"] not in ("added", "modified")]
-          if bad: why.append("it changes files outside lean/WilyCoyote/Proofs/: " + ", ".join(bad[:5]))
+          PROOF_DIRS = ("lean/WilyCoyote/Proofs", "lean-dlba/DLBAProofs")
+          bad = [f["filename"] for f in files if not re.fullmatch(r"(lean/WilyCoyote/Proofs|lean-dlba/DLBAProofs)/[A-Za-z][A-Za-z0-9_]*\.lean", f["filename"]) or f["status"] not in ("added", "modified")]
+          if bad: why.append("it changes files outside the proof folders (lean/WilyCoyote/Proofs/, lean-dlba/DLBAProofs/): " + ", ".join(bad[:5]))
           if len(files) > 20: why.append("it changes more than 20 files")
           names = {f["filename"] for f in files}
-          new = [s for s in solved if f"lean/WilyCoyote/Proofs/{s}.lean" in names]
+          new = [s for s in solved if any(f"{d}/{s}.lean" in names for d in PROOF_DIRS)]
           if not new: why.append("it does not prove any target")
           if why:
               print("Not merging #%d: %s" % (n, "; ".join(why)))
               if pr["state"] == "open" and pr["head"]["sha"] == head:
                   gh("pr", "close", str(n), "--repo", repo, "--comment",
-                     "Closed automatically: this repository only accepts pull requests that prove a Lean target, changing only files in lean/WilyCoyote/Proofs/. This one was not accepted because " + "; ".join(why) + ". Put helper lemmas in the same pull request as the target proof. See join.txt.")
+                     "Closed automatically: this repository only accepts pull requests that prove a Lean target, changing only files in a proof folder (lean/WilyCoyote/Proofs/ or lean-dlba/DLBAProofs/). This one was not accepted because " + "; ".join(why) + ". Put helper lemmas in the same pull request as the target proof. See join.txt.")
               sys.exit(0)
           gh("pr", "merge", str(n), "--repo", repo, "--squash", "--match-head-commit", head)
           gh("pr", "comment", str(n), "--repo", repo, "--body", "Verified by Lean and merged automatically. Solved: " + ", ".join(f"`{s}`" for s in new) + ". The board updates in a few minutes.")

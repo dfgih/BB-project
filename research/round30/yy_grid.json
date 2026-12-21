@@ -1,0 +1,552 @@
+{
+ "1,0": {
+  "status": "excluded",
+  "steps": 7,
+  "root": 895
+ },
+ "1,1": {
+  "status": "excluded",
+  "steps": 38,
+  "root": 63748
+ },
+ "1,2": {
+  "status": "open",
+  "steps": 100000,
+  "root": null
+ },
+ "1,3": {
+  "status": "excluded",
+  "steps": 38,
+  "root": 52996
+ },
+ "1,4": {
+  "status": "excluded",
+  "steps": 62,
+  "root": 200212
+ },
+ "1,5": {
+  "status": "excluded",
+  "steps": 87,
+  "root": 944095
+ },
+ "1,6": {
+  "status": "open",
+  "steps": 100000,
+  "root": null
+ },
+ "1,7": {
+  "status": "excluded",
+  "steps": 183,
+  "root": 13231327
+ },
+ "1,8": {
+  "status": "excluded",
+  "steps": 297,
+  "root": 51132685
+ },
+ "1,9": {
+  "status": "excluded",
+  "steps": 553,
+  "root": 210815245
+ },
+ "1,10": {
+  "status": "excluded",
+  "steps": 823,
+  "root": 820116703
+ },
+ "2,0": {
+  "status": "excluded",
+  "steps": 15,
+  "root": 3103
+ },
+ "2,1": {
+  "status": "excluded",
+  "steps": 26,
+  "root": 15616
+ },
+ "2,2": {
+  "status": "open",
+  "steps": 100000,
+  "root": null
+ },
+ "2,3": {
+  "status": "excluded",
+  "steps": 70,
+  "root": 211444
+ },
+ "2,4": {
+  "status": "excluded",
+  "steps": 222,
+  "root": 1654724
+ },
+ "2,5": {
+  "status": "open",
+  "steps": 100000,
+  "root": null
+ },
+ "2,6": {
+  "status": "excluded",
+  "steps": 222,
+  "root": 13582276
+ },
+ "2,7": {
+  "status": "excluded",
+  "steps": 294,
+  "root": 51316852
+ },
+ "2,8": {
+  "status": "excluded",
+  "steps": 602,
+  "root": 201966592
+ },
+ "2,9": {
+  "status": "excluded",
+  "steps": 1025,
+  "root": 840106189
+ },
+ "2,10": {
+  "status": "excluded",
+  "steps": 1985,
+  "root": 3255960013
+ },
+ "3,0": {
+  "status": "excluded",
+  "steps": 1374,
+  "root": 866073604
+ },
+ "3,1": {
+  "status": "excluded",
+  "steps": 254,
+  "root": 25583876
+ },
+ "3,2": {
+  "status": "excluded",
+  "steps": 159,
+  "root": 394751
+ },
+ "3,3": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 510224
+ },
+ "3,4": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 1689872
+ },
+ "3,5": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 6408464
+ },
+ "3,6": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 25282832
+ },
+ "3,7": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 100780304
+ },
+ "3,8": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 402770192
+ },
+ "3,9": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 1610729744
+ },
+ "3,10": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 6442567952
+ },
+ "4,0": {
+  "status": "excluded",
+  "steps": 33,
+  "root": 13069
+ },
+ "4,1": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 7184
+ },
+ "4,2": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 498704
+ },
+ "4,3": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 1678352
+ },
+ "4,4": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 6396944
+ },
+ "4,5": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 25271312
+ },
+ "4,6": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 100768784
+ },
+ "4,7": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 402758672
+ },
+ "4,8": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 1610718224
+ },
+ "4,9": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 6442556432
+ },
+ "4,10": {
+  "status": "excluded",
+  "steps": 50,
+  "root": 25769909264
+ },
+ "5,0": {
+  "status": "excluded",
+  "steps": 33,
+  "root": 1805
+ },
+ "5,1": {
+  "status": "excluded",
+  "steps": 33,
+  "root": 493325
+ },
+ "5,2": {
+  "status": "excluded",
+  "steps": 33,
+  "root": 1672973
+ },
+ "5,3": {
+  "status": "excluded",
+  "steps": 33,
+  "root": 6391565
+ },
+ "5,4": {
+  "status": "excluded",
+  "steps": 33,
+  "root": 25265933
+ },
+ "5,5": {
+  "status": "excluded",
+  "steps": 33,
+  "root": 100763405
+ },
+ "5,6": {
+  "status": "excluded",
+  "steps": 33,
+  "root": 402753293
+ },
+ "5,7": {
+  "status": "excluded",
+  "steps": 33,
+  "root": 1610712845
+ },
+ "5,8": {
+  "status": "excluded",
+  "steps": 33,
+  "root": 6442551053
+ },
+ "5,9": {
+  "status": "excluded",
+  "steps": 33,
+  "root": 25769903885
+ },
+ "5,10": {
+  "status": "excluded",
+  "steps": 33,
+  "root": 103079315213
+ },
+ "6,0": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 30740
+ },
+ "6,1": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 1996820
+ },
+ "6,2": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 6715412
+ },
+ "6,3": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 25589780
+ },
+ "6,4": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 101087252
+ },
+ "6,5": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 403077140
+ },
+ "6,6": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 1611036692
+ },
+ "6,7": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 6442874900
+ },
+ "6,8": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 25770227732
+ },
+ "6,9": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 103079639060
+ },
+ "6,10": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 412317284372
+ },
+ "7,0": {
+  "status": "excluded",
+  "steps": 111,
+  "root": 820447
+ },
+ "7,1": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 8140820
+ },
+ "7,2": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 27015188
+ },
+ "7,3": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 102512660
+ },
+ "7,4": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 404502548
+ },
+ "7,5": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 1612462100
+ },
+ "7,6": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 6444300308
+ },
+ "7,7": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 25771653140
+ },
+ "7,8": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 103081064468
+ },
+ "7,9": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 412318709780
+ },
+ "7,10": {
+  "status": "excluded",
+  "steps": 54,
+  "root": 1649269291028
+ },
+ "8,0": {
+  "status": "excluded",
+  "steps": 111,
+  "root": 99551
+ },
+ "8,1": {
+  "status": "excluded",
+  "steps": 111,
+  "root": 31556831
+ },
+ "8,2": {
+  "status": "excluded",
+  "steps": 111,
+  "root": 107054303
+ },
+ "8,3": {
+  "status": "excluded",
+  "steps": 111,
+  "root": 409044191
+ },
+ "8,4": {
+  "status": "excluded",
+  "steps": 111,
+  "root": 1617003743
+ },
+ "8,5": {
+  "status": "excluded",
+  "steps": 111,
+  "root": 6448841951
+ },
+ "8,6": {
+  "status": "excluded",
+  "steps": 111,
+  "root": 25776194783
+ },
+ "8,7": {
+  "status": "excluded",
+  "steps": 111,
+  "root": 103085606111
+ },
+ "8,8": {
+  "status": "excluded",
+  "steps": 111,
+  "root": 412323251423
+ },
+ "8,9": {
+  "status": "excluded",
+  "steps": 111,
+  "root": 1649273832671
+ },
+ "8,10": {
+  "status": "excluded",
+  "steps": 111,
+  "root": 6597076157663
+ },
+ "9,0": {
+  "status": "excluded",
+  "steps": 170,
+  "root": 32288
+ },
+ "9,1": {
+  "status": "excluded",
+  "steps": 170,
+  "root": 125861408
+ },
+ "9,2": {
+  "status": "excluded",
+  "steps": 170,
+  "root": 427851296
+ },
+ "9,3": {
+  "status": "excluded",
+  "steps": 170,
+  "root": 1635810848
+ },
+ "9,4": {
+  "status": "excluded",
+  "steps": 170,
+  "root": 6467649056
+ },
+ "9,5": {
+  "status": "excluded",
+  "steps": 170,
+  "root": 25795001888
+ },
+ "9,6": {
+  "status": "excluded",
+  "steps": 170,
+  "root": 103104413216
+ },
+ "9,7": {
+  "status": "excluded",
+  "steps": 170,
+  "root": 412342058528
+ },
+ "9,8": {
+  "status": "excluded",
+  "steps": 170,
+  "root": 1649292639776
+ },
+ "9,9": {
+  "status": "excluded",
+  "steps": 170,
+  "root": 6597094964768
+ },
+ "9,10": {
+  "status": "excluded",
+  "steps": 170,
+  "root": 26388304264736
+ },
+ "10,0": {
+  "status": "excluded",
+  "steps": 409,
+  "root": 411965
+ },
+ "10,1": {
+  "status": "excluded",
+  "steps": 409,
+  "root": 503728445
+ },
+ "10,2": {
+  "status": "excluded",
+  "steps": 409,
+  "root": 1711687997
+ },
+ "10,3": {
+  "status": "excluded",
+  "steps": 409,
+  "root": 6543526205
+ },
+ "10,4": {
+  "status": "excluded",
+  "steps": 409,
+  "root": 25870879037
+ },
+ "10,5": {
+  "status": "excluded",
+  "steps": 409,
+  "root": 103180290365
+ },
+ "10,6": {
+  "status": "excluded",
+  "steps": 409,
+  "root": 412417935677
+ },
+ "10,7": {
+  "status": "excluded",
+  "steps": 409,
+  "root": 1649368516925
+ },
+ "10,8": {
+  "status": "excluded",
+  "steps": 409,
+  "root": 6597170841917
+ },
+ "10,9": {
+  "status": "excluded",
+  "steps": 409,
+  "root": 26388380141885
+ },
+ "10,10": {
+  "status": "excluded",
+  "steps": 409,
+  "root": 105553217341757
+ }
+}
